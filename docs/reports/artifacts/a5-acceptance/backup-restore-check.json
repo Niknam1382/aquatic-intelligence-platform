@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "source_database": "aip_backup_src_20261218105358",
+  "target_database": "aip_backup_restore_20261218105358",
+  "order_ref": "2a451143-a028-4593-9ce0-c75738b11926",
+  "tables": {
+    "identity_user": 2,
+    "catalog_product": 1,
+    "inventory_stockpool": 1,
+    "orders_order": 1,
+    "payments_paymentattempt": 1,
+    "payments_paymentintent": 1,
+    "audit_auditevent": 15,
+    "jobs_outbox_event": 11,
+    "inventory_stockmovement": 3,
+    "orders_orderline": 1,
+    "jobs_processed_event": 0
+  },
+  "restored_counts_match": true,
+  "source_unchanged": true,
+  "order_restored_state": "paid|committed|120000",
+  "captured_attempts_in_restore": 1,
+  "audit_rows_restored": 15,
+  "outbox_rows_restored": 11,
+  "unvalidated_foreign_keys": 0,
+  "media_sha256": "f1b2854a23fe66338650779550734719224d9a4a81c6461c5af7b1efb2032b0d",
+  "backup_duration_seconds": 0.518,
+  "backup_size_bytes": 397532,
+  "manifest_sha256": "86515abe56d45648b1c019cf6a4cb8e17a9f4a818e9347263f63ac2cd01528d7",
+  "restore_duration_seconds": 2.535,
+  "key_source": "key_file",
+  "key_outside_backup_dir": true,
+  "key_not_in_backup_files": true,
+  "repeated_restore_passed": true,
+  "negative_checks": {
+    "wrong_key": {
+      "exit_code": 1,
+      "rejected": true,
+      "target_database_not_created": true
+    },
+    "corrupted_archive": {
+      "exit_code": 1,
+      "rejected": true,
+      "target_database_not_created": true
+    },
+    "incorrect_checksum_sidecar": {
+      "exit_code": 1,
+      "rejected": true
+    },
+    "incomplete_backup": {
+      "exit_code": 1,
+      "rejected": true
+    },
+    "missing_media_object": {
+      "exit_code": 1,
+      "rejected": true
+    },
+    "invalid_restore_payload": {
+      "exit_code": 1,
+      "rejected": true
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="commerce-panel" aria-labelledby="order-title">
+  <h1 id="order-title" class="section-title">{% trans "Order details" %}</h1>
+  <p class="order-id-line"><span class="cart-line-meta">{% trans "Order reference" %}</span> <strong>{{ order.public_id }}</strong></p>
+
+  <dl class="order-status-grid">
+    <div><dt>{% trans "Financial status" %}</dt><dd data-status="financial">{{ order.financial_status }}</dd></div>
+    <div><dt>{% trans "Fulfilment status" %}</dt><dd data-status="fulfilment">{{ order.fulfilment_status }}</dd></div>
+    <div><dt>{% trans "Stock status" %}</dt><dd data-status="stock">{{ order.stock_status }}</dd></div>
+    {% if order.cancelled_at %}<div><dt>{% trans "Cancelled" %}</dt><dd>{% trans "Yes" %}</dd></div>{% endif %}
+  </dl>
+
+  {% if order.stock_status == "needs_stock_resolution" %}
+    <p class="form-error commerce-gate" role="alert">{% trans "Payment is captured, but stock commitment needs staff resolution. The payment record is preserved." %}</p>
+  {% endif %}
+
+  <h2 class="product-section-title">{% trans "Order lines (frozen snapshot)" %}</h2>
+  <ul class="checkout-lines">
+    {% for row in lines %}
+      <li class="order-line-row">
+        <span class="checkout-line-name">{{ row.line.product_name }} <span class="cart-line-meta">({{ row.line.sku }})</span></span>
+        <span class="checkout-line-qty">× {{ row.line.quantity }}</span>
+        <span>{{ row.line_total_display }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+  <p class="cart-total"><span>{% trans "Total" %}</span><strong>{{ total_display }}</strong></p>
+
+  <h2 class="product-section-title">{% trans "Payment" %}</h2>
+  {% if not payment_status.intent %}
+    <p class="cart-note">{% trans "No payment obligation exists for this order." %}</p>
+  {% else %}
+    <dl class="order-status-grid">
+      <div><dt>{% trans "Intent status" %}</dt><dd data-status="intent">{{ payment_status.intent.status }}</dd></div>
+      <div><dt>{% trans "Amount" %}</dt><dd>{{ payment_status.intent.amount_rial }} IRR</dd></div>
+      <div><dt>{% trans "Provider" %}</dt><dd>{{ payment_status.intent.provider_code }}</dd></div>
+    </dl>
+    {% if payment_status.intent.provider_code == "test" %}
+      <p class="form-error commerce-gate" role="note">{% trans "Test payment adapter: no real money moves." %}</p>
+    {% endif %}
+    {% if payment_status.latest_attempt %}
+      <p data-status="attempt">{% trans "Latest attempt" %}: {{ payment_status.latest_attempt.status }}</p>
+    {% endif %}
+    {% if payment_status.unresolved %}
+      <p class="cart-note" role="status">{% trans "Payment status is being confirmed. Retry is disabled while an earlier attempt is unresolved." %}</p>
+      {% if payment_status.resume_url %}
+        <p><a class="btn-secondary" href="{{ payment_status.resume_url }}">{% trans "Return to payment session" %}</a></p>
+      {% endif %}
+    {% endif %}
+    {% if checkout_enabled and order.financial_status == "unpaid" and not order.cancelled_at and not payment_status.unresolved and payment_status.can_initiate %}
+      <form method="post" action="{% url 'order_pay' language=language order_ref=order.public_id %}" class="commerce-form">
+        {% csrf_token %}
+        <input type="hidden" name="request_id" value="{% now 'U' %}-{{ order.public_id }}">
+        <button type="submit" class="btn-primary">{% trans "Pay now" %}</button>
+      </form>
+    {% endif %}
+    {% if order.financial_status == "unpaid" and not order.cancelled_at %}
+      <form method="post" action="{% url 'order_cancel' language=language order_ref=order.public_id %}" class="commerce-form">
+        {% csrf_token %}
+        <input type="hidden" name="reason" value="customer cancelled unpaid order">
+        <button type="submit" class="btn-secondary">{% trans "Cancel unpaid order" %}</button>
+      </form>
+    {% endif %}
+  {% endif %}
+
+  <h2 class="product-section-title">{% trans "History" %}</h2>
+  <ul class="order-history">
+    {% for event in order.status_history.all %}
+      <li>{{ event.created_at }} — {{ event.field_name }}: {{ event.from_value }} → {{ event.to_value }}{% if event.reason %} ({{ event.reason }}){% endif %}</li>
+    {% empty %}
+      <li>{% trans "No history yet." %}</li>
+    {% endfor %}
+  </ul>
+  <p><a href="{% url 'order_list' language=language %}">{% trans "Back to orders" %}</a></p>
+</section>
+{% endblock %}

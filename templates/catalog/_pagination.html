@@ -1,0 +1,12 @@
+{% load i18n %}
+{% if page_obj.paginator.num_pages > 1 %}
+  <nav class="pagination" aria-label="{% trans 'Pagination' %}">
+    {% if page_obj.has_previous %}
+      <a class="pagination-link" href="?{% if base_query %}{{ base_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}" rel="prev">{% trans "Previous" %}</a>
+    {% endif %}
+    <span class="pagination-status">{% blocktrans with number=page_obj.number total=page_obj.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktrans %}</span>
+    {% if page_obj.has_next %}
+      <a class="pagination-link" href="?{% if base_query %}{{ base_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}" rel="next">{% trans "Next" %}</a>
+    {% endif %}
+  </nav>
+{% endif %}

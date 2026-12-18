@@ -1,0 +1,170 @@
+# Isolated staging profile. No database/Redis host ports; no public deployment.
+# Requires a staging env file with unique secrets, database, Redis namespace,
+# allowed hosts, CSRF trusted origins, MFA key, and backup encryption key.
+name: aquatic-intelligence-platform-staging
+
+x-staging-environment: &staging-environment
+  DJANGO_SETTINGS_MODULE: config.settings.staging
+  DJANGO_DEBUG: "false"
+  DJANGO_SECRET_KEY: ${STAGING_DJANGO_SECRET_KEY:?staging secret key required}
+  DJANGO_ALLOWED_HOSTS: ${STAGING_ALLOWED_HOSTS:?staging allowed hosts required}
+  DJANGO_CSRF_TRUSTED_ORIGINS: ${STAGING_CSRF_TRUSTED_ORIGINS:?staging trusted origins required}
+  AIP_MFA_ENFORCED: "true"
+  AIP_MFA_ENCRYPTION_KEY: ${STAGING_MFA_ENCRYPTION_KEY:?staging MFA key required}
+  POSTGRES_DB: ${STAGING_POSTGRES_DB:-aip_staging}
+  POSTGRES_USER: ${STAGING_POSTGRES_APP_USER:-aip_app}
+  POSTGRES_APP_USER: ${STAGING_POSTGRES_APP_USER:-aip_app}
+  POSTGRES_PASSWORD: ${STAGING_POSTGRES_APP_PASSWORD:?staging app db password required}
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: "5432"
+  REDIS_URL: redis://:${STAGING_REDIS_PASSWORD:?staging redis password required}@redis:6379/0
+  CELERY_BROKER_URL: redis://:${STAGING_REDIS_PASSWORD:?staging redis password required}@redis:6379/1
+  CACHE_KEY_PREFIX: aip-staging
+  DJANGO_JSON_LOGS: "true"
+  DJANGO_LOG_LEVEL: INFO
+  AIP_COMMERCE_CHECKOUT_ENABLED: "false"
+  AIP_PAYMENT_TEST_ADAPTER_ENABLED: "false"
+  GUNICORN_WORKERS: ${STAGING_GUNICORN_WORKERS:-2}
+  GUNICORN_THREADS: ${STAGING_GUNICORN_THREADS:-2}
+
+services:
+  postgres:
+    image: postgres:18.7
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${STAGING_POSTGRES_DB:-aip_staging}
+      # Bootstrap cluster admin only; least-privilege roles are created by
+      # tools/setup_db_roles.sql after PostgreSQL starts.
+      POSTGRES_USER: ${STAGING_POSTGRES_ADMIN_USER:-aip_admin}
+      POSTGRES_PASSWORD: ${STAGING_POSTGRES_ADMIN_PASSWORD:?staging admin db password required}
+    volumes:
+      - staging_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [internal]
+
+  redis:
+    image: redis:8.2.13-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${STAGING_REDIS_PASSWORD:?staging redis password required}", "--appendonly", "yes"]
+    environment:
+      REDIS_PASSWORD: ${STAGING_REDIS_PASSWORD:?staging redis password required}
+    volumes:
+      - staging_redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [internal]
+
+  migrate:
+    image: aquatic-intelligence-platform-staging-web
+    build:
+      context: .
+      dockerfile: Dockerfile.production
+    profiles: ["migrate"]
+    entrypoint: []
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py collectstatic --noinput"
+    environment:
+      <<: *staging-environment
+      POSTGRES_USER: ${STAGING_POSTGRES_MIGRATE_USER:-aip_migrate}
+      POSTGRES_PASSWORD: ${STAGING_POSTGRES_MIGRATE_PASSWORD:?staging migrate db password required}
+      POSTGRES_APP_USER: ""
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - staging_static_files:/app/staticfiles
+      - staging_media_files:/app/mediafiles
+    networks: [internal]
+
+  web:
+    image: aquatic-intelligence-platform-staging-web
+    build:
+      context: .
+      dockerfile: Dockerfile.production
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp"]
+    environment:
+      <<: *staging-environment
+    volumes:
+      - staging_media_files:/app/mediafiles
+      - staging_static_files:/app/staticfiles
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      # Staging terminates TLS at the trusted reverse proxy; the liveness probe sends
+      # the same X-Forwarded-Proto header the proxy sets so the HTTPS redirect is not
+      # followed inside the container.
+      test: ["CMD", "python", "-c", "import urllib.request; req = urllib.request.Request('http://127.0.0.1:8000/healthz', headers={'X-Forwarded-Proto': 'https'}); urllib.request.urlopen(req, timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks: [internal]
+
+  worker:
+    image: aquatic-intelligence-platform-staging-web
+    build:
+      context: .
+      dockerfile: Dockerfile.production
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp"]
+    entrypoint: []
+    command: celery -A config worker --loglevel=INFO --queues default,outbox --concurrency=1 --hostname=worker@%h
+    environment:
+      <<: *staging-environment
+      AIP_WORKER_NAME: celery-worker
+    volumes:
+      - staging_media_files:/app/mediafiles
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A config inspect ping --timeout 3 | grep -q pong"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+    networks: [internal]
+
+  scheduler:
+    image: aquatic-intelligence-platform-staging-web
+    build:
+      context: .
+      dockerfile: Dockerfile.production
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp"]
+    entrypoint: []
+    command: celery -A config beat --loglevel=INFO --schedule=/tmp/celerybeat-schedule
+    environment:
+      <<: *staging-environment
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [internal]
+
+volumes:
+  staging_postgres_data:
+  staging_redis_data:
+  staging_media_files:
+  staging_static_files:
+
+networks:
+  internal:
+    driver: bridge

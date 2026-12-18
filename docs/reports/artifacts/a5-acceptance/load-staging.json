@@ -1,0 +1,61 @@
+{
+  "procedure": "tools/load_test.py (GET-only, non-destructive, local staging-like app server)",
+  "base_url": "http://127.0.0.1:8090",
+  "paths": [
+    "/fa/",
+    "/en/",
+    "/fa/catalog/",
+    "/fa/catalog/?q=shrimp",
+    "/static/dist/app.css",
+    "/healthz",
+    "/readyz"
+  ],
+  "requests_per_level": 60,
+  "results": [
+    {
+      "concurrency": 1,
+      "requests": 60,
+      "duration_seconds": 1.171,
+      "throughput_rps": 51.25,
+      "latency_ms_mean": 19.46,
+      "latency_ms_p50": 18.09,
+      "latency_ms_p95": 33.45,
+      "latency_ms_p99": 56.93,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "statuses": [
+        200
+      ]
+    },
+    {
+      "concurrency": 4,
+      "requests": 60,
+      "duration_seconds": 0.355,
+      "throughput_rps": 168.79,
+      "latency_ms_mean": 22.82,
+      "latency_ms_p50": 22.79,
+      "latency_ms_p95": 41.67,
+      "latency_ms_p99": 52.9,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "statuses": [
+        200
+      ]
+    },
+    {
+      "concurrency": 8,
+      "requests": 60,
+      "duration_seconds": 0.343,
+      "throughput_rps": 175.02,
+      "latency_ms_mean": 41.69,
+      "latency_ms_p50": 37.83,
+      "latency_ms_p95": 81.3,
+      "latency_ms_p99": 91.84,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "statuses": [
+        200
+      ]
+    }
+  ]
+}

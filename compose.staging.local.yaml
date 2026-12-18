@@ -1,0 +1,7 @@
+# Optional local acceptance override for the isolated staging profile.
+# Publishes the Gunicorn web port on loopback only; database and Redis stay internal.
+# Usage: docker compose -f compose.staging.yaml -f compose.staging.local.yaml --env-file <staging.env> up -d
+services:
+  web:
+    ports:
+      - "127.0.0.1:${STAGING_WEB_PORT:-8090}:8000"

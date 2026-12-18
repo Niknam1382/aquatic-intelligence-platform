@@ -1,0 +1,21 @@
+{
+  "name": "aquatic-intelligence-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Frontend asset build for Aquatic Intelligence Platform (Django Templates + HTMX + Alpine.js CSP build + Tailwind CSS)",
+  "scripts": {
+    "build:css": "tailwindcss -i ./static_src/css/input.css -o ./static/dist/app.css --minify",
+    "build:js": "esbuild ./static_src/js/main.js --bundle --minify --format=iife --outfile=./static/dist/app.js",
+    "build": "npm run build:css && npm run build:js",
+    "watch:css": "tailwindcss -i ./static_src/css/input.css -o ./static/dist/app.css --watch",
+    "validate": "node tools/validate_frontend.mjs"
+  },
+  "devDependencies": {
+    "@alpinejs/csp": "3.17.6",
+    "@tailwindcss/cli": "4.3.5",
+    "esbuild": "0.28.2",
+    "htmx.org": "2.0.11",
+    "playwright-core": "1.66.0",
+    "tailwindcss": "4.3.5"
+  }
+}

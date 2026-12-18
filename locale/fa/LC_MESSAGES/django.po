@@ -1,0 +1,445 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Aquatic Intelligence Platform\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Aquatic Intelligence Platform"
+msgstr "پلتفرم هوش آبزیان"
+
+msgid "Aquatic Intelligence Platform home"
+msgstr "خانه پلتفرم هوش آبزیان"
+
+msgid "Skip to main content"
+msgstr "رفتن به محتوای اصلی"
+
+msgid "Menu"
+msgstr "منو"
+
+msgid "Main navigation"
+msgstr "ناوبری اصلی"
+
+msgid "Foundation"
+msgstr "پایه"
+
+msgid "Languages"
+msgstr "زبان‌ها"
+
+msgid "Operations"
+msgstr "عملیات"
+
+msgid "Language"
+msgstr "زبان"
+
+msgid "Theme"
+msgstr "پوسته"
+
+msgid "Dark theme"
+msgstr "پوسته تیره"
+
+msgid "Light theme"
+msgstr "پوسته روشن"
+
+msgid "Switch to dark theme"
+msgstr "تغییر به پوسته تیره"
+
+msgid "Switch to light theme"
+msgstr "تغییر به پوسته روشن"
+
+msgid "Engineering foundation · Mission A1"
+msgstr "پایه مهندسی · ماموریت A1"
+
+msgid "A calm, precise core for aquatic commerce and intelligence."
+msgstr "هسته‌ای آرام و دقیق برای تجارت و هوش آبزیان."
+
+msgid "The server-rendered foundation is live: a bilingual shell, secure identity, an append-only audit log, and a transactional outbox on PostgreSQL."
+msgstr "پایه رندر‌شده روی سرور فعال است: پوسته دوزبانه، هویت امن، گزارش ممیزی فقط‌افزودنی و صندوق خروجی تراکنشی روی PostgreSQL."
+
+msgid "Explore the foundation"
+msgstr "کاوش در پایه"
+
+msgid "View system status"
+msgstr "دیدن وضعیت سیستم"
+
+msgid "Foundation implemented in this mission"
+msgstr "پایه پیاده‌سازی‌شده در این ماموریت"
+
+msgid "Aquatic Store"
+msgstr "فروشگاه آبزیان"
+
+msgid "Identity, roles, audit, and secure defaults are ready for the future catalog, inventory, and checkout modules."
+msgstr "هویت، نقش‌ها، ممیزی و پیش‌فرض‌های امن برای ماژول‌های آینده کاتالوگ، موجودی و پرداخت آماده است."
+
+msgid "Aquatic Intelligence"
+msgstr "هوش آبزیان"
+
+msgid "A clear layer boundary keeps read-heavy guidance and AI workflows separate from commerce truth."
+msgstr "مرز روشن لایه‌ها راهنماهای مطالعه‌محور و جریان‌های هوش مصنوعی را از حقیقت تجاری جدا نگه می‌دارد."
+
+msgid "Aquatic Business OS"
+msgstr "سیستم عامل کسب‌وکار آبزیان"
+
+msgid "Outbox events, worker heartbeats, and honest readiness signals prepare operations for reliable background work."
+msgstr "رویدادهای صندوق خروجی، ضربان کارگر و نشانه‌های صادقانه آمادگی، عملیات را برای کار پس‌زمینه مطمئن آماده می‌کند."
+
+msgid "Custom email-first user model with role-based, server-side capability checks"
+msgstr "مدل کاربری سفارشی ایمیل‌محور با بررسی قابلیت‌های مبتنی بر نقش در سمت سرور"
+
+msgid "Append-only audit log protected in application code and by a PostgreSQL trigger"
+msgstr "گزارش ممیزی فقط‌افزودنی محافظت‌شده در کد برنامه و با تریگر PostgreSQL"
+
+msgid "Transactional outbox with idempotent handlers, retry backoff, dead-letter, and safe replay"
+msgstr "صندوق خروجی تراکنشی با پردازشگرهای تکرارناپذیر، عقب‌نشینی مجدد، نامه‌های مرده و پخش مجدد امن"
+
+msgid "Readiness reports database, cache, worker, and scheduler separately"
+msgstr "آمادگی، پایگاه داده، کش، کارگر و زمان‌بند را جداگانه گزارش می‌کند"
+
+msgid "Server-side English switch that never deletes translation data"
+msgstr "کلید انگلیسی در سمت سرور که هرگز داده ترجمه را حذف نمی‌کند"
+
+msgid "Bilingual by design"
+msgstr "دوزبانه از پایه"
+
+msgid "Persian is the default right-to-left language. English can be disabled on the server; stored translations remain intact and return when English is enabled again."
+msgstr "فارسی زبان پیش‌فرض راست‌به‌چپ است. انگلیسی را می‌توان در سرور غیرفعال کرد؛ ترجمه‌های ذخیره‌شده دست‌نخورده می‌مانند و با فعال‌سازی دوباره بازمی‌گردند."
+
+msgid "Active languages"
+msgstr "زبان‌های فعال"
+
+msgid "Operational visibility"
+msgstr "دید عملیاتی"
+
+msgid "Health endpoints: /healthz for liveness and /readyz for readiness. Redis failure degrades background work without being reported as a database failure."
+msgstr "نقطه‌های سلامت: /healthz برای زنده‌بودن و /readyz برای آمادگی. از کار افتادن Redis کار پس‌زمینه را کاهش می‌دهد و به‌عنوان خرابی پایگاه داده گزارش نمی‌شود."
+
+msgid "Overall"
+msgstr "کلی"
+
+msgid "Database"
+msgstr "پایگاه داده"
+
+msgid "Cache"
+msgstr "کش"
+
+msgid "Worker"
+msgstr "کارگر"
+
+msgid "Scheduler"
+msgstr "زمان‌بند"
+
+msgid "Web requests"
+msgstr "درخواست‌های وب"
+
+msgid "Background work"
+msgstr "کار پس‌زمینه"
+
+msgid "Refresh status"
+msgstr "به‌روزرسانی وضعیت"
+
+msgid "Refresh requires JavaScript; the initial status above is rendered on the server."
+msgstr "به‌روزرسانی به جاوااسکریپت نیاز دارد؛ وضعیت آغازین بالا روی سرور رندر شده است."
+
+msgid "Foundation build: storefront product pages are intentionally deferred to later missions."
+msgstr "ساخت پایه: صفحه‌های محصول فروشگاه عمداً به ماموریت‌های بعدی موکول شده‌اند."
+
+msgid "Dismiss"
+msgstr "بستن"
+
+msgid "Aquatic Intelligence Platform — Mission A1 foundation shell. The full storefront, catalog, inventory, payments, and accounting are planned for later missions."
+msgstr "پلتفرم هوش آبزیان — پوسته پایه ماموریت A1. فروشگاه کامل، کاتالوگ، موجودی، پرداخت و حسابداری برای ماموریت‌های بعدی برنامه‌ریزی شده‌اند."
+
+msgid "Persian is the default language. English can be disabled on the server without deleting stored translations."
+msgstr "فارسی زبان پیش‌فرض است. انگلیسی را می‌توان در سرور بدون حذف ترجمه‌های ذخیره‌شده غیرفعال کرد."
+
+msgid "Language unavailable"
+msgstr "زبان در دسترس نیست"
+
+msgid "This language is not available."
+msgstr "این زبان در دسترس نیست."
+
+msgid "English is currently disabled. Stored translations are preserved and return when the language is enabled again."
+msgstr "انگلیسی در حال حاضر غیرفعال است. ترجمه‌های ذخیره‌شده حفظ می‌شوند و با فعال‌سازی دوباره بازمی‌گردند."
+
+msgid "Go to Persian"
+msgstr "رفتن به فارسی"
+
+msgid "Page not found"
+msgstr "صفحه پیدا نشد"
+
+msgid "The page you requested does not exist."
+msgstr "صفحه‌ای که درخواست کردید وجود ندارد."
+
+msgid "Return home"
+msgstr "بازگشت به خانه"
+
+msgid "Home"
+msgstr "خانه"
+
+msgid "Catalog"
+msgstr "کاتالوگ"
+
+msgid "Browse the aquatic catalog: shrimp, betta fish, aquariums, and equipment."
+msgstr "مرور کاتالوگ آبزیان: میگو، ماهی بتا، آکواریوم و تجهیزات."
+
+msgid "Breadcrumb"
+msgstr "مسیر صفحه"
+
+msgid "Categories"
+msgstr "دسته‌ها"
+
+msgid "Subcategories"
+msgstr "زیر‌دسته‌ها"
+
+msgid "Filters"
+msgstr "فیلترها"
+
+msgid "Products"
+msgstr "محصولات"
+
+msgid "Product count: {{ counter }}"
+msgstr "تعداد محصولات: {{ counter }}"
+
+msgid "Search"
+msgstr "جستجو"
+
+msgid "Search products"
+msgstr "جستجوی محصولات"
+
+msgid "Search and filter products"
+msgstr "جستجو و فیلتر محصولات"
+
+msgid "Sort"
+msgstr "ترتیب"
+
+msgid "All"
+msgstr "همه"
+
+msgid "Apply"
+msgstr "اعمال"
+
+msgid "Clear"
+msgstr "پاک کردن"
+
+msgid "Clear filters"
+msgstr "پاک کردن فیلترها"
+
+msgid "Newest"
+msgstr "جدیدترین"
+
+msgid "Oldest"
+msgstr "قدیمی‌ترین"
+
+msgid "Name"
+msgstr "نام"
+
+msgid "Yes"
+msgstr "بله"
+
+msgid "No"
+msgstr "خیر"
+
+msgid "No products found"
+msgstr "محصولی یافت نشد"
+
+msgid "Try a different search or clear the filters."
+msgstr "جستجوی دیگری را امتحان کنید یا فیلترها را پاک کنید."
+
+msgid "Pagination"
+msgstr "صفحه‌بندی"
+
+msgid "Previous"
+msgstr "قبلی"
+
+msgid "Next"
+msgstr "بعدی"
+
+msgid "Page {{ number }} of {{ total }}"
+msgstr "صفحه {{ number }} از {{ total }}"
+
+msgid "View product"
+msgstr "مشاهده محصول"
+
+msgid "Product images"
+msgstr "تصاویر محصول"
+
+msgid "Product details"
+msgstr "مشخصات محصول"
+
+msgid "Care summary"
+msgstr "خلاصه نگهداری"
+
+msgid "Online purchase is not available yet. Product availability and pricing will be shown when the ordering modules are released."
+msgstr "خرید آنلاین هنوز در دسترس نیست. موجودی و قیمت محصول هنگام انتشار ماژول‌های سفارش نمایش داده می‌شود."
+
+msgid "Add to cart"
+msgstr "افزودن به سبد خرید"
+
+msgid "Adding an item to the cart does not reserve stock."
+msgstr "افزودن کالا به سبد خرید موجودی را رزرو نمی‌کند."
+
+msgid "Adding to the cart does not reserve stock. Price, tax, and shipping are shown only at checkout when the pricing policy is approved."
+msgstr "افزودن به سبد خرید موجودی را رزرو نمی‌کند. قیمت، مالیات و ارسال فقط هنگام تأیید سیاست قیمت‌گذاری در تسویه نمایش داده می‌شود."
+
+msgid "Amount"
+msgstr "مبلغ"
+
+msgid "An account is required to use the cart and place an order."
+msgstr "برای استفاده از سبد خرید و ثبت سفارش به حساب کاربری نیاز است."
+
+msgid "Aquatic Intelligence Platform — cart, orders, and test-mode checkout. Live payments, shipping, refunds, and tax are not available yet."
+msgstr "پلتفرم هوش آبزیان — سبد خرید، سفارش‌ها و تسویه آزمایشی. پرداخت زنده، ارسال، بازپرداخت و مالیات هنوز در دسترس نیست."
+
+msgid "Back to cart"
+msgstr "بازگشت به سبد خرید"
+
+msgid "Back to orders"
+msgstr "بازگشت به سفارش‌ها"
+
+msgid "Browse the catalog to add products."
+msgstr "برای افزودن محصول به کاتالوگ بروید."
+
+msgid "Cancel unpaid order"
+msgstr "لغو سفارش پرداخت‌نشده"
+
+msgid "Cancelled"
+msgstr "لغو‌شده"
+
+msgid "Cart"
+msgstr "سبد خرید"
+
+msgid "Cart summary"
+msgstr "خلاصه سبد خرید"
+
+msgid "Checkout"
+msgstr "تسویه حساب"
+
+msgid "Checkout and totals are disabled until pricing, tax, shipping, and payment policies are approved."
+msgstr "تسویه و جمع‌ها تا تأیید سیاست قیمت، مالیات، ارسال و پرداخت غیرفعال است."
+
+msgid "Checkout unavailable"
+msgstr "تسویه در دسترس نیست"
+
+msgid "Clear cart"
+msgstr "پاک کردن سبد خرید"
+
+msgid "Email"
+msgstr "ایمیل"
+
+msgid "Financial status"
+msgstr "وضعیت مالی"
+
+msgid "Fulfilment status"
+msgstr "وضعیت تحویل"
+
+msgid "History"
+msgstr "تاریخچه"
+
+msgid "Intent status"
+msgstr "وضعیت قصد پرداخت"
+
+msgid "Latest attempt"
+msgstr "آخرین تلاش"
+
+msgid "No history yet."
+msgstr "هنوز تاریخچه‌ای نیست."
+
+msgid "No payment obligation exists for this order."
+msgstr "این سفارش تعهد پرداختی ندارد."
+
+msgid "Online checkout is disabled. Pricing, tax, shipping, and live payment policies are not approved for production yet."
+msgstr "تسویه آنلاین غیرفعال است. سیاست قیمت، مالیات، ارسال و پرداخت زنده هنوز برای تولید تأیید نشده است."
+
+msgid "Order details"
+msgstr "جزئیات سفارش"
+
+msgid "Order lines (frozen snapshot)"
+msgstr "ردیف‌های سفارش (عکس لحظه‌ای ثابت)"
+
+msgid "Order reference"
+msgstr "شناسه سفارش"
+
+msgid "Orders"
+msgstr "سفارش‌ها"
+
+msgid "Password"
+msgstr "گذرواژه"
+
+msgid "Pay now"
+msgstr "پرداخت اکنون"
+
+msgid "Payment"
+msgstr "پرداخت"
+
+msgid "Payment is captured, but stock commitment needs staff resolution. The payment record is preserved."
+msgstr "پرداخت ثبت شده است، اما تأیید موجودی به بررسی کارکنان نیاز دارد. سابقه پرداخت حفظ شده است."
+
+msgid "Payment status is being confirmed. Retry is disabled while an earlier attempt is unresolved."
+msgstr "وضعیت پرداخت در حال تأیید است. تا تعیین تکلیف تلاش قبلی، تلاش دوباره غیرفعال است."
+
+msgid "Place order"
+msgstr "ثبت سفارش"
+
+msgid "Proceed to checkout"
+msgstr "ادامه به تسویه حساب"
+
+msgid "Provider"
+msgstr "درگاه"
+
+msgid "Quantity"
+msgstr "تعداد"
+
+msgid "Remove"
+msgstr "حذف"
+
+msgid "Return to payment session"
+msgstr "بازگشت به نشست پرداخت"
+
+msgid "Sign in"
+msgstr "ورود"
+
+msgid "Sign in to add this product to your cart."
+msgstr "برای افزودن این محصول به سبد خرید وارد شوید."
+
+msgid "Sign out"
+msgstr "خروج"
+
+msgid "Stock status"
+msgstr "وضعیت موجودی"
+
+msgid "Submitting creates reservation, order, and payment intent atomically. No stock is committed and no payment is captured at this step."
+msgstr "ثبت سفارش رزرو، سفارش و قصد پرداخت را به‌صورت یکجا می‌سازد. در این مرحله موجودی تخصیص نمی‌یابد و پرداختی ثبت نمی‌شود."
+
+msgid "Subtotal"
+msgstr "جمع کل"
+
+msgid "Test checkout mode: amounts are test estimates using catalog integer Rial data. No real payment or shipping is active."
+msgstr "حالت تسویه آزمایشی: مبلغ‌ها تخمین آزمایشی با داده‌های صحیح ریالی کاتالوگ هستند. هیچ پرداخت واقعی یا ارسالی فعال نیست."
+
+msgid "Test estimate only. Tax and shipping are not configured; no discount or shipping policy is applied."
+msgstr "فقط تخمین آزمایشی. مالیات و ارسال تنظیم نشده؛ تخفیف یا سیاست ارسالی اعمال نمی‌شود."
+
+msgid "Test payment adapter: no real money moves."
+msgstr "آداپتور پرداخت آزمایشی: هیچ پول واقعی جابه‌جا نمی‌شود."
+
+msgid "Test price boundary: catalog integer Rial unit price; tax = 0 (ODD-04 open); no discount or shipping (ODD-02 open)."
+msgstr "مرز قیمت آزمایشی: قیمت واحد صحیح ریالی کاتالوگ؛ مالیات = ۰ (تصمیم ODD-04 باز)؛ بدون تخفیف یا ارسال (تصمیم ODD-02 باز)."
+
+msgid "This item is no longer available for purchase."
+msgstr "این کالا دیگر برای خرید در دسترس نیست."
+
+msgid "Total"
+msgstr "جمع"
+
+msgid "Unavailable product"
+msgstr "کالای ناموجود"
+
+msgid "Update"
+msgstr "به‌روزرسانی"
+
+msgid "You have no orders yet."
+msgstr "هنوز سفارشی ندارید."
+
+msgid "Your cart is empty."
+msgstr "سبد خرید شما خالی است."

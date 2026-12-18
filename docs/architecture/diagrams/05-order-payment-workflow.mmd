@@ -1,0 +1,91 @@
+sequenceDiagram
+    autonumber
+    actor C as Registered customer
+    participant W as Django web (checkout / result page)
+    participant INV as inventory service
+    participant ORD as orders service
+    participant PAY as payments service
+    participant GW as Payment gateway (mock or sandbox)
+    participant SH as shipping service
+    participant WK as worker (outbox / reconciliation)
+
+    Note over C,W: Checkout submission — one short database transaction, no provider call inside it
+    C->>W: POST checkout (cart, address, shipping method, submission key)
+    W->>INV: reserve whole cart (ready_for_sale only; reservation group, row locks, one transaction)
+    INV-->>W: group + allocation rows with expires_at; reserved bucket increases; on_hand unchanged
+    W->>ORD: create order (financial unpaid, stock reserved) and immutable line snapshots
+    W->>PAY: create payment intent only (status created; no PaymentAttempt)
+    Note over W: transaction committed — no lock is held during provider call
+
+    Note over W,PAY: Payment initiation — payments.services.initiate is the only PaymentAttempt creator
+    W->>PAY: initiate(intent_id, request_id)
+    PAY->>PAY: short transaction: lock intent; if allowed insert one attempt initiated, intent initiation_pending
+    PAY->>INV: protect_reservation(order_ref) sets bounded hold while attempt unresolved
+    Note over W: initiation committed — provider call runs outside any transaction
+    W->>GW: create_payment (amount in Rial, currency IRR, callback; 3 s connect / 8 s read / 15 s total)
+    alt provider accepted
+        GW-->>W: authority + redirect URL
+        W->>PAY: short transaction: store authority on this attempt, status redirected, intent awaiting_payment
+        W-->>C: redirect to gateway
+    else provider explicitly rejected
+        GW-->>W: documented error
+        W->>PAY: short transaction: attempt failed (order stays unpaid, retry allowed only when no unresolved attempt)
+        W-->>C: payment error page with retry
+    else timeout or ambiguous response
+        GW-->>W: no usable answer
+        W->>PAY: short transaction: attempt unknown (not failed), reconciliation queue
+        W-->>C: result page says "payment status is being confirmed"; retry disabled
+        Note over PAY: Any unresolved attempt (initiated/redirected/verification_pending/unknown/amount_mismatch)<br/>blocks a new attempt for the same intent until terminal resolution
+    end
+
+    C->>GW: pay
+    GW-->>W: callback (Authority, Status OK or NOK)
+    Note over W,GW: Callback step 1 — NOK and OK are triggers only; short transaction claims verification
+    W->>PAY: correlate authority to stored attempt; lock Intent then Attempt; claim verification token
+    Note over W: transaction committed — no lock held during verification
+
+    Note over W,GW: Callback step 2 — verify/inquiry outside any database transaction
+    W->>GW: verify (authority, expected amount in Rial; connect/read timeouts)
+    alt verified (100) or correlated already-verified (101)
+        GW-->>W: code 100 or correlated 101 with ref_id/fee
+        Note over W,PAY: Callback step 3a — short transaction: capture and order-paid fact (no stock dependency)
+        W->>PAY: lock Intent then Attempt; attempt captured, intent captured; outbox payment.captured
+        W->>INV: mark_captured(order_ref) sets no-expiry hold (no stock quantity change)
+        W->>ORD: mark_paid_financial(order_ref, payment_ref, captured_amount_rial) sets financial_status paid; outbox order.paid
+        Note over W,ORD,INV: Callback step 3b — separate short transaction: inventory commitment only
+        W->>INV: commit_reservation(order_ref) — lock Order, ReservationGroup, Reservations, Pools/Units
+        alt reservation active or captured-held and stock present
+            INV-->>W: reserved -q, committed +q, on_hand unchanged; group committed; outbox inventory.stock_committed
+            W->>ORD: mark_stock_outcome(order_ref, committed) — stock_status committed; financial_status stays paid
+        else reservation expired/released or stock unavailable
+            INV-->>W: InventoryShortfall + reconciliation issue; stock never negative
+            W->>ORD: mark_stock_outcome(order_ref, shortfall) — stock_status needs_stock_resolution; outbox order.needs_stock_resolution
+            Note over ORD: financial_status stays paid; payment stays captured; on_hand unchanged;<br/>owner alerted to refund or reallocate
+        end
+    else failed / amount mismatch
+        GW-->>W: negative code (for example -50) or documented not-paid (-51)
+        W->>PAY: short transaction: failed (terminal) or amount_mismatch (unresolved, retry blocked, issue open)
+    else NOK verified as not paid
+        GW-->>W: verify/inquiry not-paid result
+        W->>PAY: short transaction: failed (only after server verification, never from query alone)
+    else timeout or unreadable response
+        GW-->>W: no usable answer
+        W->>PAY: short transaction: attempt unknown (not failed) + queue reconciliation
+    end
+
+    Note over W,SH: Fulfilment — physical stock remains on_hand through packing and leaves only at dispatch
+    W->>SH: pack_shipment (requires order paid and stock committed)
+    SH->>INV: pack_order_lines — zero-delta packing movement; unit committed -> packed
+    W->>SH: dispatch_shipment (handover to carrier)
+    SH->>INV: dispatch_order_lines — on_hand -q, committed -q; unit packed -> dispatched; outbox inventory.dispatched
+    Note over INV: Dispatch is the physical stock-exit event
+    W->>SH: mark_delivered
+    SH->>INV: record_delivery — zero-delta delivery movement; unit dispatched -> delivered
+    Note over INV: Delivery updates fulfilment only; stock is not decremented again
+
+    W-->>C: result page served by web process from committed database state
+    WK->>PAY: every minute: reconcile unknown/stale/amount_mismatch attempts, send notifications
+    WK->>PAY: every minute: fulfil_captured(order_ref) retries step 3b after a crash between 3a and 3b
+    Note over PAY: Escalation: unknown > 10 min, stuck verification claim > 15 min;<br/>claim stale after 2 min can be reclaimed; new attempts stay blocked while unresolved
+    Note over INV: Reservation expiry reads only local holds (bounded grace 30 min, max hold 60 min);<br/>inventory never reads payments; captured_awaiting_commit cannot expire
+    Note over WK: worker never serves the payment result page and never holds the private ledger credential

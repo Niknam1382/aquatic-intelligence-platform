@@ -1,0 +1,342 @@
+{
+  "baseUrl": "http://127.0.0.1:8019",
+  "executablePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "mode": "normal",
+  "viewports": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "results": [
+    {
+      "mode": "normal",
+      "viewport": 320,
+      "language": "fa",
+      "dir": "rtl",
+      "status": 200,
+      "structure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "hasMain": true,
+        "hasSkipLink": true,
+        "duplicateIds": [],
+        "activeLang": "fa",
+        "buttonsWithoutName": 0
+      },
+      "overflow": {
+        "innerWidth": 320,
+        "docScrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "docClientWidth": 320
+      },
+      "theme": {
+        "initial": {
+          "theme": "system",
+          "bg": "#f3f7f6",
+          "primary": "#0b6b6a"
+        },
+        "dark": {
+          "theme": "dark",
+          "bg": "#051211",
+          "cookie": "django_language=fa; aip_theme=dark"
+        },
+        "light": {
+          "theme": "light",
+          "bg": "#f3f7f6"
+        }
+      },
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a1-shell\\fa-320.png"
+    },
+    {
+      "mode": "normal",
+      "viewport": 320,
+      "language": "en",
+      "dir": "ltr",
+      "status": 200,
+      "structure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "hasMain": true,
+        "hasSkipLink": true,
+        "duplicateIds": [],
+        "activeLang": "en",
+        "buttonsWithoutName": 0
+      },
+      "overflow": {
+        "innerWidth": 320,
+        "docScrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "docClientWidth": 320
+      },
+      "theme": {
+        "initial": {
+          "theme": "system",
+          "bg": "#f3f7f6",
+          "primary": "#0b6b6a"
+        },
+        "dark": {
+          "theme": "dark",
+          "bg": "#051211",
+          "cookie": "django_language=en; aip_theme=dark"
+        },
+        "light": {
+          "theme": "light",
+          "bg": "#f3f7f6"
+        }
+      },
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a1-shell\\en-320.png"
+    },
+    {
+      "mode": "normal",
+      "viewport": 390,
+      "language": "fa",
+      "dir": "rtl",
+      "status": 200,
+      "structure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "hasMain": true,
+        "hasSkipLink": true,
+        "duplicateIds": [],
+        "activeLang": "fa",
+        "buttonsWithoutName": 0
+      },
+      "overflow": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "docClientWidth": 390
+      },
+      "theme": {
+        "initial": {
+          "theme": "system",
+          "bg": "#f3f7f6",
+          "primary": "#0b6b6a"
+        },
+        "dark": {
+          "theme": "dark",
+          "bg": "#051211",
+          "cookie": "django_language=fa; aip_theme=dark"
+        },
+        "light": {
+          "theme": "light",
+          "bg": "#f3f7f6"
+        }
+      },
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a1-shell\\fa-390.png"
+    },
+    {
+      "mode": "normal",
+      "viewport": 390,
+      "language": "en",
+      "dir": "ltr",
+      "status": 200,
+      "structure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "hasMain": true,
+        "hasSkipLink": true,
+        "duplicateIds": [],
+        "activeLang": "en",
+        "buttonsWithoutName": 0
+      },
+      "overflow": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "docClientWidth": 390
+      },
+      "theme": {
+        "initial": {
+          "theme": "system",
+          "bg": "#f3f7f6",
+          "primary": "#0b6b6a"
+        },
+        "dark": {
+          "theme": "dark",
+          "bg": "#051211",
+          "cookie": "django_language=en; aip_theme=dark"
+        },
+        "light": {
+          "theme": "light",
+          "bg": "#f3f7f6"
+        }
+      },
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a1-shell\\en-390.png"
+    },
+    {
+      "mode": "normal",
+      "viewport": 768,
+      "language": "fa",
+      "dir": "rtl",
+      "status": 200,
+      "structure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "hasMain": true,
+        "hasSkipLink": true,
+        "duplicateIds": [],
+        "activeLang": "fa",
+        "buttonsWithoutName": 0
+      },
+      "overflow": {
+        "innerWidth": 768,
+        "docScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "docClientWidth": 768
+      },
+      "theme": {
+        "initial": {
+          "theme": "system",
+          "bg": "#f3f7f6",
+          "primary": "#0b6b6a"
+        },
+        "dark": {
+          "theme": "dark",
+          "bg": "#051211",
+          "cookie": "django_language=fa; aip_theme=dark"
+        },
+        "light": {
+          "theme": "light",
+          "bg": "#f3f7f6"
+        }
+      },
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a1-shell\\fa-768.png"
+    },
+    {
+      "mode": "normal",
+      "viewport": 768,
+      "language": "en",
+      "dir": "ltr",
+      "status": 200,
+      "structure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "hasMain": true,
+        "hasSkipLink": true,
+        "duplicateIds": [],
+        "activeLang": "en",
+        "buttonsWithoutName": 0
+      },
+      "overflow": {
+        "innerWidth": 768,
+        "docScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "docClientWidth": 768
+      },
+      "theme": {
+        "initial": {
+          "theme": "system",
+          "bg": "#f3f7f6",
+          "primary": "#0b6b6a"
+        },
+        "dark": {
+          "theme": "dark",
+          "bg": "#051211",
+          "cookie": "django_language=en; aip_theme=dark"
+        },
+        "light": {
+          "theme": "light",
+          "bg": "#f3f7f6"
+        }
+      },
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a1-shell\\en-768.png"
+    },
+    {
+      "mode": "normal",
+      "viewport": 1440,
+      "language": "fa",
+      "dir": "rtl",
+      "status": 200,
+      "structure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "hasMain": true,
+        "hasSkipLink": true,
+        "duplicateIds": [],
+        "activeLang": "fa",
+        "buttonsWithoutName": 0
+      },
+      "overflow": {
+        "innerWidth": 1440,
+        "docScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "docClientWidth": 1440
+      },
+      "theme": {
+        "initial": {
+          "theme": "system",
+          "bg": "#f3f7f6",
+          "primary": "#0b6b6a"
+        },
+        "dark": {
+          "theme": "dark",
+          "bg": "#051211",
+          "cookie": "django_language=fa; aip_theme=dark"
+        },
+        "light": {
+          "theme": "light",
+          "bg": "#f3f7f6"
+        }
+      },
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a1-shell\\fa-1440.png"
+    },
+    {
+      "mode": "normal",
+      "viewport": 1440,
+      "language": "en",
+      "dir": "ltr",
+      "status": 200,
+      "structure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "hasMain": true,
+        "hasSkipLink": true,
+        "duplicateIds": [],
+        "activeLang": "en",
+        "buttonsWithoutName": 0
+      },
+      "overflow": {
+        "innerWidth": 1440,
+        "docScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "docClientWidth": 1440
+      },
+      "theme": {
+        "initial": {
+          "theme": "system",
+          "bg": "#f3f7f6",
+          "primary": "#0b6b6a"
+        },
+        "dark": {
+          "theme": "dark",
+          "bg": "#051211",
+          "cookie": "django_language=en; aip_theme=dark"
+        },
+        "light": {
+          "theme": "light",
+          "bg": "#f3f7f6"
+        }
+      },
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a1-shell\\en-1440.png"
+    },
+    {
+      "mode": "reduced-motion",
+      "viewport": 390,
+      "matches": true,
+      "transitionDuration": "1e-06s",
+      "animationDuration": "1e-06s"
+    }
+  ],
+  "failures": [],
+  "passed": true
+}

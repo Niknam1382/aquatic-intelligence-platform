@@ -1,0 +1,75 @@
+flowchart TB
+    %% Dependency direction: arrows point HIGHER layer -> LOWER layer (L5 -> L0).
+    %% A module never imports a module in a higher layer. Same-layer imports only where the dependency table allows them.
+    %% L0 is the shared foundation (core is the shared kernel). Cycles are rejected by import-linter in CI.
+    %% Authoritative module graph is SYSTEM_ARCHITECTURE.md section 5.1.
+    %% Explicit same-layer exceptions (acyclic): media->audit; inventory->catalog; promotions->catalog; shipping->catalog; shipping->orders; shipping->inventory; payments->orders; payments->inventory; livestock->inventory; livestock->catalog; livestock->species; breeding->inventory; breeding->species; knowledge->species; orders->catalog; checkout->cart; seo->cms; cms->reviews; assistant->seo; assistant->aquariums; aquariums->compatibility.
+    %% inventory never imports payments; no module imports private_ledger.
+    classDef l0 fill:#2d2d2d,stroke:#111111,color:#ffffff
+    classDef l1 fill:#124e78,stroke:#0b3550,color:#ffffff
+    classDef l2 fill:#0f3d3e,stroke:#0a2a2a,color:#ffffff
+    classDef l3 fill:#8a5a00,stroke:#5c3c00,color:#ffffff
+    classDef l4 fill:#5b2a6b,stroke:#3a1a45,color:#ffffff
+    classDef l5 fill:#7a2e2e,stroke:#4f1c1c,color:#ffffff
+
+    subgraph l5g["L5 Presentation (thin)"]
+        admin_console["admin_console<br/>custom dashboard UI"]:::l5
+        storefront["storefront templates<br/>in web project, no domain logic"]:::l5
+    end
+
+    subgraph l4g["L4 Finance and analytics (read-mostly)"]
+        accounting["accounting<br/>business ledger, COGS, reports"]:::l4
+        reporting["reporting<br/>BI read models, dashboards"]:::l4
+        private_ledger["private_ledger<br/>owner-only, separate database"]:::l4
+    end
+
+    subgraph l3g["L3 Orchestration and experience"]
+        cart["cart"]:::l3
+        checkout["checkout<br/>orchestrates cart, inventory,<br/>shipping, promotions, orders, payments"]:::l3
+        compatibility["compatibility"]:::l3
+        aquariums["aquariums"]:::l3
+        assistant["assistant<br/>gateway, conversations, retrieval"]:::l3
+        seo["seo<br/>core, growth, assistant drafts"]:::l3
+        cms["cms<br/>pages, page builder"]:::l3
+        notifications["notifications"]:::l3
+        support["support<br/>tickets, DOA claims"]:::l3
+        reviews["reviews<br/>reviews, wishlist"]:::l3
+    end
+
+    subgraph l2g["L2 Domain"]
+        catalog["catalog<br/>categories, products, attributes"]:::l2
+        inventory["inventory<br/>stock pools, units, ledger"]:::l2
+        livestock["livestock<br/>batches, readiness, passport"]:::l2
+        breeding["breeding<br/>colonies, cycles, costs"]:::l2
+        orders["orders<br/>order aggregate, statuses"]:::l2
+        payments["payments<br/>intents, transactions, refunds"]:::l2
+        shipping["shipping<br/>methods, zones, eligibility, packages"]:::l2
+        promotions["promotions<br/>discounts, campaigns"]:::l2
+        species["species<br/>species profiles"]:::l2
+        knowledge["knowledge<br/>articles, reviews, sources"]:::l2
+    end
+
+    subgraph l1g["L1 Identity and access"]
+        identity["identity<br/>users, auth, roles, MFA"]:::l1
+        customers["customers<br/>profile, addresses"]:::l1
+    end
+
+    subgraph l0g["L0 Foundation (shared kernel: core)"]
+        core["core<br/>platform config, feature flags"]:::l0
+        audit["audit<br/>audit log"]:::l0
+        jobs["jobs<br/>outbox, task dispatch, retries"]:::l0
+        observability["observability<br/>logging, health, metrics"]:::l0
+        media["media<br/>assets, variants, usage"]:::l0
+    end
+
+    l5g --> l4g
+    l5g --> l3g
+    l4g --> l2g
+    l4g --> l3g
+    l3g --> l2g
+    l3g --> l1g
+    l2g --> l1g
+    l2g --> l0g
+    l1g --> l0g
+    l3g --> l0g
+    l4g --> l0g

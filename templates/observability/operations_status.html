@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="commerce-panel" aria-labelledby="ops-title">
+  <h1 id="ops-title" class="section-title">Operations health</h1>
+  <p>Overall status: <strong>{{ payload.status }}</strong></p>
+  <h2>Checks</h2>
+  <ul>
+    {% for name, value in payload.checks.items %}<li>{{ name }}: <strong>{{ value }}</strong></li>{% endfor %}
+  </ul>
+  <h2>Operational indicators</h2>
+  <ul>
+    {% for name, value in payload.operations.items %}<li>{{ name }}: <strong>{{ value }}</strong></li>{% empty %}<li>No indicators reported.</li>{% endfor %}
+  </ul>
+</section>
+{% endblock %}

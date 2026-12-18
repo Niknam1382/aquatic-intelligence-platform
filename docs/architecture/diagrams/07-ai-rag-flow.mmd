@@ -1,0 +1,30 @@
+sequenceDiagram
+    autonumber
+    actor U as Visitor or customer
+    participant W as Django assistant endpoint
+    participant CTRL as access control and quota
+    participant RAG as retrieval service
+    participant LLM as LLM provider
+    participant DB as PostgreSQL
+
+    U->>W: send message (conversation id or guest token)
+    W->>CTRL: identify actor, check workflow permission
+    CTRL->>DB: guest message count / user quota / rate limit
+    alt limit reached
+        CTRL-->>U: require login or return quota message
+    else allowed
+        CTRL->>RAG: build retrieval query with actor scope
+        RAG->>DB: search allowed sources only<br/>public catalog, species, knowledge,<br/>own orders, own aquariums
+        DB-->>RAG: ranked chunks with metadata
+        RAG-->>W: context + citations + permission tags
+        W->>DB: store user message record
+        W->>LLM: system prompt + context + history (timeout, token cap)
+        alt provider available
+            LLM-->>W: answer + citations
+            W->>DB: store assistant message, token usage
+            W-->>U: answer with cited sources
+        else timeout or provider error
+            W-->>U: friendly fallback message
+            Note over W: storefront pages never depend on LLM
+        end
+    end

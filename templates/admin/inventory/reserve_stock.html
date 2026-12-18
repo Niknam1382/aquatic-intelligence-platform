@@ -1,0 +1,22 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">{% trans "Home" %}</a> › <a href="{% url 'admin:inventory_stockreservationgroup_changelist' %}">Reservation groups</a> › Record stock reservation</div>
+{% endblock %}
+{% block content %}
+<h1>Record stock reservation</h1>
+{% if messages %}
+  <ul class="messagelist">
+  {% for message in messages %}<li class="{{ message.tags }}">{{ message }}</li>{% endfor %}
+  </ul>
+{% endif %}
+<p>Only <strong>ready_for_sale</strong> pool stock or <strong>available</strong> individual units can be reserved. The submission key is the idempotency key: a retry with the same key and identical request returns the original group; a different request with the same key is rejected. Pool allocation without an explicit pool uses ascending pool ID (ADR-010 §6). Individual stock requires an explicit unit ID.</p>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div class="submit-row">
+    <input type="submit" value="Record reservation" class="default">
+    <a href="{% url 'admin:inventory_stockreservationgroup_changelist' %}" class="button cancel-link">Cancel</a>
+  </div>
+</form>
+{% endblock %}

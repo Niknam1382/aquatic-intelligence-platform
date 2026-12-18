@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ seo.title }}{% endblock %}
+{% block content %}
+{% include "catalog/_breadcrumbs.html" %}
+
+<article class="product-detail" aria-labelledby="product-title">
+  <div class="product-gallery">
+    {% if primary_image %}
+      <figure class="product-main-media">
+        <img src="{{ primary_image.url }}"
+             alt="{{ primary_image.alt_text }}"
+             width="{{ primary_image.width }}"
+             height="{{ primary_image.height }}"
+             decoding="async">
+      </figure>
+      {% if gallery|length > 1 %}
+        <ul class="product-thumbs" aria-label="{% trans 'Product images' %}">
+          {% for image in gallery %}
+            <li>
+              <img src="{{ image.url }}"
+                   alt="{{ image.alt_text }}"
+                   width="{{ image.width }}"
+                   height="{{ image.height }}"
+                   loading="lazy"
+                   decoding="async">
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% else %}
+      <div class="product-detail-placeholder" aria-hidden="true">◈</div>
+    {% endif %}
+  </div>
+
+  <div class="product-info">
+    <h1 id="product-title" class="hero-title product-title">{{ translation.name }}</h1>
+    <p class="product-category">
+      <a href="{% url 'catalog:category' language=language slug=category_translation.slug %}">{{ category_translation.name }}</a>
+    </p>
+    {% if translation.short_description %}
+      <p class="product-short">{{ translation.short_description }}</p>
+    {% endif %}
+    {% if translation.description %}
+      <div class="product-description">{{ translation.description|linebreaks }}</div>
+    {% endif %}
+    {% if translation.care_summary %}
+      <section class="product-care" aria-labelledby="care-title">
+        <h2 id="care-title" class="section-title product-section-title">{% trans "Care summary" %}</h2>
+        <div>{{ translation.care_summary|linebreaks }}</div>
+      </section>
+    {% endif %}
+    {% if attributes %}
+      <section class="product-attributes" aria-labelledby="attributes-title">
+        <h2 id="attributes-title" class="section-title product-section-title">{% trans "Product details" %}</h2>
+        <dl class="attribute-list">
+          {% for attribute in attributes %}
+            <div class="attribute-row">
+              <dt>{{ attribute.label }}</dt>
+              <dd>{{ attribute.value }}</dd>
+            </div>
+          {% endfor %}
+        </dl>
+      </section>
+    {% endif %}
+    <div class="purchase-box">
+      {% if request.user.is_authenticated %}
+        <form method="post" action="{% url 'cart_add' language=language %}" class="commerce-form">
+          {% csrf_token %}
+          <input type="hidden" name="product_id" value="{{ product.public_id }}">
+          <input type="hidden" name="next" value="{{ request.path }}">
+          <label for="product-quantity">{% trans "Quantity" %}</label>
+          <input id="product-quantity" class="qty-input" type="number" name="quantity" value="1" min="1" max="99" inputmode="numeric">
+          <button type="submit" class="btn-primary">{% trans "Add to cart" %}</button>
+        </form>
+        <p class="cart-note">{% trans "Adding to the cart does not reserve stock. Price, tax, and shipping are shown only at checkout when the pricing policy is approved." %}</p>
+      {% else %}
+        <p class="purchase-note">
+          {% trans "Sign in to add this product to your cart." %}
+          <a href="/{{ language }}/account/login/?next={{ request.path|urlencode }}">{% trans "Sign in" %}</a>
+        </p>
+      {% endif %}
+    </div>
+  </div>
+</article>
+{% endblock %}

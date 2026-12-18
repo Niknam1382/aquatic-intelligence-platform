@@ -1,0 +1,54 @@
+{% load i18n %}
+<form class="catalog-filters"
+      method="get"
+      action="{{ listing_url }}"
+      hx-get="{{ listing_url }}"
+      hx-target="#catalog-results"
+      hx-swap="innerHTML"
+      hx-push-url="true"
+      role="search"
+      aria-label="{% trans 'Search and filter products' %}">
+  <div class="filter-field">
+    <label for="catalog-search">{% trans "Search" %}</label>
+    <input id="catalog-search" type="search" name="q" value="{{ query }}" maxlength="100"
+           placeholder="{% trans 'Search products' %}" autocomplete="off">
+  </div>
+  {% for group in filter_groups %}
+    <div class="filter-field">
+      <label for="filter-{{ group.key }}">{{ group.label }}</label>
+      {% if group.data_type == "choice" or group.data_type == "multi_choice" %}
+        <select id="filter-{{ group.key }}" name="{{ group.field_name }}">
+          <option value="">{% trans "All" %}</option>
+          {% for option in group.options %}
+            <option value="{{ option.slug }}"{% if option.slug == group.selected %} selected{% endif %}>{{ option.label }}</option>
+          {% endfor %}
+        </select>
+      {% elif group.data_type == "boolean" %}
+        <select id="filter-{{ group.key }}" name="{{ group.field_name }}">
+          <option value="">{% trans "All" %}</option>
+          <option value="true"{% if group.selected == "true" %} selected{% endif %}>{% trans "Yes" %}</option>
+          <option value="false"{% if group.selected == "false" %} selected{% endif %}>{% trans "No" %}</option>
+        </select>
+      {% elif group.data_type == "integer" or group.data_type == "decimal" or group.data_type == "measurement" %}
+        <input id="filter-{{ group.key }}" type="number" step="any" inputmode="decimal"
+               name="{{ group.field_name }}" value="{{ group.selected }}"
+               {% if group.unit %}placeholder="{{ group.unit }}"{% endif %}>
+      {% else %}
+        <input id="filter-{{ group.key }}" type="text" name="{{ group.field_name }}"
+               value="{{ group.selected }}" maxlength="100">
+      {% endif %}
+    </div>
+  {% endfor %}
+  <div class="filter-field">
+    <label for="catalog-sort">{% trans "Sort" %}</label>
+    <select id="catalog-sort" name="sort">
+      {% for option in sort_options %}
+        <option value="{{ option.value }}"{% if option.value == sort %} selected{% endif %}>{{ option.label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="filter-actions">
+    <button type="submit" class="btn-primary">{% trans "Apply" %}</button>
+    <a class="btn-secondary" href="{{ listing_url }}">{% trans "Clear" %}</a>
+  </div>
+</form>

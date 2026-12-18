@@ -1,0 +1,692 @@
+{
+  "passed": true,
+  "workflowSteps": 24,
+  "viewportCases": 52,
+  "failures": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "workflow": [
+    {
+      "step": "manager login",
+      "ok": true,
+      "email": "inventory-manager@example.com"
+    },
+    {
+      "step": "grouped receipt via admin",
+      "ok": true,
+      "poolId": "1",
+      "row": "1 fa24ad0d-db23-4237-96a8-77e5b719567e (pool) ready_for_sale 20 0 0 20 - Adjust Reclassify"
+    },
+    {
+      "step": "grouped reservation created",
+      "ok": true,
+      "groupUrl": "http://127.0.0.1:8021/admin/inventory/stockreservationgroup/1/change/",
+      "submissionKey": "843562ef-70fe-4238-a703-3e9bac560770"
+    },
+    {
+      "step": "grouped reservation idempotent retry returned same group",
+      "ok": true
+    },
+    {
+      "step": "over-reservation conflict shown",
+      "ok": true,
+      "message": "Skip to main content Django administration WELCOME, INVENTORY. VIEW SITE / CHANGE PASSWORD / LOG OUT Toggle theme (current theme: auto) Home › Reservation groups › Record stock reservation CATALOG AND PRODUCT ATTRIBUTES MODEL NAME ADD LINK"
+    },
+    {
+      "step": "grouped commit; physical stock remains",
+      "ok": true
+    },
+    {
+      "step": "grouped staging transfer to ready_for_shipping",
+      "ok": true
+    },
+    {
+      "step": "grouped pack recorded (zero stock delta expected in DB verification)",
+      "ok": true
+    },
+    {
+      "step": "grouped dispatch recorded once",
+      "ok": true,
+      "shipmentRef": "a4107c0b-be6c-4172-b989-ee9752c072f3"
+    },
+    {
+      "step": "grouped duplicate dispatch submitted (DB verification expects one dispatch movement)",
+      "ok": true
+    },
+    {
+      "step": "grouped delivery recorded (zero stock delta expected in DB verification)",
+      "ok": true
+    },
+    {
+      "step": "grouped movement history inspected",
+      "ok": true
+    },
+    {
+      "step": "individual unit received",
+      "ok": true,
+      "unitId": "1",
+      "serial": "A3-BETTA-1797577391407"
+    },
+    {
+      "step": "individual unit reserved",
+      "ok": true,
+      "unitGroupUrl": "http://127.0.0.1:8021/admin/inventory/stockreservationgroup/2/change/"
+    },
+    {
+      "step": "competing unit reservation rejected",
+      "ok": true
+    },
+    {
+      "step": "individual unit committed",
+      "ok": true
+    },
+    {
+      "step": "individual unit packed",
+      "ok": true
+    },
+    {
+      "step": "individual unit dispatched once",
+      "ok": true
+    },
+    {
+      "step": "individual unit delivered (zero stock delta expected in DB verification)",
+      "ok": true
+    },
+    {
+      "step": "individual movement history inspected",
+      "ok": true
+    },
+    {
+      "step": "anonymous access and forged POST redirected to login",
+      "ok": true
+    },
+    {
+      "step": "customer blocked from inventory admin",
+      "ok": true
+    },
+    {
+      "step": "content editor blocked with 403",
+      "ok": true,
+      "forgedStatus": 403
+    },
+    {
+      "step": "state-changing action rejects GET",
+      "ok": true
+    }
+  ],
+  "viewports": [
+    {
+      "page": "inventory-overview",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\inventory-overview-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "stockpool-list",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\stockpool-list-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "reserve-form",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reserve-form-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "reservation-group",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reservation-group-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "inventory-overview",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 360,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\inventory-overview-fa-360.png",
+      "ok": true
+    },
+    {
+      "page": "reserve-form",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 360,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reserve-form-fa-360.png",
+      "ok": true
+    },
+    {
+      "page": "inventory-overview",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 375,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\inventory-overview-fa-375.png",
+      "ok": true
+    },
+    {
+      "page": "reserve-form",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 375,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reserve-form-fa-375.png",
+      "ok": true
+    },
+    {
+      "page": "inventory-overview",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 390,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\inventory-overview-fa-390.png",
+      "ok": true
+    },
+    {
+      "page": "stockpool-list",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 390,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\stockpool-list-fa-390.png",
+      "ok": true
+    },
+    {
+      "page": "reserve-form",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 390,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reserve-form-fa-390.png",
+      "ok": true
+    },
+    {
+      "page": "reservation-group",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 390,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reservation-group-fa-390.png",
+      "ok": true
+    },
+    {
+      "page": "inventory-overview",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 430,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\inventory-overview-fa-430.png",
+      "ok": true
+    },
+    {
+      "page": "reserve-form",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 430,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reserve-form-fa-430.png",
+      "ok": true
+    },
+    {
+      "page": "inventory-overview",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\inventory-overview-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "stockpool-list",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\stockpool-list-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "reserve-form",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reserve-form-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "reservation-group",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reservation-group-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "inventory-overview",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1024,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\inventory-overview-fa-1024.png",
+      "ok": true
+    },
+    {
+      "page": "reserve-form",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1024,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reserve-form-fa-1024.png",
+      "ok": true
+    },
+    {
+      "page": "inventory-overview",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\inventory-overview-fa-1280.png",
+      "ok": true
+    },
+    {
+      "page": "reserve-form",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reserve-form-fa-1280.png",
+      "ok": true
+    },
+    {
+      "page": "inventory-overview",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1440,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\inventory-overview-fa-1440.png",
+      "ok": true
+    },
+    {
+      "page": "stockpool-list",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1440,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\stockpool-list-fa-1440.png",
+      "ok": true
+    },
+    {
+      "page": "reserve-form",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1440,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reserve-form-fa-1440.png",
+      "ok": true
+    },
+    {
+      "page": "reservation-group",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1440,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reservation-group-fa-1440.png",
+      "ok": true
+    },
+    {
+      "page": "inventory-overview",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\inventory-overview-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "stockpool-list",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\stockpool-list-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "reserve-form",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reserve-form-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "reservation-group",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reservation-group-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "inventory-overview",
+      "language": "en",
+      "direction": "ltr",
+      "width": 360,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\inventory-overview-en-360.png",
+      "ok": true
+    },
+    {
+      "page": "reserve-form",
+      "language": "en",
+      "direction": "ltr",
+      "width": 360,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reserve-form-en-360.png",
+      "ok": true
+    },
+    {
+      "page": "inventory-overview",
+      "language": "en",
+      "direction": "ltr",
+      "width": 375,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\inventory-overview-en-375.png",
+      "ok": true
+    },
+    {
+      "page": "reserve-form",
+      "language": "en",
+      "direction": "ltr",
+      "width": 375,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reserve-form-en-375.png",
+      "ok": true
+    },
+    {
+      "page": "inventory-overview",
+      "language": "en",
+      "direction": "ltr",
+      "width": 390,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\inventory-overview-en-390.png",
+      "ok": true
+    },
+    {
+      "page": "stockpool-list",
+      "language": "en",
+      "direction": "ltr",
+      "width": 390,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\stockpool-list-en-390.png",
+      "ok": true
+    },
+    {
+      "page": "reserve-form",
+      "language": "en",
+      "direction": "ltr",
+      "width": 390,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reserve-form-en-390.png",
+      "ok": true
+    },
+    {
+      "page": "reservation-group",
+      "language": "en",
+      "direction": "ltr",
+      "width": 390,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reservation-group-en-390.png",
+      "ok": true
+    },
+    {
+      "page": "inventory-overview",
+      "language": "en",
+      "direction": "ltr",
+      "width": 430,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\inventory-overview-en-430.png",
+      "ok": true
+    },
+    {
+      "page": "reserve-form",
+      "language": "en",
+      "direction": "ltr",
+      "width": 430,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reserve-form-en-430.png",
+      "ok": true
+    },
+    {
+      "page": "inventory-overview",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\inventory-overview-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "stockpool-list",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\stockpool-list-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "reserve-form",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reserve-form-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "reservation-group",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reservation-group-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "inventory-overview",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1024,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\inventory-overview-en-1024.png",
+      "ok": true
+    },
+    {
+      "page": "reserve-form",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1024,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reserve-form-en-1024.png",
+      "ok": true
+    },
+    {
+      "page": "inventory-overview",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\inventory-overview-en-1280.png",
+      "ok": true
+    },
+    {
+      "page": "reserve-form",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reserve-form-en-1280.png",
+      "ok": true
+    },
+    {
+      "page": "inventory-overview",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1440,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\inventory-overview-en-1440.png",
+      "ok": true
+    },
+    {
+      "page": "stockpool-list",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1440,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\stockpool-list-en-1440.png",
+      "ok": true
+    },
+    {
+      "page": "reserve-form",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1440,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reserve-form-en-1440.png",
+      "ok": true
+    },
+    {
+      "page": "reservation-group",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1440,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "screenshot": "docs\\reports\\artifacts\\a5-acceptance\\a3-inventory\\reservation-group-en-1440.png",
+      "ok": true
+    }
+  ]
+}

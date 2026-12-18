@@ -1,0 +1,20 @@
+{% load i18n %}
+<div id="catalog-results" class="catalog-results" aria-live="polite">
+  <p class="results-count" role="status">
+    {% blocktrans with counter=total_count %}Product count: {{ counter }}{% endblocktrans %}
+  </p>
+  {% if cards %}
+    <div class="product-grid">
+      {% for card in cards %}
+        {% include "catalog/_product_card.html" %}
+      {% endfor %}
+    </div>
+    {% include "catalog/_pagination.html" %}
+  {% else %}
+    <div class="empty-state" role="status">
+      <h2 class="empty-title">{% trans "No products found" %}</h2>
+      <p class="empty-text">{% trans "Try a different search or clear the filters." %}</p>
+      <a class="btn-secondary" href="{{ listing_url }}">{% trans "Clear filters" %}</a>
+    </div>
+  {% endif %}
+</div>

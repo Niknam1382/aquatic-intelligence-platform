@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Aquatic Intelligence Platform" %}{% endblock %}
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <p class="eyebrow">{% trans "Engineering foundation · Mission A1" %}</p>
+  <h1 id="hero-title" class="hero-title">{% trans "A calm, precise core for aquatic commerce and intelligence." %}</h1>
+  <p class="hero-text">{% trans "The server-rendered foundation is live: a bilingual shell, secure identity, an append-only audit log, and a transactional outbox on PostgreSQL." %}</p>
+  <div class="mt-6 flex flex-wrap gap-3">
+    <a class="btn-primary" href="#foundation">{% trans "Explore the foundation" %}</a>
+    <a class="btn-secondary" href="#operations">{% trans "View system status" %}</a>
+  </div>
+</section>
+
+<section id="foundation" class="section" aria-labelledby="foundation-title">
+  <h2 id="foundation-title" class="section-title">{% trans "Foundation implemented in this mission" %}</h2>
+  <div class="pillars">
+    <article class="card">
+      <h3>{% trans "Aquatic Store" %}</h3>
+      <p>{% trans "Identity, roles, audit, and secure defaults are ready for the future catalog, inventory, and checkout modules." %}</p>
+    </article>
+    <article class="card">
+      <h3>{% trans "Aquatic Intelligence" %}</h3>
+      <p>{% trans "A clear layer boundary keeps read-heavy guidance and AI workflows separate from commerce truth." %}</p>
+    </article>
+    <article class="card">
+      <h3>{% trans "Aquatic Business OS" %}</h3>
+      <p>{% trans "Outbox events, worker heartbeats, and honest readiness signals prepare operations for reliable background work." %}</p>
+    </article>
+  </div>
+  <ul class="check-list">
+    <li>{% trans "Custom email-first user model with role-based, server-side capability checks" %}</li>
+    <li>{% trans "Append-only audit log protected in application code and by a PostgreSQL trigger" %}</li>
+    <li>{% trans "Transactional outbox with idempotent handlers, retry backoff, dead-letter, and safe replay" %}</li>
+    <li>{% trans "Readiness reports database, cache, worker, and scheduler separately" %}</li>
+    <li>{% trans "Server-side English switch that never deletes translation data" %}</li>
+  </ul>
+</section>
+
+<section id="languages" class="section" aria-labelledby="languages-title">
+  <h2 id="languages-title" class="section-title">{% trans "Bilingual by design" %}</h2>
+  <p class="section-text">{% trans "Persian is the default right-to-left language. English can be disabled on the server; stored translations remain intact and return when English is enabled again." %}</p>
+  <p class="section-text">{% trans "Active languages" %}: {% for lang in active_languages %}<span class="tag" lang="{{ lang.code }}">{{ lang.name }}</span>{% endfor %}</p>
+</section>
+
+<section id="operations" class="section" aria-labelledby="operations-title">
+  <h2 id="operations-title" class="section-title">{% trans "Operational visibility" %}</h2>
+  <p class="section-text">{% trans "Health endpoints: /healthz for liveness and /readyz for readiness. Redis failure degrades background work without being reported as a database failure." %}</p>
+  <div id="status-region">
+    {% include "partials/status_panel.html" %}
+  </div>
+  <button type="button"
+          class="btn-secondary mt-4"
+          hx-get="/{{ current_language }}/status/"
+          hx-target="#status-region"
+          hx-swap="innerHTML">
+    {% trans "Refresh status" %}
+  </button>
+  <noscript><p class="mt-2 text-sm opacity-80">{% trans "Refresh requires JavaScript; the initial status above is rendered on the server." %}</p></noscript>
+</section>
+
+<div class="notice" x-data="notice" x-bind:data-visible="visible" x-cloak role="note">
+  <span>{% trans "Foundation build: storefront product pages are intentionally deferred to later missions." %}</span>
+  <button type="button" class="notice-close" x-on:click="dismiss" aria-label="{% trans 'Dismiss' %}">×</button>
+</div>
+{% endblock %}

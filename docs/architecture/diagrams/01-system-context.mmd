@@ -1,0 +1,39 @@
+flowchart LR
+    classDef person fill:#0f3d3e,stroke:#0f3d3e,color:#ffffff
+    classDef system fill:#124e78,stroke:#0b3550,color:#ffffff
+    classDef ext fill:#5b5b5b,stroke:#333333,color:#ffffff
+    classDef ai fill:#7a3e9d,stroke:#4d2666,color:#ffffff
+
+    guest["Guest customer"]:::person
+    customer["Registered customer"]:::person
+    owner["Owner"]:::person
+    staff["Staff by role"]:::person
+
+    subgraph platform["Aquatic Intelligence Platform"]
+        store["Layer 1: Aquatic Store<br/>storefront, cart, checkout,<br/>orders, customer account, tracking"]:::system
+        intel["Layer 2: Aquatic Intelligence<br/>species, knowledge center, compatibility,<br/>planner, AI assistant"]:::system
+        bos["Layer 3: Aquatic Business OS<br/>inventory, breeding, orders,<br/>accounting, growth, reports"]:::system
+        store --> intel
+        bos --> intel
+        bos --> store
+    end
+
+    payment["Payment providers<br/>Zarinpal, BalePay (candidate)"]:::ext
+    email["Email and SMS providers<br/>(provider open)"]:::ext
+    llm["LLM API provider<br/>(OpenAI-compatible)"]:::ai
+    gsc["Google Search Console API<br/>(optional)"]:::ext
+    maps["Shipping service providers<br/>(open decision)"]:::ext
+    media["Object storage / CDN<br/>(open decision)"]:::ext
+
+    guest -->|"browse, 3 AI messages"| store
+    customer -->|"buy, track orders, manage aquariums"| store
+    owner -->|"business dashboard, private ledger"| bos
+    staff -->|"role-scoped back office"| bos
+
+    store -->|"payment request, verify, refund"| payment
+    store -->|"order notifications"| email
+    bos -->|"shipping orchestration"| maps
+    intel -->|"retrieval-grounded prompts"| llm
+    bos -->|"SEO performance data"| gsc
+    store -->|"images and documents"| media
+    payment -->|"payment callback"| store

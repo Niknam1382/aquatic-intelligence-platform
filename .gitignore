@@ -1,0 +1,42 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# --- Django ---
+*.log
+db.sqlite3
+db.sqlite3-journal
+/staticfiles/
+/mediafiles/
+/private_media/
+
+# --- Node / frontend build tools ---
+node_modules/
+npm-debug.log*
+/tailwindcss
+
+# --- Tooling and editors ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Local scratch ---
+tmp/
+*.local
+.freebuff/
+.import_linter_cache/
+
+# Browser screenshots are generated evidence; keep JSON summaries in Git.
+docs/reports/artifacts/**/*.png

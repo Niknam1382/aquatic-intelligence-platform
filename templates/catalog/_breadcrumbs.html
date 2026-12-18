@@ -1,0 +1,14 @@
+{% load i18n %}
+<nav class="breadcrumbs" aria-label="{% trans 'Breadcrumb' %}">
+  <ol>
+    {% for item in breadcrumbs %}
+      <li>
+        {% if item.current == "true" %}
+          <span aria-current="page">{{ item.label }}</span>
+        {% else %}
+          <a href="{{ item.url }}">{{ item.label }}</a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</nav>

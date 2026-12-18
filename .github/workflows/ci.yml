@@ -1,0 +1,392 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Foundation quality checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    services:
+      postgres:
+        image: postgres:18.7
+        env:
+          POSTGRES_DB: aip
+          POSTGRES_USER: aip
+          POSTGRES_PASSWORD: ci-postgres-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U aip -d aip"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+      redis:
+        image: redis:8.2.13-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.test
+      DJANGO_SECRET_KEY: ci-only-secret-key-not-for-production-use-0123456789
+      DJANGO_ALLOWED_HOSTS: testserver,localhost,127.0.0.1
+      DJANGO_JSON_LOGS: "false"
+      DJANGO_LOG_LEVEL: WARNING
+      POSTGRES_DB: aip
+      POSTGRES_USER: aip
+      POSTGRES_PASSWORD: ci-postgres-password
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: "5432"
+      REDIS_URL: redis://127.0.0.1:6379/15
+      CELERY_BROKER_URL: redis://127.0.0.1:6379/14
+      CACHE_KEY_PREFIX: aip-test
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.13.17"
+          enable-cache: true
+
+      - name: Install Python 3.14.11
+        run: uv python install 3.14.11
+
+      - name: Sync Python dependencies from lockfile
+        run: uv sync --frozen --python 3.14.11
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install frontend dependencies from lockfile
+        run: npm ci
+
+      - name: Build frontend assets
+        run: npm run build
+
+      - name: Validate frontend assets and templates
+        run: npm run validate
+
+      - name: Compile translation messages
+        run: uv run python tools/compile_messages.py
+
+      - name: Scan for secrets
+        run: uv run python tools/scan_secrets.py
+
+      - name: Ruff
+        run: uv run ruff check apps config tests tools/compile_messages.py tools/scan_secrets.py tools/seed_inventory_e2e.py tools/inventory_migration_seed.py tools/seed_commerce_e2e.py tools/commerce_migration_seed.py tools/validate_docs_a4.py tools/backup_restore.py tools/backup_restore_check.py tools/db_roles_check.py tools/load_test.py
+
+      - name: MyPy
+        run: uv run mypy apps config
+
+      - name: Django system checks
+        run: uv run python manage.py check --settings=config.settings.test
+
+      - name: Production settings check (MFA enforced)
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.production
+          DJANGO_DEBUG: "false"
+          DJANGO_SECRET_KEY: ci-only-production-check-secret-key-0123456789abcdef
+          DJANGO_ALLOWED_HOSTS: staging.example.test
+          POSTGRES_PASSWORD: ci-only-production-check-password
+          AIP_MFA_ENCRYPTION_KEY: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+        run: uv run python manage.py check --deploy --fail-level ERROR
+
+      - name: Migration drift check
+        run: uv run python manage.py makemigrations --check --dry-run --settings=config.settings.test
+
+      - name: Validate architecture docs and open decisions
+        run: |
+          uv run python tools/validate_docs_a02.py
+          uv run python tools/validate_docs_a04.py
+          uv run python tools/validate_docs_a05.py
+          uv run python tools/validate_docs_a4.py tools/backup_restore.py tools/backup_restore_check.py tools/db_roles_check.py tools/load_test.py
+
+      - name: Apply migrations to CI PostgreSQL
+        run: uv run python manage.py migrate --noinput --settings=config.settings.test
+
+      - name: Reverse and reapply MFA identity migration
+        run: |
+          uv run python manage.py migrate identity 0002 --noinput --settings=config.settings.test
+          uv run python manage.py migrate identity --noinput --settings=config.settings.test
+
+      - name: Reverse and reapply inventory migration
+        run: |
+          uv run python manage.py migrate inventory zero --noinput --settings=config.settings.test
+          uv run python manage.py migrate inventory --noinput --settings=config.settings.test
+
+      - name: Reverse and reapply commerce migrations
+        run: |
+          uv run python manage.py migrate payments zero --noinput --settings=config.settings.test
+          uv run python manage.py migrate cart zero --noinput --settings=config.settings.test
+          uv run python manage.py migrate orders zero --noinput --settings=config.settings.test
+          uv run python manage.py migrate --noinput --settings=config.settings.test
+
+      - name: Pytest
+        run: uv run pytest -ra
+
+      - name: Import-linter contracts
+        run: uv run lint-imports --no-cache --no-logo
+
+      - name: Python dependency audit
+        run: uv run pip-audit
+
+      - name: Node dependency audit
+        run: npm audit --audit-level=high
+
+  catalog-browser:
+    name: Catalog browser workflow (advisory CI configuration)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    services:
+      postgres:
+        image: postgres:18.7
+        env:
+          POSTGRES_DB: aip
+          POSTGRES_USER: aip
+          POSTGRES_PASSWORD: ci-postgres-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U aip -d aip"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+      redis:
+        image: redis:8.2.13-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.development
+      DJANGO_SECRET_KEY: ci-only-browser-secret-key-not-for-production-0123456789
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      DJANGO_JSON_LOGS: "false"
+      DJANGO_LOG_LEVEL: WARNING
+      POSTGRES_DB: aip
+      POSTGRES_USER: aip
+      POSTGRES_PASSWORD: ci-postgres-password
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: "5432"
+      REDIS_URL: redis://127.0.0.1:6379/15
+      CELERY_BROKER_URL: redis://127.0.0.1:6379/14
+      CACHE_KEY_PREFIX: aip-ci
+      AIP_COMMERCE_CHECKOUT_ENABLED: "true"
+      AIP_PAYMENT_TEST_ADAPTER_ENABLED: "true"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.13.17"
+          enable-cache: true
+
+      - name: Install Python 3.14.11
+        run: uv python install 3.14.11
+
+      - name: Sync Python dependencies from lockfile
+        run: uv sync --frozen --python 3.14.11
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install frontend dependencies from lockfile
+        run: npm ci
+
+      - name: Build frontend assets
+        run: npm run build
+
+      - name: Install pinned Chromium for Playwright
+        run: npx playwright-core install --with-deps chromium
+
+      - name: Compile translation messages
+        run: uv run python tools/compile_messages.py
+
+      - name: Apply migrations
+        run: uv run python manage.py migrate --noinput --settings=config.settings.development
+
+      - name: Seed browser verification accounts
+        run: uv run python tools/seed_catalog_e2e.py
+
+      - name: Start local web server
+        run: |
+          uv run python manage.py runserver 127.0.0.1:8010 --noreload --settings=config.settings.development > /tmp/aip-web.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8010/healthz > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/aip-web.log
+          exit 1
+
+      - name: Run catalog staff-to-visitor browser workflow
+        run: node tools/catalog_browser_check.mjs --base-url http://127.0.0.1:8010 --out-dir docs/reports/artifacts/a2-browser-ci
+
+      - name: Seed inventory browser products and accounts
+        run: uv run python tools/seed_inventory_e2e.py a3-e2e-seed.json
+
+      - name: Run inventory staff browser workflow
+        run: node tools/inventory_browser_check.mjs --base-url http://127.0.0.1:8010 --out-dir docs/reports/artifacts/a3-browser-ci --seed-file a3-e2e-seed.json
+
+      - name: Seed commerce browser products and accounts
+        run: uv run python tools/seed_commerce_e2e.py a4-e2e-seed.json
+
+      - name: Run commerce customer and staff browser workflow
+        run: node tools/commerce_browser_check.mjs --base-url http://127.0.0.1:8010 --out-dir docs/reports/artifacts/a4-browser-ci --seed-file a4-e2e-seed.json
+
+      - name: Upload browser artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-results
+          path: |
+            docs/reports/artifacts/a2-browser-ci
+            docs/reports/artifacts/a3-browser-ci
+            docs/reports/artifacts/a4-browser-ci
+          if-no-files-found: warn
+
+  mfa-browser:
+    name: MFA and operations browser workflow (advisory CI configuration)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    services:
+      postgres:
+        image: postgres:18.7
+        env:
+          POSTGRES_DB: aip
+          POSTGRES_USER: aip
+          POSTGRES_PASSWORD: ci-postgres-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U aip -d aip"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+      redis:
+        image: redis:8.2.13-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.development
+      DJANGO_SECRET_KEY: ci-only-mfa-browser-secret-key-not-for-production-0123456789
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      DJANGO_JSON_LOGS: "false"
+      DJANGO_LOG_LEVEL: WARNING
+      POSTGRES_DB: aip
+      POSTGRES_USER: aip
+      POSTGRES_PASSWORD: ci-postgres-password
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: "5432"
+      REDIS_URL: redis://127.0.0.1:6379/15
+      CELERY_BROKER_URL: redis://127.0.0.1:6379/14
+      CACHE_KEY_PREFIX: aip-ci-mfa
+      AIP_MFA_ENFORCED: "true"
+      AIP_MFA_ENCRYPTION_KEY: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+      AIP_COMMERCE_CHECKOUT_ENABLED: "false"
+      AIP_PAYMENT_TEST_ADAPTER_ENABLED: "false"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.13.17"
+          enable-cache: true
+
+      - name: Install Python 3.14.11
+        run: uv python install 3.14.11
+
+      - name: Sync Python dependencies from lockfile
+        run: uv sync --frozen --python 3.14.11
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install frontend dependencies from lockfile
+        run: npm ci
+
+      - name: Build frontend assets
+        run: npm run build
+
+      - name: Install pinned Chromium for Playwright
+        run: npx playwright-core install --with-deps chromium
+
+      - name: Compile translation messages
+        run: uv run python tools/compile_messages.py
+
+      - name: Apply migrations
+        run: uv run python manage.py migrate --noinput --settings=config.settings.development
+
+      - name: Seed MFA browser verification accounts
+        run: uv run python tools/seed_catalog_e2e.py
+
+      - name: Start local web server with MFA enforced
+        run: |
+          uv run python manage.py runserver 127.0.0.1:8023 --noreload --settings=config.settings.development > /tmp/aip-mfa-web.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8023/healthz > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/aip-mfa-web.log
+          exit 1
+
+      - name: Run MFA and operations dashboard browser workflow
+        run: node tools/mfa_browser_check.mjs --base-url http://127.0.0.1:8023 --out-dir docs/reports/artifacts/a5-browser-ci/mfa
+
+      - name: Upload MFA browser artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mfa-browser-results
+          path: docs/reports/artifacts/a5-browser-ci/mfa
+          if-no-files-found: warn

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Page not found" %}{% endblock %}
+{% block content %}
+<section class="section" aria-labelledby="notfound-title">
+  <p class="eyebrow">404</p>
+  <h1 id="notfound-title" class="section-title">{% trans "Page not found" %}</h1>
+  <p class="section-text">{% trans "The page you requested does not exist." %}</p>
+  <a class="btn-primary mt-4" href="/">{% trans "Return home" %}</a>
+</section>
+{% endblock %}

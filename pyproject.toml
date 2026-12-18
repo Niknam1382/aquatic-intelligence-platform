@@ -1,0 +1,232 @@
+[project]
+name = "aquatic-intelligence-platform"
+version = "0.1.0"
+description = "Aquatic Intelligence Platform - engineering foundation (Mission A1)"
+readme = "README.md"
+requires-python = "==3.14.11"
+dependencies = [
+    "django==6.1.4",
+    "celery[redis]==5.7.0",
+    "redis==8.2.1",
+    "psycopg[binary]==3.3.10",
+    "pillow==13.0.0",
+    "cryptography==51.0.1",
+    "gunicorn==27.0.1",
+    "whitenoise==6.12.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-django==4.14.0",
+    "ruff==0.17.7",
+    "mypy==2.4.1",
+    "django-stubs[compatible-mypy]==6.1.3",
+    "import-linter==2.17",
+    "pip-audit==2.10.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py314"
+line-length = 110
+extend-exclude = ["static", "static_src", "node_modules", ".venv", "docs", "tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ", "S", "C4", "SIM", "RUF"]
+ignore = [
+    "S101",   # asserts are used in tests
+    "S105",   # test password constants
+    "S106",
+    "RUF001", # Persian strings are intentional
+    "RUF002",
+    "RUF003",
+    "RUF012", # Django models and admin classes use class-level mutable attributes
+    "DJ012",  # Django model method ordering is not required here
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "DJ001", "SLF001", "S603", "S311"]
+"**/migrations/*" = ["E501"]
+"config/settings/*.py" = ["F403", "F405"]
+"tools/scan_secrets.py" = ["S603", "S607"]
+
+[tool.mypy]
+python_version = "3.14"
+plugins = ["mypy_django_plugin.main"]
+strict = false
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = true
+ignore_missing_imports = true
+exclude = ["static", "static_src", "node_modules", "\\.venv", "tools"]
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disable_error_code = ["attr-defined"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+source = ["apps", "config"]
+
+[tool.importlinter]
+root_packages = [
+    "apps",
+    "config",
+]
+
+[[tool.importlinter.contracts]]
+name = "L0 core is the shared kernel: imports no other app or config"
+type = "forbidden"
+source_modules = ["apps.l0.core"]
+forbidden_modules = ["apps.l0.audit", "apps.l0.jobs", "apps.l0.observability", "apps.l1.identity", "config"]
+
+[[tool.importlinter.contracts]]
+name = "L0 audit may import only core"
+type = "forbidden"
+source_modules = ["apps.l0.audit"]
+forbidden_modules = ["apps.l0.jobs", "apps.l0.observability", "apps.l1.identity", "config"]
+
+[[tool.importlinter.contracts]]
+name = "L0 jobs may import only core"
+type = "forbidden"
+source_modules = ["apps.l0.jobs"]
+forbidden_modules = ["apps.l0.audit", "apps.l0.observability", "apps.l1.identity", "config"]
+
+[[tool.importlinter.contracts]]
+name = "L0 observability may import only core"
+type = "forbidden"
+source_modules = ["apps.l0.observability"]
+forbidden_modules = ["apps.l0.audit", "apps.l0.jobs", "apps.l1.identity", "config"]
+
+[[tool.importlinter.contracts]]
+name = "L0 media may import only core and audit (approved same-layer edge media -> audit)"
+type = "forbidden"
+source_modules = ["apps.l0.media"]
+forbidden_modules = ["apps.l0.jobs", "apps.l0.observability", "apps.l1.identity", "apps.l2.catalog", "config"]
+
+[[tool.importlinter.contracts]]
+name = "L1 identity may import only core, audit, jobs, media (approved downward edges)"
+type = "forbidden"
+source_modules = ["apps.l1.identity"]
+forbidden_modules = ["apps.l0.observability", "apps.l2.catalog", "config"]
+
+[[tool.importlinter.contracts]]
+name = "L2 catalog may import only core, audit, jobs, media, identity (not observability or config)"
+type = "forbidden"
+source_modules = ["apps.l2.catalog"]
+forbidden_modules = ["apps.l0.observability", "config"]
+
+[[tool.importlinter.contracts]]
+name = "L2 inventory may import only core, audit, jobs, catalog (UUID boundary), and identity"
+type = "forbidden"
+source_modules = ["apps.l2.inventory"]
+forbidden_modules = ["apps.l0.observability", "apps.l0.media", "apps.l2.catalog.models", "apps.l2.catalog.services", "apps.l2.catalog.admin", "config"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "L2 catalog never imports inventory (ownership boundary)"
+type = "forbidden"
+source_modules = ["apps.l2.catalog"]
+forbidden_modules = ["apps.l2.inventory"]
+
+[[tool.importlinter.contracts]]
+name = "No cycles among foundation and identity modules"
+type = "acyclic_siblings"
+ancestors = ["apps"]
+
+[[tool.importlinter.contracts]]
+name = "L2 orders may import only core, audit, jobs, identity (never payments, inventory, cart, checkout, catalog models)"
+type = "forbidden"
+source_modules = ["apps.l2.orders"]
+forbidden_modules = [
+    "apps.l0.observability",
+    "apps.l0.media",
+    "apps.l1.identity.views",
+    "apps.l2.payments",
+    "apps.l2.inventory",
+    "apps.l3.cart",
+    "apps.l3.checkout",
+    "apps.l2.catalog.models",
+    "apps.l2.catalog.services",
+    "config",
+]
+
+[[tool.importlinter.contracts]]
+name = "L2 payments owns payment facts; imports core, audit, jobs, identity, orders, inventory services (not catalog, cart, checkout)"
+type = "forbidden"
+source_modules = ["apps.l2.payments"]
+forbidden_modules = [
+    "apps.l0.observability",
+    "apps.l0.media",
+    "apps.l2.catalog",
+    "apps.l3.cart",
+    "apps.l3.checkout",
+    "config",
+]
+
+allow_indirect_imports = true
+[[tool.importlinter.contracts]]
+name = "L3 cart may import only core, jobs, catalog queries (never payments, orders, inventory, checkout, identity)"
+type = "forbidden"
+source_modules = ["apps.l3.cart"]
+forbidden_modules = [
+    "apps.l0.audit",
+    "apps.l0.observability",
+    "apps.l0.media",
+    "apps.l1.identity",
+    "apps.l2.orders",
+    "apps.l2.payments",
+    "apps.l2.inventory",
+    "apps.l3.checkout",
+    "apps.l2.catalog.models",
+    "apps.l2.catalog.services",
+    "config",
+]
+
+allow_indirect_imports = true
+[[tool.importlinter.contracts]]
+name = "L3 checkout orchestrates owning services (orders, payments, inventory, cart, catalog queries) and never imports identity or config"
+type = "forbidden"
+source_modules = ["apps.l3.checkout"]
+forbidden_modules = [
+    "apps.l0.observability",
+    "apps.l1.identity.views",
+    "apps.l2.catalog.models",
+    "apps.l2.catalog.services",
+    "config",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "L2 catalog and inventory never import commerce modules (ownership boundary)"
+type = "forbidden"
+source_modules = ["apps.l2.catalog", "apps.l2.inventory"]
+forbidden_modules = ["apps.l2.orders", "apps.l2.payments", "apps.l3.cart", "apps.l3.checkout"]
+
+[[tool.importlinter.contracts]]
+name = "L1 identity never imports commerce modules"
+type = "forbidden"
+source_modules = ["apps.l1.identity"]
+forbidden_modules = ["apps.l2.orders", "apps.l2.payments", "apps.l3.cart", "apps.l3.checkout"]
+
+[[tool.importlinter.contracts]]
+name = "Commerce modules never import observability or config"
+type = "forbidden"
+source_modules = ["apps.l2.orders", "apps.l2.payments", "apps.l3.cart", "apps.l3.checkout"]
+forbidden_modules = ["apps.l0.observability", "config"]

@@ -1,0 +1,70 @@
+{% extends "admin/change_form.html" %}
+{% block content %}
+{{ block.super }}
+{% if original %}
+<div class="module">
+  <h2>Allocations</h2>
+  <table class="adminlist">
+    <thead><tr><th>Line</th><th>Pool</th><th>Unit</th><th>Quantity</th><th>Committed</th><th>Dispatched</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for row in reservation_rows %}
+      <tr><td>{{ row.order_line_ref }}</td><td>{{ row.pool_id|default:"—" }}</td><td>{{ row.unit_id|default:"—" }}</td><td>{{ row.quantity }}</td><td>{{ row.committed_quantity }}</td><td>{{ row.dispatched_quantity }}</td><td>{{ row.status }}</td></tr>
+    {% empty %}<tr><td colspan="7">No allocations.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  <p><strong>Physical on_hand stays unchanged</strong> during commitment and packing. Dispatch decreases on_hand and committed once. Delivery has zero physical stock delta.</p>
+  {% if original.payment_hold_reason %}<p><strong>Payment hold:</strong> {{ original.payment_hold_reason }}{% if original.payment_hold_until %} until {{ original.payment_hold_until }}{% endif %}. Captured-awaiting-commit groups never expire automatically.</p>{% endif %}
+</div>
+{% if can_commit %}
+<div class="module">
+  <h2>Commitment and release actions</h2>
+  <form method="post" action="{% url 'admin:inventory_reservationgroup_commit' original.pk %}">
+    {% csrf_token %}
+    <p><label for="commit-reason">Reason (optional)</label>
+    <input id="commit-reason" type="text" name="reason" maxlength="500"></p>
+    <button type="submit" class="button default">Commit reservation</button>
+  </form>
+  <form method="post" action="{% url 'admin:inventory_reservationgroup_release' original.pk %}">
+    {% csrf_token %}
+    <p><label for="release-reason">Release reason (required)</label>
+    <input id="release-reason" type="text" name="reason" required></p>
+    <button type="submit" class="button">Release active reservation</button>
+  </form>
+  <form method="post" action="{% url 'admin:inventory_reservationgroup_release_commitment' original.pk %}">
+    {% csrf_token %}
+    <p><label for="release-commit-reason">Release commitment reason (required)</label>
+    <input id="release-commit-reason" type="text" name="reason" required></p>
+    <button type="submit" class="button">Release commitment before packing</button>
+  </form>
+</div>
+{% endif %}
+{% if can_dispatch %}
+<div class="module">
+  <h2>Packing, dispatch, and delivery</h2>
+  <p>Whole-group staff action uses all remaining committed allocations. Packing is zero-delta; dispatch is the physical stock exit; delivery has zero stock delta.</p>
+  <form method="post" action="{% url 'admin:inventory_reservationgroup_pack' original.pk %}">
+    {% csrf_token %}
+    <p><label for="pack-shipment">Shipment UUID</label>
+    <input id="pack-shipment" type="text" name="shipment_ref" required></p>
+    <p><label for="pack-reason">Reason (optional)</label>
+    <input id="pack-reason" type="text" name="reason"></p>
+    <button type="submit" class="button">Pack lines</button>
+  </form>
+  <form method="post" action="{% url 'admin:inventory_reservationgroup_dispatch' original.pk %}">
+    {% csrf_token %}
+    <p><label for="dispatch-shipment">Shipment UUID</label>
+    <input id="dispatch-shipment" type="text" name="shipment_ref" required></p>
+    <p><label for="dispatch-reason">Reason (optional)</label>
+    <input id="dispatch-reason" type="text" name="reason"></p>
+    <button type="submit" class="button default">Dispatch shipment</button>
+  </form>
+  <form method="post" action="{% url 'admin:inventory_reservationgroup_deliver' original.pk %}">
+    {% csrf_token %}
+    <p><label for="deliver-shipment">Shipment UUID</label>
+    <input id="deliver-shipment" type="text" name="shipment_ref" required></p>
+    <button type="submit" class="button">Record delivery (zero stock delta)</button>
+  </form>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

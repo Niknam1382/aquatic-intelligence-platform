@@ -1,0 +1,38 @@
+/* Responsive inventory admin: prevent wide tables and long UUIDs from
+   creating horizontal page overflow on narrow viewports. */
+#content {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#content-main {
+  max-width: 100%;
+}
+.module {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.adminlist th,
+.adminlist td {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+form p {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 100%;
+  align-items: flex-start;
+}
+form input[type="text"],
+form input[type="number"],
+form input[type="password"],
+form textarea,
+form select {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+form .vTextField,
+form .vLargeTextField {
+  width: 100%;
+  max-width: 640px;
+}

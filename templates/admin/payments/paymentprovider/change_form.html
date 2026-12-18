@@ -1,0 +1,15 @@
+{% extends "admin/change_form.html" %}
+{% block after_related_objects %}
+{{ block.super }}
+{% if original and can_toggle %}
+<div class="module">
+  <h2>Provider control</h2>
+  <p>Provider enabling is audited. Live providers remain disabled when their contract or policy is unresolved.</p>
+  <form method="post" action="{{ toggle_url }}">
+    {% csrf_token %}
+    <input type="hidden" name="reason" value="staff provider toggle">
+    <button type="submit" class="button default">{% if original.enabled %}Disable provider{% else %}Enable provider{% endif %}</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

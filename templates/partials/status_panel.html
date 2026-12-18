@@ -1,0 +1,33 @@
+{% load i18n %}
+<div id="status-panel" class="status-panel" role="status" aria-live="polite">
+  <div class="status-head">
+    <span class="status-dot status-{{ status_snapshot.status }}" aria-hidden="true"></span>
+    <strong>{% trans "Overall" %}: {{ status_snapshot.status }}</strong>
+  </div>
+  <dl class="status-grid">
+    <div>
+      <dt>{% trans "Database" %}</dt>
+      <dd>{{ status_snapshot.checks.database }}</dd>
+    </div>
+    <div>
+      <dt>{% trans "Cache" %}</dt>
+      <dd>{{ status_snapshot.checks.cache }}</dd>
+    </div>
+    <div>
+      <dt>{% trans "Worker" %}</dt>
+      <dd>{{ status_snapshot.checks.worker }}</dd>
+    </div>
+    <div>
+      <dt>{% trans "Scheduler" %}</dt>
+      <dd>{{ status_snapshot.checks.scheduler }}</dd>
+    </div>
+    <div>
+      <dt>{% trans "Web requests" %}</dt>
+      <dd>{{ status_snapshot.capabilities.web }}</dd>
+    </div>
+    <div>
+      <dt>{% trans "Background work" %}</dt>
+      <dd>{{ status_snapshot.capabilities.asynchronous }}</dd>
+    </div>
+  </dl>
+</div>

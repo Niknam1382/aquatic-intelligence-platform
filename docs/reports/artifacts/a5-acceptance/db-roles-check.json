@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "database": "aip_roles_check_110503",
+  "roles": [
+    "aip_mig_110503",
+    "aip_app_110503",
+    "aip_bak_110503",
+    "aip_rep_110503"
+  ],
+  "results": {
+    "migrate_role": {
+      "migrations_applied": true,
+      "owns_schema": "37"
+    },
+    "app_role": {
+      "insert_update": true,
+      "select": true,
+      "delete": true,
+      "create_table_denied": true,
+      "drop_table_denied": true,
+      "create_role_denied": true,
+      "runtime_django_read": true,
+      "debug_select": "0",
+      "debug_dml": "roles.check\nINSERT 0 1",
+      "debug_create": "ERROR:  permission denied for schema public\nLINE 1: CREATE TABLE public.role_escape (id int)\n                     ^"
+    },
+    "backup_role": {
+      "select": true,
+      "insert_denied": true,
+      "create_table_denied": true,
+      "debug_select": "0"
+    },
+    "reporting_role": {
+      "select": true,
+      "insert_denied": true,
+      "update_denied": true,
+      "delete_denied": true,
+      "create_table_denied": true
+    }
+  }
+}

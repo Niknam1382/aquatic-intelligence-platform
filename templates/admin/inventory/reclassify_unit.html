@@ -1,0 +1,26 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> › <a href="{% url 'admin:inventory_stockunit_changelist' %}">Stock units</a> › Reclassify unit {{ unit.pk }}</div>
+{% endblock %}
+{% block content %}
+<h1>Reclassify unit {{ unit.pk }}</h1>
+<p>Current state: <strong>{{ unit.state }}</strong> · Product: {{ unit.product_id }} · Animal ref: {{ unit.animal_ref|default:"—" }} · Serial: {{ unit.serial_ref|default:"—" }}</p>
+<p><strong>Warning:</strong> reserved, committed, packed, dispatched, delivered, returned, lost, and supplier-returned units cannot be reclassified here. Returned-unit physical presence is unresolved (ODD-30) and is blocked.</p>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div class="submit-row">
+    <input type="submit" value="Record state change" class="default">
+    <a href="{% url 'admin:inventory_stockunit_changelist' %}" class="button cancel-link">Cancel</a>
+  </div>
+</form>
+<h2>Recent movements</h2>
+<table class="adminlist">
+  <thead><tr><th>When</th><th>Kind</th><th>From</th><th>To</th><th>On-hand delta</th><th>Reason</th></tr></thead>
+  <tbody>
+  {% for movement in history %}
+    <tr><td>{{ movement.created_at }}</td><td>{{ movement.kind }}</td><td>{{ movement.from_state }}</td><td>{{ movement.to_state }}</td><td>{{ movement.on_hand_delta }}</td><td>{{ movement.reason }}</td></tr>
+  {% empty %}<tr><td colspan="6">No movements yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

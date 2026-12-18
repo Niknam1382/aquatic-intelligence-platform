@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="commerce-panel" aria-labelledby="mfa-setup-title">
+  <h1 id="mfa-setup-title" class="section-title">{% trans "Set up two-step verification" %}</h1>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if recovery_codes %}
+    <p>{% trans "Save these one-time recovery codes now. They will not be shown again." %}</p>
+    <ul aria-label="Recovery codes">
+      {% for code in recovery_codes %}<li><code>{{ code }}</code></li>{% endfor %}
+    </ul>
+    <a class="btn-primary" href="{% if next %}{{ next }}{% else %}/{{ language }}/{% endif %}">{% trans "Continue" %}</a>
+  {% else %}
+    <p>{% trans "Add this secret to your authenticator app, then enter the 6-digit code." %}</p>
+    <p><strong>{% trans "Secret" %}:</strong> <code>{{ secret }}</code></p>
+    <p><strong>{% trans "Setup URI" %}:</strong> <code>{{ provisioning_uri }}</code></p>
+    <form method="post" action="{% url 'account_mfa_setup' language=language %}" class="commerce-form">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <label for="mfa-code">{% trans "Verification code" %}</label>
+      <input id="mfa-code" name="code" inputmode="numeric" autocomplete="one-time-code" required>
+      <button type="submit" class="btn-primary">{% trans "Verify and enable" %}</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

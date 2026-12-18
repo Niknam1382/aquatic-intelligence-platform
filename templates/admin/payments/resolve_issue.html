@@ -1,0 +1,14 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<div id="content-main">
+  <h1>Resolve payment issue</h1>
+  <p>Issue: <strong>{{ issue.public_id }}</strong> — {{ issue.kind }} ({{ issue.priority }})</p>
+  <p>Resolution requires recorded provider evidence. Refunds remain unavailable until ODD-03 is decided.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="button default">Apply resolution</button>
+  </form>
+  <p><a href="{% url 'admin:payments_reconciliationissue_change' issue.pk %}">Back to issue</a></p>
+</div>
+{% endblock %}

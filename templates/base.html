@@ -1,0 +1,39 @@
+{% load static i18n %}<!doctype html>
+<html lang="{{ current_language }}" dir="{% if is_rtl %}rtl{% else %}ltr{% endif %}" data-theme="{{ theme|default:'system' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% if seo %}{{ seo.title }}{% else %}{% trans "Aquatic Intelligence Platform" %}{% endif %}{% endblock %}</title>
+  {% if seo %}
+    {% if seo.description %}<meta name="description" content="{{ seo.description }}">{% endif %}
+    {% if seo.robots %}<meta name="robots" content="{{ seo.robots }}">{% endif %}
+    {% if seo.canonical %}<link rel="canonical" href="{{ seo.canonical }}">{% endif %}
+    {% for link in seo.alternate_links %}
+      <link rel="alternate" hreflang="{{ link.code }}" href="{{ link.url }}">
+    {% endfor %}
+    <meta property="og:type" content="{{ seo.og_type|default:'website' }}">
+    <meta property="og:title" content="{{ seo.og_title|default:seo.title }}">
+    {% if seo.og_description %}<meta property="og:description" content="{{ seo.og_description }}">{% endif %}
+    {% if seo.og_url %}<meta property="og:url" content="{{ seo.og_url }}">{% endif %}
+    {% if seo.og_image %}<meta property="og:image" content="{{ seo.og_image }}">{% endif %}
+  {% endif %}
+  <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'dist/app.css' %}">
+  <script src="{% static 'dist/app.js' %}" defer></script>
+</head>
+<body class="min-h-screen">
+  <a class="skip-link" href="#main">{% trans "Skip to main content" %}</a>
+  {% include "partials/header.html" %}
+  <main id="main" class="mx-auto w-full max-w-6xl px-4 pb-16 pt-6 sm:px-6" tabindex="-1">
+    {% if messages %}
+      <ul class="flash-list" role="status">
+        {% for message in messages %}
+          <li class="flash-item flash-{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>

@@ -1,0 +1,45 @@
+{% load i18n %}
+{% if breadcrumbs %}
+  {% include "catalog/_breadcrumbs.html" %}
+{% else %}
+  <nav class="breadcrumbs" aria-label="{% trans 'Breadcrumb' %}">
+    <ol>
+      <li><a href="/{{ language }}/">{% trans "Home" %}</a></li>
+      <li><span aria-current="page">{% trans "Catalog" %}</span></li>
+    </ol>
+  </nav>
+{% endif %}
+
+<header class="catalog-header">
+  <h1 class="section-title">{{ listing_heading }}</h1>
+  {% if listing_intro %}<p class="section-text">{{ listing_intro }}</p>{% endif %}
+</header>
+
+{% if navigation %}
+  <nav class="category-nav" aria-label="{% trans 'Categories' %}">
+    <ul>
+      {% for item in navigation %}
+        <li><a href="{{ item.url }}" class="category-chip">{{ item.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}
+
+{% if children %}
+  <nav class="subcategory-nav" aria-label="{% trans 'Subcategories' %}">
+    <ul>
+      {% for child in children %}
+        <li><a href="{{ child.url }}" class="category-chip">{{ child.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}
+
+<div class="catalog-layout">
+  <aside class="catalog-sidebar" aria-label="{% trans 'Filters' %}">
+    {% include "catalog/_filters.html" %}
+  </aside>
+  <section class="catalog-main" aria-label="{% trans 'Products' %}">
+    {% include "catalog/_results.html" %}
+  </section>
+</div>

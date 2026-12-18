@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section aria-labelledby="cart-title">
+  <h1 id="cart-title" class="section-title">{% trans "Cart" %}</h1>
+  {% if show_totals %}
+    <p class="form-error commerce-gate" role="note">{% trans "Test checkout mode: amounts are test estimates using catalog integer Rial data. No real payment or shipping is active." %}</p>
+  {% endif %}
+  {% include "cart/_cart_content.html" %}
+</section>
+{% endblock %}

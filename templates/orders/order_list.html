@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section aria-labelledby="orders-title">
+  <h1 id="orders-title" class="section-title">{% trans "Orders" %}</h1>
+  {% if rows %}
+    <ul class="order-list">
+      {% for row in rows %}
+        <li class="order-row">
+          <a class="order-row-link" href="{% url 'order_detail' language=language order_ref=row.order.public_id %}">
+            <span class="order-row-id">{{ row.order.public_id }}</span>
+            <span class="order-row-total">{{ row.total_display }}</span>
+            <span class="status-tag">{{ row.order.financial_status }}</span>
+            <span class="status-tag">{{ row.order.stock_status }}</span>
+            {% if row.is_cancelled %}<span class="status-tag">{% trans "Cancelled" %}</span>{% endif %}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state">
+      <p class="empty-title">{% trans "You have no orders yet." %}</p>
+      <a class="btn-primary" href="/{{ language }}/catalog/">{% trans "Catalog" %}</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

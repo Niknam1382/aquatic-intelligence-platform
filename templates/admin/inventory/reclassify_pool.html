@@ -1,0 +1,17 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> › <a href="{% url 'admin:inventory_stockpool_changelist' %}">Stock pools</a> › Reclassify pool {{ pool.pk }}</div>
+{% endblock %}
+{% block content %}
+<h1>Reclassify pool {{ pool.pk }}</h1>
+<p>Source readiness: <strong>{{ pool.readiness_class }}</strong> · on_hand={{ pool.on_hand }} · reserved={{ pool.reserved }} · committed={{ pool.committed }} · available={{ pool.available }}</p>
+<p>Reserved stock can never be reclassified. Committed stock can move only between <strong>ready_for_sale</strong> and <strong>ready_for_shipping</strong>. Other transfers move only unreserved, uncommitted stock.</p>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div class="submit-row">
+    <input type="submit" value="Record transfer" class="default">
+    <a href="{% url 'admin:inventory_stockpool_changelist' %}" class="button cancel-link">Cancel</a>
+  </div>
+</form>
+{% endblock %}

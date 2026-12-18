@@ -1,0 +1,44 @@
+flowchart TB
+    classDef edge fill:#5b5b5b,stroke:#333333,color:#ffffff
+    classDef proc fill:#124e78,stroke:#0b3550,color:#ffffff
+    classDef data fill:#0f3d3e,stroke:#0a2a2a,color:#ffffff
+    classDef risk fill:#7a2e2e,stroke:#4f1c1c,color:#ffffff
+
+    users["Internet users"]:::edge
+    dns["DNS + TLS certificates"]:::edge
+
+    subgraph vps["Single VPS (production, Docker Compose)"]
+        caddy["caddy<br/>reverse proxy, TLS,<br/>static file serving"]:::proc
+        web["web x N<br/>gunicorn Django<br/>storefront, dashboard, callbacks,<br/>payment result pages, owner ledger"]:::proc
+        worker["worker<br/>background tasks, reconciliation,<br/>notifications (no private DB credential)"]:::proc
+        scheduler["scheduler<br/>cron-like periodic jobs<br/>(no private DB credential)"]:::proc
+        pg["postgres<br/>business database aip<br/>+ separate database aip_private<br/>(separate roles; only web holds private role)"]:::data
+        redis["redis<br/>cache, rate-limit counters, broker<br/>(no sessions, no distributed locks)"]:::data
+        vol["named volumes<br/>pg_data, redis_data, media"]:::data
+    end
+
+    boundary["Stage 1 residual risk (ADR-013, ODD-27):<br/>web process compromise or host shell can reach both DB credentials.<br/>worker/scheduler have no private credential.<br/>Stage 2 (not built now): move private ledger to an isolated process."]:::risk
+
+    backup["Backup/migration steps (separate process)<br/>separate DB roles and encryption keys"]:::proc
+    offsite["Offsite backup storage<br/>(provider open, encrypted,<br/>separate keys per database)"]:::data
+    obj["Media object storage / CDN<br/>(provider open)"]:::data
+
+    users -->|"443"| dns
+    dns --> caddy
+    caddy --> web
+    web -->|"aip_app role + sessions"| pg
+    web -->|"aip_private_app role, owner routes (re-auth + MFA)"| pg
+    web --> redis
+    worker -->|"aip_worker role"| pg
+    worker --> redis
+    scheduler -->|"aip_scheduler role"| pg
+    scheduler --> redis
+    pg --> vol
+    redis --> vol
+    web --> obj
+    caddy --> obj
+    backup -->|"pg_dump both databases"| pg
+    backup -->|"nightly encrypted dump"| offsite
+    obj -.->|"versioned media backup"| offsite
+    boundary -.-> web
+    boundary -.-> backup

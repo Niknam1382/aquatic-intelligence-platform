@@ -1,0 +1,82 @@
+{% load i18n %}
+<div id="cart-content">
+  {% if lines %}
+    <div class="cart-layout">
+      <ul class="cart-lines">
+        {% for row in lines %}
+          <li class="cart-line" id="cart-line-{{ row.product_id }}">
+            <div class="cart-line-main">
+              <p class="cart-line-name">
+                {% if row.product %}{{ row.product.name }}{% else %}{% trans "Unavailable product" %}{% endif %}
+              </p>
+              {% if row.product %}
+                <p class="cart-line-meta">{{ row.product.sku }}</p>
+              {% endif %}
+              {% if not row.available %}
+                <p class="form-error" role="alert">{% trans "This item is no longer available for purchase." %}</p>
+              {% endif %}
+              {% if show_totals and row.available %}
+                <p class="cart-line-price">{{ row.unit_price_display }}</p>
+              {% endif %}
+            </div>
+            <form method="post" action="{% url 'cart_update' language=language %}"
+                  class="cart-line-controls"
+                  hx-post="{% url 'cart_update' language=language %}"
+                  hx-target="#cart-content"
+                  hx-select="#cart-content"
+                  hx-swap="outerHTML">
+              {% csrf_token %}
+              <input type="hidden" name="product_id" value="{{ row.product_id }}">
+              <label class="sr-only" for="qty-{{ row.product_id }}">{% trans "Quantity" %}</label>
+              <input id="qty-{{ row.product_id }}" type="number" name="quantity" value="{{ row.quantity }}"
+                     min="0" max="99" inputmode="numeric" class="qty-input">
+              <button type="submit" class="btn-secondary">{% trans "Update" %}</button>
+            </form>
+            <form method="post" action="{% url 'cart_remove' language=language %}"
+                  class="cart-line-remove"
+                  hx-post="{% url 'cart_remove' language=language %}"
+                  hx-target="#cart-content"
+                  hx-select="#cart-content"
+                  hx-swap="outerHTML">
+              {% csrf_token %}
+              <input type="hidden" name="product_id" value="{{ row.product_id }}">
+              <button type="submit" class="btn-secondary">{% trans "Remove" %}</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+      <aside class="cart-summary" aria-labelledby="cart-summary-title">
+        <h2 id="cart-summary-title" class="product-section-title">{% trans "Cart summary" %}</h2>
+        <p class="cart-note">{% trans "Adding an item to the cart does not reserve stock." %}</p>
+        {% if show_totals %}
+          <p class="cart-total">
+            <span>{% trans "Subtotal" %}</span>
+            <strong>{{ subtotal_display }}</strong>
+          </p>
+          <p class="cart-note">{% trans "Test estimate only. Tax and shipping are not configured; no discount or shipping policy is applied." %}</p>
+        {% else %}
+          <p class="cart-note">{% trans "Checkout and totals are disabled until pricing, tax, shipping, and payment policies are approved." %}</p>
+        {% endif %}
+        {% if can_checkout %}
+          <a class="btn-primary cart-checkout-link" href="{% url 'checkout' language=language %}">{% trans "Proceed to checkout" %}</a>
+        {% else %}
+          <button type="button" class="btn-primary cart-checkout-link" disabled aria-disabled="true">{% trans "Checkout unavailable" %}</button>
+        {% endif %}
+        <form method="post" action="{% url 'cart_clear' language=language %}"
+              hx-post="{% url 'cart_clear' language=language %}"
+              hx-target="#cart-content"
+              hx-select="#cart-content"
+              hx-swap="outerHTML">
+          {% csrf_token %}
+          <button type="submit" class="btn-secondary">{% trans "Clear cart" %}</button>
+        </form>
+      </aside>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p class="empty-title">{% trans "Your cart is empty." %}</p>
+      <p class="empty-text">{% trans "Browse the catalog to add products." %}</p>
+      <a class="btn-primary" href="/{{ language }}/catalog/">{% trans "Catalog" %}</a>
+    </div>
+  {% endif %}
+</div>

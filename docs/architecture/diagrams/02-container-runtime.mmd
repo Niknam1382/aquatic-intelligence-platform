@@ -1,0 +1,44 @@
+flowchart TB
+    classDef proc fill:#124e78,stroke:#0b3550,color:#ffffff
+    classDef data fill:#0f3d3e,stroke:#0a2a2a,color:#ffffff
+    classDef ext fill:#5b5b5b,stroke:#333333,color:#ffffff
+
+    browser["Browser<br/>Persian RTL / English LTR<br/>HTML + HTMX + Alpine.js + Tailwind CSS"]:::ext
+    proxy["Reverse proxy (Caddy)<br/>TLS termination, static files,<br/>rate limit at edge"]:::proc
+
+    subgraph app["Application containers (Docker Compose, one VPS)"]
+        web["web<br/>Django 6.1 (gunicorn)<br/>storefront, dashboard, callbacks,<br/>payment result pages, owner ledger routes"]:::proc
+        worker["worker<br/>background jobs<br/>outbox consumer, tasks,<br/>payment reconciliation, notifications<br/>(no private DB credential)"]:::proc
+        scheduler["scheduler<br/>periodic jobs<br/>expiry, reconciliation, backups<br/>(no private DB credential)"]:::proc
+    end
+
+    subgraph state["Externalized state"]
+        pg["PostgreSQL 18<br/>primary database aip<br/>business data + sessions"]:::data
+        pgp["PostgreSQL 18<br/>separate database aip_private<br/>owner private ledger"]:::data
+        redis["Redis<br/>cache, rate-limit counters,<br/>Celery broker (no sessions,<br/>no distributed locks)"]:::data
+        storage["Object storage<br/>media and backups<br/>(provider open)"]:::data
+    end
+
+    llm["LLM provider API"]:::ext
+    gw["Payment gateways"]:::ext
+    smtp["SMS / email providers"]:::ext
+
+    browser -->|"HTTPS 443"| proxy
+    proxy -->|"HTTP, internal network"| web
+    web -->|"aip_app role: reads/writes, sessions"| pg
+    web -->|"aip_private_app role, owner routes only<br/>(web is the only process with the private credential)"| pgp
+    web -->|"cache, rate-limit counters"| redis
+    web -->|"enqueue tasks"| redis
+    web -->|"media read/write"| storage
+    web -->|"payment request/verify<br/>outside DB transactions"| gw
+    worker -->|"aip_worker role: consume tasks, read outbox"| pg
+    worker -->|"job queue"| redis
+    worker -->|"send notifications"| smtp
+    worker -->|"AI retrieval and completion jobs"| llm
+    worker -->|"inquiry/verify unknown payments"| gw
+    worker -->|"media processing"| storage
+    scheduler -->|"dispatch periodic tasks"| redis
+    scheduler -->|"aip_scheduler role: mark due jobs"| pg
+    note["No worker/scheduler connection to aip_private.<br/>Backup and migration steps use separate credentials and keys."]
+    note -.-> worker
+    note -.-> scheduler

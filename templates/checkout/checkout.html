@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="commerce-panel" aria-labelledby="checkout-title">
+  <h1 id="checkout-title" class="section-title">{% trans "Checkout" %}</h1>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if not checkout_enabled %}
+    <p class="form-error commerce-gate" role="note">{% trans "Online checkout is disabled. Pricing, tax, shipping, and live payment policies are not approved for production yet." %}</p>
+  {% endif %}
+  {% if lines %}
+    <ul class="checkout-lines">
+      {% for row in lines %}
+        <li>
+          <span class="checkout-line-name">{% if row.product %}{{ row.product.name }}{% else %}{% trans "Unavailable product" %}{% endif %}</span>
+          <span class="checkout-line-qty">× {{ row.quantity }}</span>
+          {% if show_totals and row.available %}<span>{{ row.line_total_display }}</span>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    {% if show_totals %}
+      <p class="cart-total"><span>{% trans "Total" %}</span><strong>{{ subtotal_display }}</strong></p>
+      <p class="cart-note">{% trans "Test price boundary: catalog integer Rial unit price; tax = 0 (ODD-04 open); no discount or shipping (ODD-02 open)." %}</p>
+    {% endif %}
+    <form method="post" action="{% url 'checkout' language=language %}" class="commerce-form">
+      {% csrf_token %}
+      <input type="hidden" name="submission_key" value="{{ submission_key }}">
+      <button type="submit" class="btn-primary" {% if not can_checkout %}disabled aria-disabled="true"{% endif %}>{% trans "Place order" %}</button>
+    </form>
+    <p class="cart-note">{% trans "Submitting creates reservation, order, and payment intent atomically. No stock is committed and no payment is captured at this step." %}</p>
+  {% else %}
+    <div class="empty-state">
+      <p class="empty-title">{% trans "Your cart is empty." %}</p>
+      <a class="btn-primary" href="/{{ language }}/catalog/">{% trans "Catalog" %}</a>
+    </div>
+  {% endif %}
+  <p><a href="{% url 'cart_detail' language=language %}">{% trans "Back to cart" %}</a></p>
+</section>
+{% endblock %}

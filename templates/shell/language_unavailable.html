@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Language unavailable" %}{% endblock %}
+{% block content %}
+<section class="section" aria-labelledby="unavailable-title">
+  <p class="eyebrow">404</p>
+  <h1 id="unavailable-title" class="section-title">{% trans "This language is not available." %}</h1>
+  <p class="section-text">{% trans "English is currently disabled. Stored translations are preserved and return when the language is enabled again." %}</p>
+  <a class="btn-primary mt-4" href="/fa/">{% trans "Go to Persian" %}</a>
+</section>
+{% endblock %}

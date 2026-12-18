@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test payment adapter</title>
+  <link rel="stylesheet" href="/static/dist/app.css">
+</head>
+<body>
+  <main class="mx-auto w-full max-w-xl px-4 py-8">
+    <section class="commerce-panel" aria-labelledby="tg-title">
+      <h1 id="tg-title" class="section-title">آداپتور پرداخت آزمایشی</h1>
+      <p class="form-error commerce-gate" role="note">این صفحه فقط برای آزمون است و هیچ پول واقعی جابه‌جا نمی‌شود. Test adapter — no real money moves here.</p>
+      <dl class="order-status-grid">
+        <div><dt>شناسه پرداخت</dt><dd>{{ intent.public_id }}</dd></div>
+        <div><dt>مبلغ (ریال)</dt><dd>{{ intent.amount_rial }} IRR</dd></div>
+        <div><dt>Authority</dt><dd>{{ authority }}</dd></div>
+      </dl>
+      <p>نتیجه آزمایشی را انتخاب کنید / Choose the simulated result:</p>
+      <div class="test-gateway-actions">
+        <a class="btn-primary" href="{{ ok_url }}">پرداخت موفق (OK)</a>
+        <a class="btn-secondary" href="{{ nok_url }}">انصراف (NOK)</a>
+      </div>
+      <p class="cart-note">The callback only triggers server-side verification. Payment is captured only after verified server evidence.</p>
+    </section>
+  </main>
+</body>
+</html>

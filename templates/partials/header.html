@@ -1,0 +1,65 @@
+{% load i18n %}
+<header class="site-header">
+  <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+    <a class="brand-link" href="/{{ current_language }}/" aria-label="{% trans 'Aquatic Intelligence Platform home' %}">
+      <span class="brand-mark" aria-hidden="true">◈</span>
+      <span class="min-w-0 break-words">{% trans "Aquatic Intelligence Platform" %}</span>
+    </a>
+    <div class="flex min-w-0 flex-wrap items-center gap-2">
+      <details class="nav-menu">
+        <summary class="menu-button" aria-label="{% trans 'Menu' %}">{% trans "Menu" %}</summary>
+        <nav class="nav-panel" aria-label="{% trans 'Main navigation' %}">
+          <a href="/{{ current_language }}/">{% trans "Home" %}</a>
+          <a href="/{{ current_language }}/catalog/">{% trans "Catalog" %}</a>
+          <a href="/{{ current_language }}/cart/">{% trans "Cart" %}</a>
+          {% if request.user.is_authenticated %}
+            <a href="/{{ current_language }}/orders/">{% trans "Orders" %}</a>
+          {% endif %}
+          {% if is_home %}
+            <a href="#foundation">{% trans "Foundation" %}</a>
+            <a href="#languages">{% trans "Languages" %}</a>
+            <a href="#operations">{% trans "Operations" %}</a>
+          {% endif %}
+        </nav>
+      </details>
+      <a class="menu-button" href="/{{ current_language }}/cart/">{% trans "Cart" %}</a>
+      {% if request.user.is_authenticated %}
+        <a class="menu-button" href="/{{ current_language }}/orders/">{% trans "Orders" %}</a>
+        <form method="post" action="{% url 'account_logout' language=current_language %}" class="inline-form">
+          {% csrf_token %}
+          <button type="submit" class="menu-button">{% trans "Sign out" %}</button>
+        </form>
+      {% else %}
+        <a class="menu-button" href="/{{ current_language }}/account/login/">{% trans "Sign in" %}</a>
+      {% endif %}
+      <nav class="lang-switcher" aria-label="{% trans 'Language' %}">
+        {% if seo and seo.language_links %}
+          {% for lang in seo.language_links %}
+            <a href="{{ lang.url }}"
+               lang="{{ lang.code }}"
+               hreflang="{{ lang.code }}"
+               class="lang-link{% if lang.active %} is-active{% endif %}"
+               {% if lang.active %}aria-current="page"{% endif %}>
+              {{ lang.name }}
+            </a>
+          {% endfor %}
+        {% else %}
+          {% for lang in active_languages %}
+            <a href="/{{ lang.code }}/"
+               lang="{{ lang.code }}"
+               hreflang="{{ lang.code }}"
+               class="lang-link{% if lang.code == current_language %} is-active{% endif %}"
+               {% if lang.code == current_language %}aria-current="page"{% endif %}>
+              {{ lang.name }}
+            </a>
+          {% endfor %}
+        {% endif %}
+      </nav>
+      <a class="theme-button"
+         href="/preferences/theme/{% if theme == 'dark' %}light{% else %}dark{% endif %}/?next={{ request.path|urlencode }}"
+         aria-label="{% if theme == 'dark' %}{% trans 'Switch to light theme' %}{% else %}{% trans 'Switch to dark theme' %}{% endif %}">
+        {% if theme == 'dark' %}{% trans "Light theme" %}{% else %}{% trans "Dark theme" %}{% endif %}
+      </a>
+    </div>
+  </div>
+</header>
