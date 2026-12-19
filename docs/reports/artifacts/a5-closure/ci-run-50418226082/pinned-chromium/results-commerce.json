@@ -1,0 +1,1248 @@
+{
+  "passed": true,
+  "workflowSteps": 34,
+  "viewportCases": 90,
+  "failures": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [
+    "http://127.0.0.1:8010/static/admin/img/icon-viewlink.svg (net::ERR_ABORTED)",
+    "http://127.0.0.1:8010/static/admin/img/icon-viewlink.svg (net::ERR_ABORTED)",
+    "http://127.0.0.1:8010/static/admin/img/icon-viewlink.svg (net::ERR_ABORTED)",
+    "http://127.0.0.1:8010/media/assets/3c7acf0f-12a2-4721-8fe9-28e178d1e14d/ (net::ERR_ABORTED)",
+    "http://127.0.0.1:8010/media/assets/3c7acf0f-12a2-4721-8fe9-28e178d1e14d/ (net::ERR_ABORTED)"
+  ],
+  "badResponses": [],
+  "workflow": [
+    {
+      "step": "fa: customer login",
+      "ok": true
+    },
+    {
+      "step": "fa: product detail opened",
+      "ok": true
+    },
+    {
+      "step": "fa: product added to cart",
+      "ok": true
+    },
+    {
+      "step": "fa: cart does not reserve stock",
+      "ok": true,
+      "reservedBefore": "0",
+      "committedBefore": "0"
+    },
+    {
+      "step": "fa: cart quantity updated and Rial totals shown",
+      "ok": true
+    },
+    {
+      "step": "fa: checkout page reviewed",
+      "ok": true,
+      "submissionKey": "722fb1ee-4722-4c70-8f7c-fb0d1da0cd2e"
+    },
+    {
+      "step": "fa: order created with reserved stock and frozen snapshot",
+      "ok": true,
+      "orderRef": "21790c06-c9f4-4ed5-b2de-df1ebc1ffd55"
+    },
+    {
+      "step": "fa: duplicate checkout submission returned same order",
+      "ok": true
+    },
+    {
+      "step": "fa: stock reserved after checkout",
+      "ok": true,
+      "reservedAfter": "2"
+    },
+    {
+      "step": "fa: test payment initiated",
+      "ok": true,
+      "intentId": "ed5eb7b6-c734-4054-a790-78aa197ac8b1"
+    },
+    {
+      "step": "fa: forged callback did not capture payment",
+      "ok": true
+    },
+    {
+      "step": "fa: verified capture recorded and stock committed separately",
+      "ok": true
+    },
+    {
+      "step": "fa: duplicate callback idempotent",
+      "ok": true
+    },
+    {
+      "step": "fa: order history shows order",
+      "ok": true
+    },
+    {
+      "step": "fa: invalid product and quantity rejected",
+      "ok": true
+    },
+    {
+      "step": "fa: conflicting idempotency key rejected",
+      "ok": true
+    },
+    {
+      "step": "en: customer login",
+      "ok": true
+    },
+    {
+      "step": "en: product detail opened",
+      "ok": true
+    },
+    {
+      "step": "en: product added to cart",
+      "ok": true
+    },
+    {
+      "step": "en: cart does not reserve stock",
+      "ok": true,
+      "reservedBefore": "1",
+      "committedBefore": "2"
+    },
+    {
+      "step": "en: cart quantity updated and Rial totals shown",
+      "ok": true
+    },
+    {
+      "step": "en: checkout page reviewed",
+      "ok": true,
+      "submissionKey": "71bb0c01-9a1f-4cd4-ba10-f1a054cbf8cc"
+    },
+    {
+      "step": "en: order created with reserved stock and frozen snapshot",
+      "ok": true,
+      "orderRef": "57be4ed1-e491-4510-8c1e-432d759a51e1"
+    },
+    {
+      "step": "en: duplicate checkout submission returned same order",
+      "ok": true
+    },
+    {
+      "step": "en: stock reserved after checkout",
+      "ok": true,
+      "reservedAfter": "3"
+    },
+    {
+      "step": "en: test payment initiated",
+      "ok": true,
+      "intentId": "70ab7ad9-44f2-4beb-abfc-c00548f0daff"
+    },
+    {
+      "step": "en: forged callback did not capture payment",
+      "ok": true
+    },
+    {
+      "step": "en: verified capture recorded and stock committed separately",
+      "ok": true
+    },
+    {
+      "step": "en: duplicate callback idempotent",
+      "ok": true
+    },
+    {
+      "step": "en: order history shows order",
+      "ok": true
+    },
+    {
+      "step": "en: invalid product and quantity rejected",
+      "ok": true
+    },
+    {
+      "step": "en: conflicting idempotency key rejected",
+      "ok": true
+    },
+    {
+      "step": "other customer blocked from order detail (404)",
+      "ok": true
+    },
+    {
+      "step": "stock commitment shortfall preserved verified capture and moved order to needs_stock_resolution",
+      "ok": true
+    }
+  ],
+  "viewports": [
+    {
+      "page": "product",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/product-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "cart",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/cart-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "checkout",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/checkout-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "orders",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/orders-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "order-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/order-detail-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "product",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 360,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/product-fa-360.png",
+      "ok": true
+    },
+    {
+      "page": "cart",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 360,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/cart-fa-360.png",
+      "ok": true
+    },
+    {
+      "page": "checkout",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 360,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/checkout-fa-360.png",
+      "ok": true
+    },
+    {
+      "page": "orders",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 360,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/orders-fa-360.png",
+      "ok": true
+    },
+    {
+      "page": "order-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 360,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/order-detail-fa-360.png",
+      "ok": true
+    },
+    {
+      "page": "product",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 375,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/product-fa-375.png",
+      "ok": true
+    },
+    {
+      "page": "cart",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 375,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/cart-fa-375.png",
+      "ok": true
+    },
+    {
+      "page": "checkout",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 375,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/checkout-fa-375.png",
+      "ok": true
+    },
+    {
+      "page": "orders",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 375,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/orders-fa-375.png",
+      "ok": true
+    },
+    {
+      "page": "order-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 375,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/order-detail-fa-375.png",
+      "ok": true
+    },
+    {
+      "page": "product",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 390,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/product-fa-390.png",
+      "ok": true
+    },
+    {
+      "page": "cart",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 390,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/cart-fa-390.png",
+      "ok": true
+    },
+    {
+      "page": "checkout",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 390,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/checkout-fa-390.png",
+      "ok": true
+    },
+    {
+      "page": "orders",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 390,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/orders-fa-390.png",
+      "ok": true
+    },
+    {
+      "page": "order-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 390,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/order-detail-fa-390.png",
+      "ok": true
+    },
+    {
+      "page": "product",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 430,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/product-fa-430.png",
+      "ok": true
+    },
+    {
+      "page": "cart",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 430,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/cart-fa-430.png",
+      "ok": true
+    },
+    {
+      "page": "checkout",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 430,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/checkout-fa-430.png",
+      "ok": true
+    },
+    {
+      "page": "orders",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 430,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/orders-fa-430.png",
+      "ok": true
+    },
+    {
+      "page": "order-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 430,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/order-detail-fa-430.png",
+      "ok": true
+    },
+    {
+      "page": "product",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/product-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "cart",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/cart-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "checkout",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/checkout-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "orders",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/orders-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "order-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/order-detail-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "product",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1024,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/product-fa-1024.png",
+      "ok": true
+    },
+    {
+      "page": "cart",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1024,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/cart-fa-1024.png",
+      "ok": true
+    },
+    {
+      "page": "checkout",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1024,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/checkout-fa-1024.png",
+      "ok": true
+    },
+    {
+      "page": "orders",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1024,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/orders-fa-1024.png",
+      "ok": true
+    },
+    {
+      "page": "order-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1024,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/order-detail-fa-1024.png",
+      "ok": true
+    },
+    {
+      "page": "product",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/product-fa-1280.png",
+      "ok": true
+    },
+    {
+      "page": "cart",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/cart-fa-1280.png",
+      "ok": true
+    },
+    {
+      "page": "checkout",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/checkout-fa-1280.png",
+      "ok": true
+    },
+    {
+      "page": "orders",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/orders-fa-1280.png",
+      "ok": true
+    },
+    {
+      "page": "order-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/order-detail-fa-1280.png",
+      "ok": true
+    },
+    {
+      "page": "product",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1440,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/product-fa-1440.png",
+      "ok": true
+    },
+    {
+      "page": "cart",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1440,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/cart-fa-1440.png",
+      "ok": true
+    },
+    {
+      "page": "checkout",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1440,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/checkout-fa-1440.png",
+      "ok": true
+    },
+    {
+      "page": "orders",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1440,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/orders-fa-1440.png",
+      "ok": true
+    },
+    {
+      "page": "order-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1440,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/order-detail-fa-1440.png",
+      "ok": true
+    },
+    {
+      "page": "product",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/product-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "cart",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/cart-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "checkout",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/checkout-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "orders",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/orders-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "order-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/order-detail-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "product",
+      "language": "en",
+      "direction": "ltr",
+      "width": 360,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/product-en-360.png",
+      "ok": true
+    },
+    {
+      "page": "cart",
+      "language": "en",
+      "direction": "ltr",
+      "width": 360,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/cart-en-360.png",
+      "ok": true
+    },
+    {
+      "page": "checkout",
+      "language": "en",
+      "direction": "ltr",
+      "width": 360,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/checkout-en-360.png",
+      "ok": true
+    },
+    {
+      "page": "orders",
+      "language": "en",
+      "direction": "ltr",
+      "width": 360,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/orders-en-360.png",
+      "ok": true
+    },
+    {
+      "page": "order-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 360,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/order-detail-en-360.png",
+      "ok": true
+    },
+    {
+      "page": "product",
+      "language": "en",
+      "direction": "ltr",
+      "width": 375,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/product-en-375.png",
+      "ok": true
+    },
+    {
+      "page": "cart",
+      "language": "en",
+      "direction": "ltr",
+      "width": 375,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/cart-en-375.png",
+      "ok": true
+    },
+    {
+      "page": "checkout",
+      "language": "en",
+      "direction": "ltr",
+      "width": 375,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/checkout-en-375.png",
+      "ok": true
+    },
+    {
+      "page": "orders",
+      "language": "en",
+      "direction": "ltr",
+      "width": 375,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/orders-en-375.png",
+      "ok": true
+    },
+    {
+      "page": "order-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 375,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/order-detail-en-375.png",
+      "ok": true
+    },
+    {
+      "page": "product",
+      "language": "en",
+      "direction": "ltr",
+      "width": 390,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/product-en-390.png",
+      "ok": true
+    },
+    {
+      "page": "cart",
+      "language": "en",
+      "direction": "ltr",
+      "width": 390,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/cart-en-390.png",
+      "ok": true
+    },
+    {
+      "page": "checkout",
+      "language": "en",
+      "direction": "ltr",
+      "width": 390,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/checkout-en-390.png",
+      "ok": true
+    },
+    {
+      "page": "orders",
+      "language": "en",
+      "direction": "ltr",
+      "width": 390,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/orders-en-390.png",
+      "ok": true
+    },
+    {
+      "page": "order-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 390,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/order-detail-en-390.png",
+      "ok": true
+    },
+    {
+      "page": "product",
+      "language": "en",
+      "direction": "ltr",
+      "width": 430,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/product-en-430.png",
+      "ok": true
+    },
+    {
+      "page": "cart",
+      "language": "en",
+      "direction": "ltr",
+      "width": 430,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/cart-en-430.png",
+      "ok": true
+    },
+    {
+      "page": "checkout",
+      "language": "en",
+      "direction": "ltr",
+      "width": 430,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/checkout-en-430.png",
+      "ok": true
+    },
+    {
+      "page": "orders",
+      "language": "en",
+      "direction": "ltr",
+      "width": 430,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/orders-en-430.png",
+      "ok": true
+    },
+    {
+      "page": "order-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 430,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/order-detail-en-430.png",
+      "ok": true
+    },
+    {
+      "page": "product",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/product-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "cart",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/cart-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "checkout",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/checkout-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "orders",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/orders-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "order-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/order-detail-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "product",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1024,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/product-en-1024.png",
+      "ok": true
+    },
+    {
+      "page": "cart",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1024,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/cart-en-1024.png",
+      "ok": true
+    },
+    {
+      "page": "checkout",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1024,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/checkout-en-1024.png",
+      "ok": true
+    },
+    {
+      "page": "orders",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1024,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/orders-en-1024.png",
+      "ok": true
+    },
+    {
+      "page": "order-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1024,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/order-detail-en-1024.png",
+      "ok": true
+    },
+    {
+      "page": "product",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/product-en-1280.png",
+      "ok": true
+    },
+    {
+      "page": "cart",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/cart-en-1280.png",
+      "ok": true
+    },
+    {
+      "page": "checkout",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/checkout-en-1280.png",
+      "ok": true
+    },
+    {
+      "page": "orders",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/orders-en-1280.png",
+      "ok": true
+    },
+    {
+      "page": "order-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/order-detail-en-1280.png",
+      "ok": true
+    },
+    {
+      "page": "product",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1440,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/product-en-1440.png",
+      "ok": true
+    },
+    {
+      "page": "cart",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1440,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/cart-en-1440.png",
+      "ok": true
+    },
+    {
+      "page": "checkout",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1440,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/checkout-en-1440.png",
+      "ok": true
+    },
+    {
+      "page": "orders",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1440,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/orders-en-1440.png",
+      "ok": true
+    },
+    {
+      "page": "order-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1440,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": 0,
+      "status": 200,
+      "screenshot": "docs/reports/artifacts/a4-browser-ci/order-detail-en-1440.png",
+      "ok": true
+    }
+  ]
+}

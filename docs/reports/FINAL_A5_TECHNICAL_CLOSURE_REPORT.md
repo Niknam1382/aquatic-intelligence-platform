@@ -14,9 +14,9 @@
 | A5-03 backup/restore | **Passed**: isolated staging PostgreSQL container + disposable DBs/media/key; 6 negative checks rejected; repeated restore; source unchanged | `A5_BACKUP_RESTORE_ACCEPTANCE_REPORT.md`, `artifacts/a5-closure/backup-restore-check.json` |
 | A5-04 live PostgreSQL outage/recovery | **Passed**: isolated staging PG stopped/restarted; 8/8 checks true; `/readyz` 503 → 200; worker alive; outbox roundtrip processed after recovery | `A5_PERFORMANCE_AND_RESILIENCE_REPORT.md`, `artifacts/a5-closure/pg-outage-recovery.json` |
 | A5-05 representative load | **Completed**: 12 seeded products; c=1/4/8/16 × 80 requests; 0 errors; DB connections/lock waits/container stats/outbox captured | `A5_PERFORMANCE_AND_RESILIENCE_REPORT.md`, `artifacts/a5-closure/load-staging.json` |
-| A5-06 container scan + SBOM | Trivy scan + CycloneDX SBOM **completed on baseline image** (`301` findings: 2 CRITICAL, 30 HIGH, 143 MEDIUM, 111 LOW, 15 UNKNOWN; unfixed OS CVEs disclosed). Safe hardening applied to `Dockerfile.production` and rebuilt (`aip-a5-closure:39151ff-sec1`). Rescan of rebuilt image **blocked**: Docker engine API returned HTTP 500 after the rebuild; not restarted because that would stop unrelated owner containers | `A5_SECURITY_AND_CONTAINER_SCAN_REPORT.md`, `artifacts/a5-closure/trivy-image-scan.json`, `sbom-cyclonedx.json` |
+| A5-06 container scan + SBOM | Trivy scan + CycloneDX SBOM **completed on baseline image** (`301` findings: 2 CRITICAL, 30 HIGH, 143 MEDIUM, 111 LOW, 15 UNKNOWN; unfixed OS CVEs disclosed). Safe hardening applied to `Dockerfile.production` and rebuilt locally; local rescan blocked by Docker engine HTTP 500, then **remote CI rebuilt, scanned, generated SBOM and passed the fixable HIGH/CRITICAL gate**: rebuilt image has `255` findings (2 CRITICAL, 15 HIGH, 121 MEDIUM, 102 LOW, 15 UNKNOWN; **0 fixable**); 2 unfixed CRITICAL Debian CVEs disclosed | `A5_SECURITY_AND_CONTAINER_SCAN_REPORT.md`, `artifacts/a5-closure/trivy-image-scan.json`, `sbom-cyclonedx.json`, CI run `50418226082` |
 | A5-07 accessibility + CI | Accessibility **passed** (axe-core 4.10.3, 5 routes × 2 viewports, 0 violations). CI workflow fixed for `phase/**` push triggers, stale "(advisory CI configuration)" labels removed, a11y step added, `container-security` job added (build + Trivy JSON + SBOM + fixable HIGH/CRITICAL gate). Remote GitHub Actions verified after push (section 4) | `artifacts/a5-closure/a11y/results-a11y.json`, `.github/workflows/ci.yml` |
-| A5-08 final regression and publication | Committed and pushed to `phase/a5-final-closure-2026-12-19`; remote run checked (section 4). Local final static checks passed; full Pytest at baseline passed 198/198; final exact-source Pytest blocked by the same Docker engine failure (section 3) | `AUTONOMOUS_PROGRESS.md` |
+| A5-08 final regression and publication | Committed and pushed to `phase/a5-final-closure-2026-12-19`; remote CI run **50418226082** on commit `31a6500`: **all 4 jobs success**, including **198 passed in 124.50 s** Pytest on exact pushed source. Local final static checks passed; local exact-source Pytest was blocked by Docker engine HTTP 500 (resolved by remote CI run) | `AUTONOMOUS_PROGRESS.md`, GitHub Actions run `50418226082` |
 
 ## 2. Browser verification (A5-02)
 
@@ -53,12 +53,25 @@ Run on exact final closure source:
 - Secret scan: **passed (344 files checked)**.
 - Frontend validation: **passed (44 templates)**.
 - Docs validators (A0.2, A0.4, A0.5, A4/A5): **passed**.
-- Final full Pytest rerun on exact source: **could not execute** — all 198 tests errored in setup with `psycopg.errors.ConnectionTimeout` because the Docker engine API became unresponsive (HTTP 500) after the image rebuild, making the containerised PostgreSQL unreachable. Application Python source did not change since the passing 198-test run; the final changes are tools, CI workflow, `.dockerignore`, `Dockerfile.production`, `package*.json` (axe-core devDependency) and docs. The engine was not restarted because that would stop the owner's unrelated Smart Business containers.
+- Final full Pytest local rerun: **could not execute** — all 198 tests errored in setup with `psycopg.errors.ConnectionTimeout` because the Docker engine API became unresponsive (HTTP 500) after the image rebuild, making the containerised PostgreSQL unreachable. The engine was not restarted because that would stop the owner's unrelated Smart Business containers.
+- Remote CI Pytest on the exact pushed source (run `50418226082`, commit `31a6500`): **198 passed in 124.50 s**. The same run passed Reverse/reapply migrations for identity, inventory, payments, cart and orders, Ruff, MyPy, import-linter, pip-audit, npm audit, secret scan, frontend validation, docs validators and production deploy check.
 
 ## 4. Git publication and remote GitHub Actions
 
 - A5 closure changes committed on `phase/a5-final-closure-2026-12-19` and pushed to `origin` (no force-push, no merge to `main`).
-- Remote GitHub Actions run for the pushed closure commit was queried through the public GitHub API; status and run URL are recorded in `AUTONOMOUS_PROGRESS.md` and below (filled after the run check).
+- Commit `338aa45` (`chore(a5): complete technical closure evidence and CI hardening`) triggered CI run [50416385717](https://github.com/Niknam1382/aquatic-intelligence-platform/actions/runs/50416385717):
+  - Foundation quality checks: **success** (Pytest 198 passed; Ruff, MyPy, import-linter, audits, drift, deploy check, migrations).
+  - Container build, vulnerability scan, and SBOM: **success** (fixable HIGH/CRITICAL gate passed).
+  - Catalog browser workflow: **failure** — A1/A2 passed; A3 inventory failed at 320 px on `reserve-form` with horizontal overflow 4 px (fa and en). Artifact confirmed: `reserve-form fa@320: overflow=4`, `reserve-form en@320: overflow=4`.
+  - MFA browser workflow: **failure** — 18 steps passed; viewport check failed on `operations-status@320: horizontal overflow 18`.
+  - These were real narrow-viewport layout defects exposed by the pinned Linux Chromium in CI (font metric differences vs local system Chrome). No test was weakened.
+- Commit `31a6500` (`fix(ui): prevent narrow-viewport overflow on reserve and operations pages`) included `admin_inventory.css` in the custom reserve view via `extrastyle`, added wrap rules for long admin labels/breadcrumbs, added the `operations-status` wrapping CSS in `input.css`, rebuilt `static/dist/app.css`, and passed local frontend validation.
+- Remote CI run [50418226082](https://github.com/Niknam1382/aquatic-intelligence-platform/actions/runs/50418226082) on commit `31a6500`: **all 4 jobs success**:
+  - Catalog browser workflow: success (A1 shell, A2 catalog, A3 inventory incl. 320 px reserve form, A4 commerce, and axe-core accessibility step all passed with pinned Chromium).
+  - Foundation quality checks: success (**198 passed in 124.50 s**).
+  - Container build, vulnerability scan, and SBOM: success (rebuilt image scan 255 findings, 0 fixable, gate passed; SBOM 163 components).
+  - MFA and operations browser workflow: success (18 steps, 8 viewport cases incl. operations status at 320 px, pinned Chromium).
+- No browser job failed on the second run; no test was skipped or weakened.
 
 ## 5. Changes included in the closure commit
 
@@ -71,14 +84,15 @@ Run on exact final closure source:
 - `package.json` / `package-lock.json`: `axe-core@4.10.3` devDependency.
 - New reports and redacted artifacts under `docs/reports/` (screenshots are gitignored; only JSON evidence committed).
 - `AUTONOMOUS_PROGRESS.md` updated.
+- Commit `31a6500`: narrow-viewport fixes in `templates/admin/inventory/reserve_stock.html`, `static/admin_inventory.css`, `templates/observability/operations_status.html`, `static_src/css/input.css`, rebuilt `static/dist/app.css`.
 
 ## 6. Exit gate assessment and limitations
 
 - A5 closure evidence exists for browser (system Chrome fallback; pinned browser pull blocked), isolated backup/restore (6 negative checks), live PostgreSQL outage/recovery (8/8), representative seeded load, accessibility, Trivy scan + SBOM of baseline image, safe image hardening + rebuild, local static checks and remote CI check.
 - Residual blockers/limitations, stated explicitly:
   1. Pinned Playwright 1.66.0 browser container could not be pulled on this host; local browser checks used exact system Chrome 159.0.8154.59. CI installs the pinned Chromium when it runs remotely.
-  2. Rebuilt image `aip-a5-closure:39151ff-sec1` could not be rescanned because the Docker engine API failed (HTTP 500) after build; CI `container-security` job performs build + scan + SBOM + fixable gate. Remaining unfixed OS CVEs (2 CRITICAL, several HIGH in Debian base packages) are disclosed; no suppression was applied to committed scan evidence.
-  3. Local final-source Pytest could not run after the Docker engine failure (198 setup errors, connection timeout). The baseline full suite passed 198/198 on unchanged application source; remote CI runs the full suite on the exact pushed commit.
+  2. Local rescan of rebuilt image `aip-a5-closure:39151ff-sec1` could not run because the Docker engine API failed (HTTP 500) after build; remote CI rebuilt and rescanned the image (run `50418226082`, success) and passed the fixable gate. Remaining unfixed OS CVEs (2 CRITICAL, 15 HIGH in Debian base packages) are disclosed; no suppression was applied to committed baseline scan evidence.
+  3. Local final-source Pytest could not run after the Docker engine failure (198 setup errors, connection timeout); remote CI ran the full suite on the exact pushed commit and passed 198/198 in 124.50 s.
   4. Staging commerce gates are intentionally closed; seeded load covered public/shell/catalog/search/cart/health/ready endpoints, not write flows.
   5. No approved business decisions were invented; ODD-02/03/04/09/10/17/18/21/26/28 remain gated/open as documented in prior reports.
 

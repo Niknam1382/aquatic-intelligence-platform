@@ -40,15 +40,23 @@ Safe hardening was applied to `Dockerfile.production`:
 
 Rebuild result: `docker build -f Dockerfile.production -t aip-a5-closure:39151ff-sec1 .` completed successfully; image ID `sha256:13930554efcf381cdb2aae37a2b8483d3b6d5c7c091e41d06bc07ea0dd268e16` (build log `tmp/a5-build-sec1.log`).
 
-## 4. Rescan status and exact blocker
+## 4. Rescan status (local blocker resolved by remote CI)
 
-The rescan and SBOM of the rebuilt image could not be completed locally: after the rebuild finished, the Docker engine on this host began returning HTTP 500 for every API route:
+Local rescan attempt: after the rebuild finished, the Docker engine on this host began returning HTTP 500 for every API route (`request returned Internal Server Error for API route and version http://%2F%2F.%2Fpipe%2Fdocker_engine/v1.24/...`); `docker ps`, `docker image inspect` and `docker save` all failed. The engine was not restarted because doing so would stop the owner's unrelated Smart Business containers. The local rescan therefore did not complete.
 
-`request returned Internal Server Error for API route and version http://%2F%2F.%2Fpipe%2Fdocker_engine/v1.24/...`
+Remote CI rescan: the `.github/workflows/ci.yml` `container-security` job rebuilt the production image from the pushed commit, ran a full Trivy JSON scan, generated a CycloneDX SBOM, and ran the fixable HIGH/CRITICAL gate. Result on run `50418226082` (commit `31a6500`): **job success** (gate passed). Findings in the rebuilt image:
 
-`docker version` showed the client working and the server returning `Internal Server Error`; `docker ps`, `docker image inspect` and `docker save` all failed. Existing containers kept serving on their forwarded ports, but the engine API was not reachable. The engine was not restarted because doing so would stop the owner's unrelated Smart Business containers. The rebuilt image was therefore **not rescanned locally**, and no claim is made that the fixes above removed the fixable findings; remote CI's `container-security` job is configured to rebuild, scan, generate an SBOM and run the fixable HIGH/CRITICAL gate on the pushed commit.
+| Severity | Baseline image | Rebuilt image (CI run 50418226082) |
+|---|---|---|
+| CRITICAL | 2 | 2 |
+| HIGH | 30 | 15 |
+| MEDIUM | 143 | 121 |
+| LOW | 111 | 102 |
+| UNKNOWN | 15 | 15 |
+| Total | 301 | **255** |
+| Fixable (any severity) | 46 (42 OS + 3 Python + 1 uv rustbinary) | **0** |
 
-The remaining unfixed Debian OS findings (including the 2 CRITICAL `libsqlite3-0` and `zlib1g` CVEs with no Debian 12 fix at scan time) cannot be removed by package upgrades in this base image; they require a newer base OS image or vendor backport and remain an explicit residual risk.
+The rebuilt-image scan contains 0 Node.js package findings, 0 Python package findings and 0 rust binary findings. Removed findings: 42 Debian packages with fixes, the 3 pip-vendored setuptools findings, and the `uv` binary finding. The remaining findings are unfixed Debian 12 OS packages (including the 2 CRITICAL `libsqlite3-0` and `zlib1g` CVEs and 15 HIGH without Debian 12 fixes). The CI-generated SBOM has 163 components (CycloneDX 1.6). These unfixed findings cannot be removed by package upgrades in this base image; they require a newer base OS image or vendor backport and remain an explicit residual risk. No findings were suppressed to obtain a green result.
 
 ## 5. Other security verification in this closure
 

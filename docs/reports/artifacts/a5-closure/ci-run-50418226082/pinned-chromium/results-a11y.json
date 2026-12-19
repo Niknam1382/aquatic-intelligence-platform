@@ -1,0 +1,123 @@
+{
+  "baseUrl": "http://127.0.0.1:8010",
+  "executablePath": "/home/runner/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome",
+  "browserVersion": "160.0.8195.19",
+  "playwrightVersion": "1.66.0",
+  "engine": "axe-core",
+  "axeVersion": "4.10.3",
+  "viewports": [
+    390,
+    1440
+  ],
+  "paths": [
+    "/fa/",
+    "/en/",
+    "/fa/catalog/",
+    "/fa/cart/",
+    "/fa/account/login/"
+  ],
+  "results": [
+    {
+      "path": "/fa/",
+      "viewport": 390,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "path": "/en/",
+      "viewport": 390,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/catalog/",
+      "viewport": 390,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/cart/",
+      "viewport": 390,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 23,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/account/login/",
+      "viewport": 390,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 23,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/",
+      "viewport": 1440,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "path": "/en/",
+      "viewport": 1440,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/catalog/",
+      "viewport": 1440,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/cart/",
+      "viewport": 1440,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 23,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/account/login/",
+      "viewport": 1440,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 23,
+      "incomplete": 1
+    }
+  ],
+  "failures": [],
+  "passed": true
+}
