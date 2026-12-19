@@ -1,5 +1,6 @@
 {% extends "admin/base_site.html" %}
-{% load i18n %}
+{% load i18n static %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin_inventory.css' %}">{% endblock %}
 {% block breadcrumbs %}
 <div class="breadcrumbs"><a href="{% url 'admin:index' %}">{% trans "Home" %}</a> › <a href="{% url 'admin:inventory_stockreservationgroup_changelist' %}">Reservation groups</a> › Record stock reservation</div>
 {% endblock %}

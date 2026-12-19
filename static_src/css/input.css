@@ -923,6 +923,24 @@
     min-width: 0;
   }
 
+  .operations-status ul {
+    padding-inline-start: 1.25rem;
+    min-width: 0;
+  }
+
+  .operations-status li {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .operations-status h1,
+  .operations-status h2,
+  .operations-status p {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
   .commerce-form {
     display: grid;
     gap: 0.5rem;

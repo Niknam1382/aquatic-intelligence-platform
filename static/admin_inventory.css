@@ -36,3 +36,17 @@ form .vLargeTextField {
   width: 100%;
   max-width: 640px;
 }
+
+.breadcrumbs,
+.breadcrumbs a,
+form p label,
+form .help,
+form .helptext,
+#content h1 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.breadcrumbs {
+  white-space: normal;
+}
