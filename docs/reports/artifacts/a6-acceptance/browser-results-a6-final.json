@@ -1,0 +1,651 @@
+{
+  "passed": true,
+  "workflowSteps": 30,
+  "viewportCases": 36,
+  "failures": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized) [http://127.0.0.1:8017/fa/assistant/?conversation=2e39b47b-7367-4a4f-b7fd-48609a56d268]",
+    "Failed to load resource: the server responded with a status of 409 (Conflict) [http://127.0.0.1:8017/fa/assistant/claim/?token=EVCximUumqkWc3vICYdkXOzPLUbvUT2TQlFzE_xGuD8]",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) [http://127.0.0.1:8017/fa/species/acceptance-shrimp-fa/]",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) [http://127.0.0.1:8017/fa/species/acceptance-shrimp-fa/]",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) [http://127.0.0.1:8017/fa/species/acceptance-shrimp-fa/]",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) [http://127.0.0.1:8017/fa/species/acceptance-shrimp-fa/]",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) [http://127.0.0.1:8017/fa/knowledge/acceptance-water-guide/]",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) [http://127.0.0.1:8017/fa/aquariums/2a7a8461-1a3a-4007-ae3d-84a140a708e3/]",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) [http://127.0.0.1:8017/fa/growth/]",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden) [http://127.0.0.1:8017/fa/manage/compatibility/]",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) [http://127.0.0.1:8017/fa/manage/ai/]",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden) [http://127.0.0.1:8017/fa/manage/species/]",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) [http://127.0.0.1:8017/fa/manage/ai/]",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden) [http://127.0.0.1:8017/fa/manage/compatibility/]",
+    "Failed to load resource: the server responded with a status of 400 (Bad Request) [http://127.0.0.1:8017/fa/growth/]",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable) [http://127.0.0.1:8017/fa/growth/]",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden) [http://127.0.0.1:8017/fa/manage/species/]",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden) [http://127.0.0.1:8017/fa/manage/knowledge/]",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden) [http://127.0.0.1:8017/fa/manage/compatibility/]",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) [http://127.0.0.1:8017/fa/manage/ai/]",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) [http://127.0.0.1:8017/fa/growth/]",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden) [http://127.0.0.1:8017/operations/status/]",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden) [http://127.0.0.1:8017/fa/account/mfa/setup/]"
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "badResponses": [
+    "401 http://127.0.0.1:8017/fa/assistant/?conversation=2e39b47b-7367-4a4f-b7fd-48609a56d268",
+    "409 http://127.0.0.1:8017/fa/assistant/claim/?token=EVCximUumqkWc3vICYdkXOzPLUbvUT2TQlFzE_xGuD8",
+    "404 http://127.0.0.1:8017/fa/species/acceptance-shrimp-fa/",
+    "404 http://127.0.0.1:8017/fa/species/acceptance-shrimp-fa/",
+    "404 http://127.0.0.1:8017/fa/species/acceptance-shrimp-fa/",
+    "404 http://127.0.0.1:8017/fa/species/acceptance-shrimp-fa/",
+    "404 http://127.0.0.1:8017/fa/knowledge/acceptance-water-guide/",
+    "404 http://127.0.0.1:8017/fa/aquariums/2a7a8461-1a3a-4007-ae3d-84a140a708e3/",
+    "404 http://127.0.0.1:8017/fa/growth/",
+    "403 http://127.0.0.1:8017/fa/manage/compatibility/",
+    "404 http://127.0.0.1:8017/fa/manage/ai/",
+    "403 http://127.0.0.1:8017/fa/manage/species/",
+    "404 http://127.0.0.1:8017/fa/manage/ai/",
+    "403 http://127.0.0.1:8017/fa/manage/compatibility/",
+    "400 http://127.0.0.1:8017/fa/growth/",
+    "503 http://127.0.0.1:8017/fa/growth/",
+    "403 http://127.0.0.1:8017/fa/manage/species/",
+    "403 http://127.0.0.1:8017/fa/manage/knowledge/",
+    "403 http://127.0.0.1:8017/fa/manage/compatibility/",
+    "404 http://127.0.0.1:8017/fa/manage/ai/",
+    "404 http://127.0.0.1:8017/fa/growth/",
+    "403 http://127.0.0.1:8017/operations/status/",
+    "403 http://127.0.0.1:8017/fa/account/mfa/setup/"
+  ],
+  "workflow": [
+    {
+      "step": "public-pages-rendered",
+      "ok": true,
+      "language": "fa"
+    },
+    {
+      "step": "public-pages-rendered",
+      "ok": true,
+      "language": "en"
+    },
+    {
+      "step": "compatibility-form-result",
+      "ok": true,
+      "result": "incompatible",
+      "ruleSetVersion": 1
+    },
+    {
+      "step": "anonymous-redirects",
+      "ok": true
+    },
+    {
+      "step": "keyboard-skip-link",
+      "ok": true
+    },
+    {
+      "step": "guest-message-limit",
+      "ok": true,
+      "allowed": 3,
+      "blockedFourth": true,
+      "citations": 11
+    },
+    {
+      "step": "one-time-conversation-claim",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "step": "duplicate-and-cross-account-claim-rejection",
+      "ok": true,
+      "crossAccountStatus": 409
+    },
+    {
+      "step": "four-ai-workflows-fake-adapter",
+      "ok": true,
+      "citations": {
+        "aquatic_expert": 3,
+        "shopping": 3,
+        "aquarium_advisor": 3,
+        "order_assistant": 1
+      }
+    },
+    {
+      "step": "prompt-injection-and-write-refusal",
+      "ok": true,
+      "citations": 1
+    },
+    {
+      "step": "unauthorized-rag-retrieval-rejected",
+      "ok": true,
+      "citations": 0
+    },
+    {
+      "step": "authorized-rag-retrieval",
+      "ok": true,
+      "citations": 1
+    },
+    {
+      "step": "owner-login",
+      "ok": true
+    },
+    {
+      "step": "species-rag-indexed-via-outbox",
+      "ok": true,
+      "citations": 1
+    },
+    {
+      "step": "species-unpublish-deindexes-rag",
+      "ok": true,
+      "citations": 0
+    },
+    {
+      "step": "species-management-lifecycle",
+      "ok": true,
+      "gatingVerified": true,
+      "outboxVerified": true
+    },
+    {
+      "step": "knowledge-rag-indexed-via-outbox",
+      "ok": true,
+      "citations": 1
+    },
+    {
+      "step": "knowledge-unpublish-deindexes-rag",
+      "ok": true,
+      "citations": 2
+    },
+    {
+      "step": "knowledge-management-lifecycle",
+      "ok": true,
+      "localizedFields": true,
+      "outboxVerified": true
+    },
+    {
+      "step": "aquarium-owner-workflow-and-snapshot",
+      "ok": true,
+      "reopenVerified": true,
+      "crossCustomerStatus": 404
+    },
+    {
+      "step": "compatibility-rule-administration",
+      "ok": true
+    },
+    {
+      "step": "role-access-and-unauthorized-approval-rejected",
+      "ok": true,
+      "supportGrowth": 404,
+      "editorGrowth": 200,
+      "unauthorizedApprove": 403
+    },
+    {
+      "step": "seo-audit-approval-and-apply",
+      "ok": true
+    },
+    {
+      "step": "gsc-connect-and-sync",
+      "ok": true,
+      "connectionStatus": "connected"
+    },
+    {
+      "step": "gsc-expired-token-safe-failure",
+      "ok": true,
+      "failedRunRecorded": true
+    },
+    {
+      "step": "gsc-revoked-safe-sync-failure",
+      "ok": true,
+      "status": 400
+    },
+    {
+      "step": "ai-provider-secret-redaction-and-workflow-config",
+      "ok": true
+    },
+    {
+      "step": "audit-history",
+      "ok": true,
+      "actionsChecked": 7
+    },
+    {
+      "step": "owner-admin-route-access",
+      "ok": true,
+      "routes": 5
+    },
+    {
+      "step": "customer-direct-url-authorization",
+      "ok": true,
+      "deniedRoutes": 8
+    }
+  ],
+  "viewports": [
+    {
+      "page": "species-list",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\species-list-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "species-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\species-detail-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-list",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\knowledge-list-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\knowledge-detail-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "compatibility",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\compatibility-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "assistant",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\assistant-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "species-list",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\species-list-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "species-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\species-detail-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-list",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\knowledge-list-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\knowledge-detail-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "compatibility",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\compatibility-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "assistant",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\assistant-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "species-list",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\species-list-fa-1280.png",
+      "ok": true
+    },
+    {
+      "page": "species-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\species-detail-fa-1280.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-list",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\knowledge-list-fa-1280.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\knowledge-detail-fa-1280.png",
+      "ok": true
+    },
+    {
+      "page": "compatibility",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\compatibility-fa-1280.png",
+      "ok": true
+    },
+    {
+      "page": "assistant",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\assistant-fa-1280.png",
+      "ok": true
+    },
+    {
+      "page": "species-list",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\species-list-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "species-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\species-detail-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-list",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\knowledge-list-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\knowledge-detail-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "compatibility",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\compatibility-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "assistant",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\assistant-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "species-list",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\species-list-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "species-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\species-detail-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-list",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\knowledge-list-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\knowledge-detail-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "compatibility",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\compatibility-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "assistant",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\assistant-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "species-list",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\species-list-en-1280.png",
+      "ok": true
+    },
+    {
+      "page": "species-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\species-detail-en-1280.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-list",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\knowledge-list-en-1280.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\knowledge-detail-en-1280.png",
+      "ok": true
+    },
+    {
+      "page": "compatibility",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\compatibility-en-1280.png",
+      "ok": true
+    },
+    {
+      "page": "assistant",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-scan\\browser-out\\assistant-en-1280.png",
+      "ok": true
+    }
+  ]
+}

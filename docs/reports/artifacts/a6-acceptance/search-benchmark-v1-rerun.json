@@ -1,0 +1,977 @@
+{
+  "corpus_version": 1,
+  "benchmark_version": 2,
+  "judgment_method": "",
+  "thresholds_predeclared": {},
+  "metric_definitions": {
+    "precision_at_5": "hits in top 5 / min(5, returned results up to 5); 0 if no results. False positives are penalized.",
+    "precision_at_5_fixed": "standard fixed-cutoff hits / 5.",
+    "recall_at_5": "hits in top 5 / total relevant judgments.",
+    "mrr_at_5": "1 / rank of first relevant result in top 5, else 0.",
+    "ndcg_at_5": "binary nDCG@5 with ideal ordering of judged relevant documents.",
+    "no_result_accuracy": "share of expect_no_result queries returning zero results; scored separately.",
+    "latency_ms": "wall time around the real search call after cache.clear(); warm-up excluded.",
+    "db_queries": "SQL statements captured by CaptureQueriesContext during the search call."
+  },
+  "overall": {
+    "queries": 23,
+    "positive_queries": 23,
+    "precision_at_5": 0.9565,
+    "precision_at_5_fixed": 0.2609,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 1.0,
+    "ndcg_at_5": 1.0,
+    "no_result_queries": 0,
+    "no_result_correct": 0,
+    "no_result_accuracy": null,
+    "latency_ms": {
+      "mean": 12.174,
+      "p50": 11.483,
+      "p95": 19.68,
+      "max": 34.009
+    },
+    "db_queries": {
+      "mean": 4.35,
+      "max": 7
+    }
+  },
+  "by_surface": {
+    "catalog": {
+      "queries": 6,
+      "positive_queries": 6,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.3,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_queries": 0,
+      "no_result_correct": 0,
+      "no_result_accuracy": null,
+      "latency_ms": {
+        "mean": 21.215,
+        "p50": 18.406,
+        "p95": 34.009,
+        "max": 34.009
+      },
+      "db_queries": {
+        "mean": 7.0,
+        "max": 7
+      }
+    },
+    "knowledge": {
+      "queries": 6,
+      "positive_queries": 6,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.2333,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_queries": 0,
+      "no_result_correct": 0,
+      "no_result_accuracy": null,
+      "latency_ms": {
+        "mean": 8.883,
+        "p50": 8.765,
+        "p95": 9.724,
+        "max": 9.724
+      },
+      "db_queries": {
+        "mean": 3.0,
+        "max": 3
+      }
+    },
+    "species": {
+      "queries": 6,
+      "positive_queries": 6,
+      "precision_at_5": 0.8333,
+      "precision_at_5_fixed": 0.3,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_queries": 0,
+      "no_result_correct": 0,
+      "no_result_accuracy": null,
+      "latency_ms": {
+        "mean": 12.65,
+        "p50": 12.156,
+        "p95": 14.605,
+        "max": 14.605
+      },
+      "db_queries": {
+        "mean": 5.0,
+        "max": 5
+      }
+    },
+    "rag": {
+      "queries": 5,
+      "positive_queries": 5,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_queries": 0,
+      "no_result_correct": 0,
+      "no_result_accuracy": null,
+      "latency_ms": {
+        "mean": 4.702,
+        "p50": 4.813,
+        "p95": 5.44,
+        "max": 5.44
+      },
+      "db_queries": {
+        "mean": 2.0,
+        "max": 2
+      }
+    }
+  },
+  "by_language": {
+    "en": {
+      "queries": 9,
+      "positive_queries": 9,
+      "precision_at_5": 0.963,
+      "precision_at_5_fixed": 0.2667,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_queries": 0,
+      "no_result_correct": 0,
+      "no_result_accuracy": null,
+      "latency_ms": {
+        "mean": 12.053,
+        "p50": 12.156,
+        "p95": 19.68,
+        "max": 19.68
+      },
+      "db_queries": {
+        "mean": 4.56,
+        "max": 7
+      }
+    },
+    "fa": {
+      "queries": 14,
+      "positive_queries": 14,
+      "precision_at_5": 0.9524,
+      "precision_at_5_fixed": 0.2571,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_queries": 0,
+      "no_result_correct": 0,
+      "no_result_accuracy": null,
+      "latency_ms": {
+        "mean": 12.251,
+        "p50": 9.724,
+        "p95": 34.009,
+        "max": 34.009
+      },
+      "db_queries": {
+        "mean": 4.21,
+        "max": 7
+      }
+    }
+  },
+  "by_split": {
+    "tuning": {
+      "queries": 23,
+      "positive_queries": 23,
+      "precision_at_5": 0.9565,
+      "precision_at_5_fixed": 0.2609,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_queries": 0,
+      "no_result_correct": 0,
+      "no_result_accuracy": null,
+      "latency_ms": {
+        "mean": 12.174,
+        "p50": 11.483,
+        "p95": 19.68,
+        "max": 34.009
+      },
+      "db_queries": {
+        "mean": 4.35,
+        "max": 7
+      }
+    },
+    "held_out": {
+      "queries": 0,
+      "positive_queries": 0,
+      "precision_at_5": 0.0,
+      "precision_at_5_fixed": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "no_result_queries": 0,
+      "no_result_correct": 0,
+      "no_result_accuracy": null,
+      "latency_ms": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "db_queries": {
+        "mean": 0.0,
+        "max": 0
+      }
+    }
+  },
+  "by_surface_language": {
+    "catalog": {
+      "en": {
+        "queries": 3,
+        "positive_queries": 3,
+        "precision_at_5": 1.0,
+        "precision_at_5_fixed": 0.2667,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "no_result_queries": 0,
+        "no_result_correct": 0,
+        "no_result_accuracy": null,
+        "latency_ms": {
+          "mean": 18.961,
+          "p50": 18.824,
+          "p95": 19.68,
+          "max": 19.68
+        },
+        "db_queries": {
+          "mean": 7.0,
+          "max": 7
+        }
+      },
+      "fa": {
+        "queries": 3,
+        "positive_queries": 3,
+        "precision_at_5": 1.0,
+        "precision_at_5_fixed": 0.3333,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "no_result_queries": 0,
+        "no_result_correct": 0,
+        "no_result_accuracy": null,
+        "latency_ms": {
+          "mean": 23.469,
+          "p50": 18.406,
+          "p95": 34.009,
+          "max": 34.009
+        },
+        "db_queries": {
+          "mean": 7.0,
+          "max": 7
+        }
+      }
+    },
+    "knowledge": {
+      "en": {
+        "queries": 2,
+        "positive_queries": 2,
+        "precision_at_5": 1.0,
+        "precision_at_5_fixed": 0.3,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "no_result_queries": 0,
+        "no_result_correct": 0,
+        "no_result_accuracy": null,
+        "latency_ms": {
+          "mean": 8.651,
+          "p50": 8.446,
+          "p95": 8.857,
+          "max": 8.857
+        },
+        "db_queries": {
+          "mean": 3.0,
+          "max": 3
+        }
+      },
+      "fa": {
+        "queries": 4,
+        "positive_queries": 4,
+        "precision_at_5": 1.0,
+        "precision_at_5_fixed": 0.2,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "no_result_queries": 0,
+        "no_result_correct": 0,
+        "no_result_accuracy": null,
+        "latency_ms": {
+          "mean": 8.999,
+          "p50": 8.765,
+          "p95": 9.724,
+          "max": 9.724
+        },
+        "db_queries": {
+          "mean": 3.0,
+          "max": 3
+        }
+      }
+    },
+    "species": {
+      "en": {
+        "queries": 2,
+        "positive_queries": 2,
+        "precision_at_5": 0.8334,
+        "precision_at_5_fixed": 0.3,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "no_result_queries": 0,
+        "no_result_correct": 0,
+        "no_result_accuracy": null,
+        "latency_ms": {
+          "mean": 12.528,
+          "p50": 12.156,
+          "p95": 12.9,
+          "max": 12.9
+        },
+        "db_queries": {
+          "mean": 5.0,
+          "max": 5
+        }
+      },
+      "fa": {
+        "queries": 4,
+        "positive_queries": 4,
+        "precision_at_5": 0.8334,
+        "precision_at_5_fixed": 0.3,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "no_result_queries": 0,
+        "no_result_correct": 0,
+        "no_result_accuracy": null,
+        "latency_ms": {
+          "mean": 12.711,
+          "p50": 12.14,
+          "p95": 14.605,
+          "max": 14.605
+        },
+        "db_queries": {
+          "mean": 5.0,
+          "max": 5
+        }
+      }
+    },
+    "rag": {
+      "en": {
+        "queries": 2,
+        "positive_queries": 2,
+        "precision_at_5": 1.0,
+        "precision_at_5_fixed": 0.2,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "no_result_queries": 0,
+        "no_result_correct": 0,
+        "no_result_accuracy": null,
+        "latency_ms": {
+          "mean": 4.619,
+          "p50": 4.334,
+          "p95": 4.904,
+          "max": 4.904
+        },
+        "db_queries": {
+          "mean": 2.0,
+          "max": 2
+        }
+      },
+      "fa": {
+        "queries": 3,
+        "positive_queries": 3,
+        "precision_at_5": 1.0,
+        "precision_at_5_fixed": 0.2,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "no_result_queries": 0,
+        "no_result_correct": 0,
+        "no_result_accuracy": null,
+        "latency_ms": {
+          "mean": 4.757,
+          "p50": 4.813,
+          "p95": 5.44,
+          "max": 5.44
+        },
+        "db_queries": {
+          "mean": 2.0,
+          "max": 2
+        }
+      }
+    }
+  },
+  "queries": [
+    {
+      "id": "cat-fa-arabic-variants",
+      "surface": "catalog",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "ميگو آبي",
+      "variant": "arabic_yeh_kaf",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "blue-bolt"
+      ],
+      "ranked": [
+        "blue-bolt"
+      ],
+      "latency_ms": 34.009,
+      "db_queries": 7,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "cat-fa-freshwater",
+      "surface": "catalog",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "آب شیرین",
+      "variant": "multi_token",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "blue-bolt",
+        "red-cherry",
+        "betta-plakat"
+      ],
+      "ranked": [
+        "blue-bolt",
+        "betta-plakat",
+        "red-cherry"
+      ],
+      "latency_ms": 18.406,
+      "db_queries": 7,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.6,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "cat-fa-filter",
+      "surface": "catalog",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "فیلتر",
+      "variant": "single_token",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "canister-filter"
+      ],
+      "ranked": [
+        "canister-filter"
+      ],
+      "latency_ms": 17.991,
+      "db_queries": 7,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "cat-en-blue-shrimp",
+      "surface": "catalog",
+      "language": "en",
+      "search_language": "en",
+      "query": "blue shrimp",
+      "variant": "multi_token",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "blue-bolt"
+      ],
+      "ranked": [
+        "blue-bolt"
+      ],
+      "latency_ms": 19.68,
+      "db_queries": 7,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "cat-en-prefix",
+      "surface": "catalog",
+      "language": "en",
+      "search_language": "en",
+      "query": "shrim",
+      "variant": "prefix",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "blue-bolt",
+        "red-cherry"
+      ],
+      "ranked": [
+        "red-cherry",
+        "blue-bolt"
+      ],
+      "latency_ms": 18.379,
+      "db_queries": 7,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.4,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "cat-en-filter",
+      "surface": "catalog",
+      "language": "en",
+      "search_language": "en",
+      "query": "aquarium filter",
+      "variant": "multi_token",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "canister-filter"
+      ],
+      "ranked": [
+        "canister-filter"
+      ],
+      "latency_ms": 18.824,
+      "db_queries": 7,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "kn-fa-arabic-variant",
+      "surface": "knowledge",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "ميگو دما",
+      "variant": "arabic_yeh_kaf",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "water-guide"
+      ],
+      "ranked": [
+        "water-guide"
+      ],
+      "latency_ms": 9.724,
+      "db_queries": 3,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "kn-fa-zwnj",
+      "surface": "knowledge",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "پوست‌اندازی",
+      "variant": "zwnj",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "shrimp-molting"
+      ],
+      "ranked": [
+        "shrimp-molting"
+      ],
+      "latency_ms": 9.016,
+      "db_queries": 3,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "kn-fa-filter-bacteria",
+      "surface": "knowledge",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "فیلتر باکتری",
+      "variant": "multi_token",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "filter-care"
+      ],
+      "ranked": [
+        "filter-care"
+      ],
+      "latency_ms": 8.765,
+      "db_queries": 3,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "kn-fa-betta",
+      "surface": "knowledge",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "بتا آب",
+      "variant": "multi_token",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "betta-care"
+      ],
+      "ranked": [
+        "betta-care"
+      ],
+      "latency_ms": 8.492,
+      "db_queries": 3,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "kn-en-temperature",
+      "surface": "knowledge",
+      "language": "en",
+      "search_language": "en",
+      "query": "water temperature",
+      "variant": "multi_token",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "water-guide",
+        "betta-care"
+      ],
+      "ranked": [
+        "water-guide",
+        "betta-care"
+      ],
+      "latency_ms": 8.857,
+      "db_queries": 3,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.4,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "kn-en-molting",
+      "surface": "knowledge",
+      "language": "en",
+      "search_language": "en",
+      "query": "molting calcium",
+      "variant": "multi_token",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "shrimp-molting"
+      ],
+      "ranked": [
+        "shrimp-molting"
+      ],
+      "latency_ms": 8.446,
+      "db_queries": 3,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "sp-fa-arabic-variant",
+      "surface": "species",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "ميگو",
+      "variant": "arabic_yeh_kaf",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "neocaridina",
+        "caridina"
+      ],
+      "ranked": [
+        "caridina",
+        "neocaridina",
+        "nerite"
+      ],
+      "latency_ms": 14.605,
+      "db_queries": 5,
+      "precision_at_5": 0.6667,
+      "precision_at_5_fixed": 0.4,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "sp-fa-diacritics",
+      "surface": "species",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "مِیگو",
+      "variant": "diacritics",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "neocaridina",
+        "caridina"
+      ],
+      "ranked": [
+        "caridina",
+        "neocaridina",
+        "nerite"
+      ],
+      "latency_ms": 12.615,
+      "db_queries": 5,
+      "precision_at_5": 0.6667,
+      "precision_at_5_fixed": 0.4,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "sp-fa-freshwater",
+      "surface": "species",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "آب شيرين",
+      "variant": "arabic_yeh_kaf",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "neocaridina"
+      ],
+      "ranked": [
+        "neocaridina"
+      ],
+      "latency_ms": 12.14,
+      "db_queries": 5,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "sp-fa-snail",
+      "surface": "species",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "حلزون",
+      "variant": "single_token",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "nerite"
+      ],
+      "ranked": [
+        "nerite"
+      ],
+      "latency_ms": 11.483,
+      "db_queries": 5,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "sp-en-shrimp-prefix",
+      "surface": "species",
+      "language": "en",
+      "search_language": "en",
+      "query": "shrim",
+      "variant": "prefix",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "neocaridina",
+        "caridina"
+      ],
+      "ranked": [
+        "caridina",
+        "neocaridina",
+        "nerite"
+      ],
+      "latency_ms": 12.9,
+      "db_queries": 5,
+      "precision_at_5": 0.6667,
+      "precision_at_5_fixed": 0.4,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "sp-en-nerite",
+      "surface": "species",
+      "language": "en",
+      "search_language": "en",
+      "query": "nerite snail",
+      "variant": "multi_token",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "nerite"
+      ],
+      "ranked": [
+        "nerite"
+      ],
+      "latency_ms": 12.156,
+      "db_queries": 5,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "rag-fa-arabic-variant",
+      "surface": "rag",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "ميگو دما",
+      "variant": "arabic_yeh_kaf",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "rag-water-fa"
+      ],
+      "ranked": [
+        "rag-water-fa"
+      ],
+      "latency_ms": 5.44,
+      "db_queries": 2,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "rag-fa-persian-digits",
+      "surface": "rag",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "۲۰ درجه",
+      "variant": "persian_digits",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "rag-water-fa"
+      ],
+      "ranked": [
+        "rag-water-fa"
+      ],
+      "latency_ms": 4.813,
+      "db_queries": 2,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "rag-fa-filter",
+      "surface": "rag",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "فيلتر باکتري",
+      "variant": "arabic_yeh_kaf",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "rag-filter-fa"
+      ],
+      "ranked": [
+        "rag-filter-fa"
+      ],
+      "latency_ms": 4.019,
+      "db_queries": 2,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "rag-en-shrimp-prefix",
+      "surface": "rag",
+      "language": "en",
+      "search_language": "en",
+      "query": "shrim temperature",
+      "variant": "prefix",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "rag-shrimp-en"
+      ],
+      "ranked": [
+        "rag-shrimp-en"
+      ],
+      "latency_ms": 4.334,
+      "db_queries": 2,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    },
+    {
+      "id": "rag-en-filter",
+      "surface": "rag",
+      "language": "en",
+      "search_language": "en",
+      "query": "filter bacteria",
+      "variant": "multi_token",
+      "held_out": false,
+      "expect_no_result": false,
+      "relevant": [
+        "rag-filter-en"
+      ],
+      "ranked": [
+        "rag-filter-en"
+      ],
+      "latency_ms": 4.904,
+      "db_queries": 2,
+      "precision_at_5": 1.0,
+      "precision_at_5_fixed": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "no_result_correct": null
+    }
+  ]
+}
