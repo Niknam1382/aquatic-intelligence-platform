@@ -53,4 +53,5 @@ Metric definitions: precision@5 uses the cutoff `min(5, number of relevant items
 - `tests/test_search_quality.py`: normalization unit checks, full corpus threshold test (`recall@5 >= 0.95`, `precision@5 >= 0.95`, `MRR@5 >= 0.90`, `nDCG@5 >= 0.90`), plus no-match assertions for catalog, knowledge, species, and RAG.
 - Full local pytest suite passed on 2026-12-19 against disposable PostgreSQL and Redis containers (222 tests). The new test also runs in CI's Foundation quality checks.
 - `ruff`, `mypy` (232 files), migration drift check (`No changes detected`), Django check, production deploy check, import-linter, frontend validation, secret scan, and docs validators passed after the changes.
+- Remote CI run `50504031445` on commit `d42527d`: all 4 jobs success, including Foundation quality checks and Catalog browser workflow (GitHub Actions API job conclusions).
 - Limitations: corpus is small and synthetic; it measures deterministic lexical matching, not semantic search or live LLM answers. Real user query logs are not available.

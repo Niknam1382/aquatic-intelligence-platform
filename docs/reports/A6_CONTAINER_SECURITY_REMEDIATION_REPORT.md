@@ -78,5 +78,5 @@ References: Trivy JSON entries include AVD links `https://avd.aquasec.com/nvd/cv
 ## 5. Local verification and residual risk
 
 - Reproduced fresh scans locally with Trivy 0.58.2; no Docker prune or Smart Business container action was done. Disposable PostgreSQL and Redis containers were used only for acceptance verification.
-- Full image boot smoke was not run locally because production settings need deployment secrets and an external database service; CI builds and scans the same pinned `Dockerfile.production`.
+- Full image boot smoke was not run locally because production settings need deployment secrets and an external database service; CI builds and scans the same pinned `Dockerfile.production`. Remote CI run `50504031445` on commit `d42527d` passed all 4 jobs, including Container build, vulnerability scan, and SBOM (GitHub Actions API conclusions; raw log download requires repository auth).
 - Residual risk: 15 unique unfixed HIGH CVEs remain in the Debian 13 base. No "clean" or vulnerability-free claim is made. Public production remains not approved until the owner accepts these residuals and CI confirms the pinned image.
