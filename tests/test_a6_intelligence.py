@@ -8,7 +8,7 @@ import pytest
 from django.db import DatabaseError, connection, transaction
 from django.test import Client
 
-from apps.l0.audit.models import AuditLog
+from apps.l0.audit.models import AuditEvent
 from apps.l0.core.errors import NotFoundError, PermissionDeniedError, ValidationError
 from apps.l1.identity.models import User
 from apps.l1.identity.services import assign_role
@@ -124,7 +124,7 @@ def test_species_lifecycle_and_scientific_review_gate(owner_user):
     found = species_queries.get_profile_by_slug("fa", "neocaridina-davidi")
     assert found is not None
     assert found["ranges"]["temperature"] == {"min": 18.0, "max": 26.0}
-    assert any(entry.action == "species.profile.published" for entry in AuditLog.objects.all())
+    assert AuditEvent.objects.filter(action="species.profile.published").exists()
     with pytest.raises(ValidationError):
         species_services.mark_scientific_reviewed(
             actor=owner_user,
