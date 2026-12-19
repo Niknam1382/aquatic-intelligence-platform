@@ -1,17 +1,22 @@
 # Autonomous Progress
 
-## Current checkpoint — A6 intelligence layer integrated; remote CI verification in progress
+## Current checkpoint — A6 intelligence layer complete and remote CI green
 
-- **Phase:** A6 Intelligence Layer (species, knowledge, compatibility, aquariums, AI gateway/RAG/conversations, SEO growth/GSC/learning assistant).
+- **Phase:** A6 Intelligence Layer complete (species, knowledge, compatibility, aquariums, AI gateway/RAG/conversations, SEO growth/GSC/learning assistant).
 - **Branch:** `phase/a6-intelligence-2026-12-19`
-- **Current HEAD:** `d076e6eeca5bb97062fa3f9e19cd980e76fa6394` (pushed to `origin/phase/a6-intelligence-2026-12-19`).
+- **Verified source HEAD:** `d076e6eeca5bb97062fa3f9e19cd980e76fa6394` (pushed).
+- **Final documentation commit:** `5fb1235bd053bafe7d11979d79fe71f1d0b9374d` (pushed).
 - **A6 commits on branch:**
   - `b2ca1df` feat(a6): integrate intelligence layer modules, wiring, migrations and tests (94 files, +12,529)
   - `add5db6` fix(a6): use AuditEvent model in A6 tests
   - `d076e6e` fix(a6): allow owner-scoped RAG sources and fix test and CI fixtures
+  - `5fb1235` docs(a6): add intelligence reports, disk cleanup report and updated architecture docs
+- **Remote CI verified:**
+  - Run `50490174269` on `d076e6e`: **all 4 jobs success** — Pytest `220 passed in 100.18s`, A6 browser 6 steps / 36 viewport cases / 0 failures, axe a11y 10 paths passed (`browserVersion 160.0.8195.19`), Trivy fixable HIGH/CRITICAL gate `Total: 0`, MFA browser passed.
+  - Run `50491177470` on `5fb1235`: **all 4 jobs success** (quality, catalog browser, MFA browser, container security).
 - **A5 verified baseline:** branch `phase/a5-final-closure-2026-12-19`, tip `7ce3586a40ea7b4461e06b24637c912f39784292`, remote CI run `50420035898` all 4 jobs success.
-- **A6 preservation stash:** `stash@{0}` = `fc1586cb5fcf3333855edc12363fa05244d18cb3`, message `WIP A6 partial intelligence layer before A5 closure (preserve until A6 branch)` — **still intact, applied (not dropped)**. Drop only after the A6 branch commit/content and remote CI are fully verified.
-- **Working tree:** clean except gitignored scratch.
+- **A6 preservation stash:** `fc1586cb5fcf3333855edc12363fa05244d18cb3` — verified every stash untracked file exists in branch HEAD, tracked changes committed (`apps/l2/catalog/queries.py`, `services.py`; package files identical to A5), source CI green; stash **dropped**. `git stash list` is empty.
+- **Working tree:** clean except gitignored scratch after final progress commit.
 
 ## Disk cleanup (2026-12-19)
 
@@ -44,9 +49,10 @@
 ## Remote CI
 
 - Run `50488627648` on `b2ca1df`: Container security success; quality failed (wrong AuditLog import in new test); browser jobs cancelled by next push.
-- Run `50488875945` on `add5db6`: Container security success; quality failed 4 tests (trigger row test, valid claim expectation, RAG private workflow sources, GSC refresh_token arg); catalog browser failed 2 A6 checks (overlapping species ranges gave "compatible"; fake AI adapter not enabled/ chunks not indexed in browser env); MFA browser failed at background runserver cleanup.
+- Run `50488875945` on `add5db6`: Container security success; quality failed 4 tests (trigger row test, valid claim expectation, RAG private workflow sources, GSC refresh_token arg); catalog browser failed 2 A6 checks (overlapping species ranges gave "compatible"; fake AI adapter not enabled / chunks not indexed in browser env); MFA browser failed at background runserver cleanup.
 - Fixes in `d076e6e`: added `aquarium`/`order` sources to owner-scoped workflows, fixed tests, disjoint species temperatures + direct RAG indexing in seed, `AIP_AI_FAKE_ADAPTER_ENABLED=true` for browser job, explicit `pkill` stop-web-server steps in both browser jobs.
-- Run `50488875945`-successor on `d076e6e` started; record final status/URL after completion: `https://github.com/Niknam1382/aquatic-intelligence-platform/actions/runs/<id>`.
+- Run `50490174269` on `d076e6e`: **all 4 jobs success** (see verified results above).
+- Run `50491177470` on `5fb1235`: **all 4 jobs success**.
 
 ## Blockers / residual limitations
 
@@ -57,7 +63,6 @@
 
 ## Next exact actions
 
-1. Check remote CI run for `d076e6e`; fix any failures with regression tests and push.
-2. On all-green CI, record run IDs/artifacts and finalize the five A6/final reports (`MISSION_A6_INTELLIGENCE_IMPLEMENTATION_REPORT.md`, `A6_SECURITY_AND_RAG_AUDIT_REPORT.md`, `A6_BROWSER_AND_E2E_REPORT.md`, `MASTER_A5_A6_FINAL_VERIFICATION_REPORT.md`; disk cleanup report already written).
-3. Commit docs/reports, push, confirm final CI run.
-4. Verify the stash contents are all present in branch history and CI is green, then drop the exact A6 stash `fc1586cb...` if safe.
+- A6 scope is complete; no further A6 work is pending. A7 and Priority C were not started.
+- Remaining external blockers are owner/provider decisions (ODD-09/10 and all commerce/payment ODDs), residual unfixed Debian 12 container CVEs, and the host Docker engine outage. Public production is not approved.
+- For the next phase: confirm owner decisions above, resolve Docker engine unavailability without disrupting other projects, then obtain owner approval before any production deployment.
