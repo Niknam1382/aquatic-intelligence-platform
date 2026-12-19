@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="manage-rules-title">
+  <p><a href="/{{ language }}/manage/">{% trans "Management" %}</a></p>
+  <h1 id="manage-rules-title" class="section-title">{% trans "Compatibility rule sets" %}</h1>
+  {% if message %}<p class="flash-item" role="status">{{ message }}</p>{% endif %}
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" class="commerce-form">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="create_ruleset">
+    <label for="rs-notes">{% trans "New draft rule set notes" %}</label>
+    <input id="rs-notes" name="notes" maxlength="300">
+    <button type="submit" class="btn-primary">{% trans "Create draft rule set" %}</button>
+  </form>
+  {% for rule_set in rule_sets %}
+    <article class="card">
+      <h2>{% trans "Version" %} {{ rule_set.version }} — {{ rule_set.status }}</h2>
+      <p class="card-text">{% trans "Effective from" %}: {{ rule_set.effective_from }} · {% trans "Rules" %}: {{ rule_set.rules.all|length }} · {% trans "Sources" %}: {{ rule_set.sources.all|length }}</p>
+      <ul class="check-list">
+        {% for rule in rule_set.rules.all %}
+          <li>{{ rule.code }} ({{ rule.rule_type }} → {{ rule.severity }}){% if not rule.enabled %} [disabled]{% endif %}</li>
+        {% endfor %}
+      </ul>
+      {% if rule_set.status == "draft" %}
+        <form method="post" class="commerce-form">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="add_source">
+          <input type="hidden" name="rule_set_id" value="{{ rule_set.pk }}">
+          <label>{% trans "Source title" %}<input name="title" required maxlength="300"></label>
+          <label>{% trans "Citation" %}<input name="citation"></label>
+          <button type="submit" class="btn-secondary">{% trans "Add source" %}</button>
+        </form>
+        <form method="post" class="commerce-form">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="add_rule">
+          <input type="hidden" name="rule_set_id" value="{{ rule_set.pk }}">
+          <label>{% trans "Code" %}<input name="code" required maxlength="80"></label>
+          <label>{% trans "Type" %}
+            <select name="rule_type">
+              {% for code, label in rule_types %}<option value="{{ code }}">{{ code }}</option>{% endfor %}
+            </select>
+          </label>
+          <label>{% trans "Severity" %}
+            <select name="severity">
+              {% for code, label in result_choices %}{% if code != "insufficient_information" %}<option value="{{ code }}">{{ code }}</option>{% endif %}{% endfor %}
+            </select>
+          </label>
+          <label>{% trans "Subject species UUID (optional)" %}<input name="subject_species"></label>
+          <label>{% trans "Object species UUID (optional)" %}<input name="object_species"></label>
+          <label>{% trans "Params JSON" %}<input name="params" value="{}"></label>
+          <label>{% trans "Message (fa)" %}<input name="message_fa" required></label>
+          <label>{% trans "Message (en)" %}<input name="message_en"></label>
+          <label>{% trans "Evidence reference" %}<input name="evidence_reference" maxlength="300"></label>
+          <button type="submit" class="btn-secondary">{% trans "Add rule" %}</button>
+        </form>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="publish_ruleset">
+          <input type="hidden" name="rule_set_id" value="{{ rule_set.pk }}">
+          <button type="submit" class="btn-primary">{% trans "Publish rule set" %}</button>
+        </form>
+      {% endif %}
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="claim-title">
+  <h1 id="claim-title" class="section-title">{% trans "Claim guest conversation" %}</h1>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  <p class="section-text">{% trans "A claim token can be used once. Your conversation will be linked to your account." %}</p>
+  <form method="post" class="commerce-form">
+    {% csrf_token %}
+    <label for="claim-token">{% trans "Claim token" %}</label>
+    <input id="claim-token" name="token" value="{{ token }}" maxlength="200" required>
+    <button type="submit" class="btn-primary">{% trans "Claim conversation" %}</button>
+  </form>
+</section>
+{% endblock %}

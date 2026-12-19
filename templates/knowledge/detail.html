@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<article class="section" aria-labelledby="article-title">
+  <p><a href="/{{ language }}/knowledge/">{% trans "Back to Knowledge Center" %}</a></p>
+  <p class="eyebrow">{{ article.domain_name }}</p>
+  <h1 id="article-title" class="section-title">{{ article.title }}</h1>
+  {% if article.reviewed_at %}
+    <p class="card-text">{% trans "Human reviewed" %}: {{ article.reviewed_at|slice:":10" }} · {% trans "Version" %} {{ article.version }}</p>
+  {% endif %}
+  {% if article.summary %}<p class="section-text">{{ article.summary }}</p>{% endif %}
+  <div class="article-body">{{ article.body|linebreaks }}</div>
+  {% if article.sources %}
+    <section class="section" aria-labelledby="sources-title">
+      <h2 id="sources-title" class="section-title">{% trans "Sources" %}</h2>
+      <ul class="check-list">
+        {% for source in article.sources %}
+          <li>{{ source.title }}{% if source.citation %} — {{ source.citation }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</article>
+{% endblock %}

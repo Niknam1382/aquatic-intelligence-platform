@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="aquarium-form-title">
+  <p><a href="/{{ language }}/aquariums/">{% trans "Back to my aquariums" %}</a></p>
+  <h1 id="aquarium-form-title" class="section-title">{% if profile %}{% trans "Edit aquarium" %}{% else %}{% trans "New aquarium profile" %}{% endif %}</h1>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" class="commerce-form">
+    {% csrf_token %}
+    <label for="aq-name">{% trans "Name" %}</label>
+    <input id="aq-name" name="name" required maxlength="120" value="{{ values.name|default:'' }}">
+    <label for="aq-length">{% trans "Length (cm)" %}</label>
+    <input id="aq-length" name="length_cm" type="number" step="0.01" min="0.01" value="{{ values.length_cm|default:'' }}">
+    <label for="aq-width">{% trans "Width (cm)" %}</label>
+    <input id="aq-width" name="width_cm" type="number" step="0.01" min="0.01" value="{{ values.width_cm|default:'' }}">
+    <label for="aq-height">{% trans "Height (cm)" %}</label>
+    <input id="aq-height" name="height_cm" type="number" step="0.01" min="0.01" value="{{ values.height_cm|default:'' }}">
+    <label for="aq-volume">{% trans "Volume (liters)" %}</label>
+    <input id="aq-volume" name="volume_liters" type="number" step="0.01" min="0.01" value="{{ values.volume_liters|default:'' }}">
+    <label for="aq-substrate">{% trans "Substrate" %}</label>
+    <input id="aq-substrate" name="substrate" maxlength="200" value="{{ values.substrate|default:'' }}">
+    <label for="aq-plants">{% trans "Plants" %}</label>
+    <textarea id="aq-plants" name="plants" rows="2">{{ values.plants|default:'' }}</textarea>
+    <label for="aq-equipment">{% trans "Equipment notes" %}</label>
+    <textarea id="aq-equipment" name="equipment_notes" rows="2">{{ values.equipment_notes|default:'' }}</textarea>
+    <label for="aq-temp">{% trans "Temperature (C)" %}</label>
+    <input id="aq-temp" name="temperature_c" type="number" step="0.01" value="{{ values.temperature_c|default:'' }}">
+    <label for="aq-ph">{% trans "pH" %}</label>
+    <input id="aq-ph" name="ph" type="number" step="0.01" value="{{ values.ph|default:'' }}">
+    <label for="aq-gh">{% trans "GH" %}</label>
+    <input id="aq-gh" name="gh" type="number" step="0.01" value="{{ values.gh|default:'' }}">
+    <label for="aq-kh">{% trans "KH" %}</label>
+    <input id="aq-kh" name="kh" type="number" step="0.01" value="{{ values.kh|default:'' }}">
+    <label for="aq-tds">{% trans "TDS" %}</label>
+    <input id="aq-tds" name="tds" type="number" step="0.01" value="{{ values.tds|default:'' }}">
+    <label for="aq-notes">{% trans "Notes" %}</label>
+    <textarea id="aq-notes" name="notes" rows="2">{{ values.notes|default:'' }}</textarea>
+    <button type="submit" class="btn-primary">{% trans "Save" %}</button>
+  </form>
+</section>
+{% endblock %}

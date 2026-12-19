@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="manage-species-detail">
+  <p><a href="/{{ language }}/manage/species/">{% trans "All species" %}</a></p>
+  <h1 id="manage-species-detail" class="section-title">{{ profile_model.scientific_name }}</h1>
+  <p class="card-text">{% trans "Status" %}: {{ profile_model.status }} · {% trans "Version" %}: {{ profile_model.version }}</p>
+  {% if message %}<p class="flash-item" role="status">{{ message }}</p>{% endif %}
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if profile_model.status == "draft" or profile_model.status == "suggested" or profile_model.status == "in_review" or profile_model.status == "approved" %}
+    {% if can_edit %}
+      <article class="card">
+        <h2 class="card-title">{% trans "Profile data" %}</h2>
+        <form method="post" class="commerce-form">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="update">
+          <label>{% trans "Scientific name" %}<input name="scientific_name" value="{{ profile_model.scientific_name }}" required maxlength="200"></label>
+          <label>{% trans "Genus" %}<input name="genus" value="{{ profile_model.genus }}" maxlength="120"></label>
+          <label>{% trans "Family" %}<input name="family" value="{{ profile_model.family }}" maxlength="120"></label>
+          <label>{% trans "Order" %}<input name="order_name" value="{{ profile_model.order_name }}" maxlength="120"></label>
+          <label>{% trans "Class" %}<input name="class_name" value="{{ profile_model.class_name }}" maxlength="120"></label>
+          <label>{% trans "Phylum" %}<input name="phylum" value="{{ profile_model.phylum }}" maxlength="120"></label>
+          <label>{% trans "Kingdom" %}<input name="kingdom" value="{{ profile_model.kingdom }}" maxlength="120"></label>
+          <label>{% trans "Care level" %}<input name="care_level" value="{{ profile_model.care_level }}" maxlength="16"></label>
+          <label>{% trans "Temperament" %}<input name="temperament" value="{{ profile_model.temperament }}" maxlength="20"></label>
+          <label>{% trans "Predation risk" %}<input name="predation_risk" value="{{ profile_model.predation_risk }}" maxlength="10"></label>
+          <label>{% trans "Diet" %}<textarea name="diet">{{ profile_model.diet }}</textarea></label>
+          <label>{% trans "Behavior" %}<textarea name="behavior">{{ profile_model.behavior }}</textarea></label>
+          <label>{% trans "Care requirements" %}<textarea name="care_requirements">{{ profile_model.care_requirements }}</textarea></label>
+          <label>{% trans "Breeding requirements" %}<textarea name="breeding_requirements">{{ profile_model.breeding_requirements }}</textarea></label>
+          <label>{% trans "Compatibility notes" %}<textarea name="compatibility_notes">{{ profile_model.compatibility_notes }}</textarea></label>
+          <button type="submit" class="btn-primary">{% trans "Save" %}</button>
+        </form>
+      </article>
+      <article class="card">
+        <h2 class="card-title">{% trans "Translation" %}</h2>
+        <form method="post" class="commerce-form">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="translation">
+          <label>{% trans "Language" %}
+            <select name="language"><option value="fa">fa</option><option value="en">en</option></select>
+          </label>
+          <label>{% trans "Common name" %}<input name="common_name" required maxlength="200"></label>
+          <label>{% trans "Slug" %}<input name="slug" required maxlength="200"></label>
+          <label>{% trans "Description" %}<textarea name="description"></textarea></label>
+          <label>{% trans "Care summary" %}<textarea name="care_summary"></textarea></label>
+          <button type="submit" class="btn-secondary">{% trans "Save translation" %}</button>
+        </form>
+      </article>
+      <article class="card">
+        <h2 class="card-title">{% trans "Water parameters" %}</h2>
+        <form method="post" class="commerce-form">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="range">
+          <label>{% trans "Parameter" %}
+            <select name="parameter">
+              <option value="temperature">temperature</option>
+              <option value="ph">ph</option>
+              <option value="gh">gh</option>
+              <option value="kh">kh</option>
+              <option value="tds">tds</option>
+            </select>
+          </label>
+          <label>{% trans "Minimum" %}<input name="min_value" required></label>
+          <label>{% trans "Maximum" %}<input name="max_value" required></label>
+          <label>{% trans "Notes" %}<input name="notes" maxlength="300"></label>
+          <button type="submit" class="btn-secondary">{% trans "Save range" %}</button>
+        </form>
+      </article>
+      <article class="card">
+        <h2 class="card-title">{% trans "References and warnings" %}</h2>
+        <form method="post" class="commerce-form">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="reference">
+          <label>{% trans "Reference title" %}<input name="title" required maxlength="300"></label>
+          <label>{% trans "Citation" %}<input name="citation"></label>
+          <label>{% trans "URL" %}<input name="url"></label>
+          <label>{% trans "Primary source" %}<input type="checkbox" name="is_primary" value="1"></label>
+          <button type="submit" class="btn-secondary">{% trans "Add reference" %}</button>
+        </form>
+        <form method="post" class="commerce-form">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="warning">
+          <label>{% trans "Language" %}
+            <select name="language"><option value="fa">fa</option><option value="en">en</option></select>
+          </label>
+          <label>{% trans "Severity" %}
+            <select name="severity"><option value="info">info</option><option value="caution">caution</option><option value="danger">danger</option></select>
+          </label>
+          <label>{% trans "Message" %}<textarea name="message" required></textarea></label>
+          <button type="submit" class="btn-secondary">{% trans "Add warning" %}</button>
+        </form>
+      </article>
+    {% endif %}
+    {% if profile_model.status == "draft" or profile_model.status == "suggested" %}
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="submit">
+        <button type="submit" class="btn-primary">{% trans "Submit for review" %}</button>
+      </form>
+    {% endif %}
+    {% if profile_model.status == "in_review" and can_review %}
+      <form method="post" class="commerce-form">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="review">
+        <label>{% trans "Decision" %}
+          <select name="decision"><option value="approve">approve</option><option value="reject">reject</option></select>
+        </label>
+        <label>{% trans "Notes" %}<input name="notes" maxlength="500"></label>
+        <button type="submit" class="btn-primary">{% trans "Record review" %}</button>
+      </form>
+    {% endif %}
+    {% if profile_model.status == "approved" and can_publish %}
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="publish">
+        <button type="submit" class="btn-primary">{% trans "Publish" %}</button>
+      </form>
+    {% endif %}
+  {% endif %}
+  {% if profile_model.status == "published" and can_publish %}
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="unpublish">
+      <button type="submit" class="btn-secondary">{% trans "Unpublish" %}</button>
+    </form>
+  {% endif %}
+  <p class="card-text">{% trans "Written sources" %}: {{ profile.references|length }}</p>
+</section>
+{% endblock %}

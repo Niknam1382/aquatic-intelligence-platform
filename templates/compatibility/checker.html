@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="compatibility-title">
+  <h1 id="compatibility-title" class="section-title">{% trans "Compatibility checker" %}</h1>
+  <p class="section-text">{% trans "Results come from a deterministic, versioned rules engine. An AI explanation never changes the result." %}</p>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" class="commerce-form">
+    {% csrf_token %}
+    <fieldset>
+      <legend>{% trans "Species" %}</legend>
+      {% for item in species %}
+        <label class="check-row">
+          <input type="checkbox" name="species_id" value="{{ item.public_id }}"{% if item.public_id in form.species_ids %} checked{% endif %}>
+          {{ item.translation.common_name }} (<em>{{ item.scientific_name }}</em>)
+        </label>
+      {% empty %}
+        <p class="empty-state">{% trans "No published species profiles yet." %}</p>
+      {% endfor %}
+    </fieldset>
+    <label for="compat-volume">{% trans "Volume (liters)" %}</label>
+    <input id="compat-volume" name="volume_liters" type="number" step="0.1" min="0.1" value="{{ form.volume_liters }}">
+    <label for="compat-temp">{% trans "Temperature (C)" %}</label>
+    <input id="compat-temp" name="temperature_c" type="number" step="0.1" value="{{ form.temperature_c }}">
+    <label for="compat-ph">{% trans "pH" %}</label>
+    <input id="compat-ph" name="ph" type="number" step="0.01" value="{{ form.ph }}">
+    <label for="compat-gh">{% trans "GH" %}</label>
+    <input id="compat-gh" name="gh" type="number" step="0.1" value="{{ form.gh }}">
+    <label for="compat-kh">{% trans "KH" %}</label>
+    <input id="compat-kh" name="kh" type="number" step="0.1" value="{{ form.kh }}">
+    <label for="compat-tds">{% trans "TDS" %}</label>
+    <input id="compat-tds" name="tds" type="number" step="0.1" value="{{ form.tds }}">
+    <button type="submit" class="btn-primary">{% trans "Evaluate compatibility" %}</button>
+  </form>
+  {% if result %}
+    <section class="section" aria-labelledby="result-title">
+      <h2 id="result-title" class="section-title">{% trans "Result" %}</h2>
+      <p class="result-badge" data-result="{{ result.result }}"><strong>{{ result.result }}</strong>{% if result.rule_set_version %} · {% trans "Rule set version" %} {{ result.rule_set_version }}{% endif %}</p>
+      {% if result.findings %}
+        <ul class="check-list">
+          {% for finding in result.findings %}
+            <li>
+              <strong>{{ finding.severity }}</strong> — {{ finding.explanation }}
+              ({% trans "rule" %} {{ finding.rule_code }}, v{{ finding.rule_version }})
+              {% if finding.evidence_reference %} — {{ finding.evidence_reference }}{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>{% trans "No rule produced a finding." %}</p>
+      {% endif %}
+    </section>
+  {% endif %}
+</section>
+{% endblock %}

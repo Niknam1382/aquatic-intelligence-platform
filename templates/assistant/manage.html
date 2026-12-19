@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="ai-manage-title">
+  <p><a href="/{{ language }}/manage/">{% trans "Management" %}</a></p>
+  <h1 id="ai-manage-title" class="section-title">{% trans "AI configuration" %}</h1>
+  {% if message %}<p class="flash-item" role="status">{{ message }}</p>{% endif %}
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  <article class="card">
+    <h2 class="card-title">{% trans "Provider" %}</h2>
+    <p class="card-text">
+      {% trans "Key stored" %}: {% if provider.has_key %}{% trans "Yes (write-only, encrypted)" %}{% else %}{% trans "No" %}{% endif %}
+      · {% trans "Enabled" %}: {{ provider.enabled }} · {% trans "Kill switch" %}: {{ provider.kill_switch }}
+    </p>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="provider">
+      <label for="provider-name">{% trans "Provider name" %}</label>
+      <input id="provider-name" name="provider_name" value="{{ provider.provider_name }}" maxlength="120">
+      <label for="provider-url">{% trans "Base URL (HTTPS)" %}</label>
+      <input id="provider-url" name="base_url" value="{{ provider.base_url }}" maxlength="300">
+      <label for="provider-model">{% trans "Model" %}</label>
+      <input id="provider-model" name="model" value="{{ provider.model }}" maxlength="120">
+      <label for="provider-key">{% trans "API key (write-only)" %}</label>
+      <input id="provider-key" name="api_key" type="password" value="" autocomplete="off" maxlength="300">
+      <label class="check-row"><input type="checkbox" name="clear_key" value="1"> {% trans "Clear stored key" %}</label>
+      <label class="check-row"><input type="checkbox" name="enabled" value="1"{% if provider.enabled %} checked{% endif %}> {% trans "Enabled" %}</label>
+      <label class="check-row"><input type="checkbox" name="kill_switch" value="1"{% if provider.kill_switch %} checked{% endif %}> {% trans "Kill switch" %}</label>
+      <label for="provider-daily">{% trans "Daily token quota" %}</label>
+      <input id="provider-daily" name="daily_token_quota" type="number" min="0" value="{{ provider.daily_token_quota }}">
+      <label for="provider-conv">{% trans "Per-conversation token limit" %}</label>
+      <input id="provider-conv" name="per_conversation_token_limit" type="number" min="100" value="{{ provider.per_conversation_token_limit }}">
+      <label for="provider-timeout">{% trans "Timeout (seconds)" %}</label>
+      <input id="provider-timeout" name="timeout_seconds" type="number" min="1" max="120" value="{{ provider.timeout_seconds }}">
+      <button type="submit" class="btn-primary">{% trans "Save provider" %}</button>
+    </form>
+  </article>
+  {% for code, config in workflows.items %}
+    <article class="card">
+      <h2 class="card-title">{{ code }}</h2>
+      <p class="card-text">{% trans "Allowed sources" %}: {{ config.allowed_sources|join:", " }} · {% trans "Enabled" %}: {{ config.enabled }}</p>
+      <form method="post" class="commerce-form">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="workflow">
+        <input type="hidden" name="code" value="{{ code }}">
+        <label class="check-row"><input type="checkbox" name="enabled" value="1"{% if config.enabled %} checked{% endif %}> {% trans "Enabled" %}</label>
+        {% for source in config.allowed_sources %}
+          <label class="check-row"><input type="checkbox" name="allowed_sources" value="{{ source }}" checked> {{ source }}</label>
+        {% endfor %}
+        <label>{% trans "Max context chunks" %}<input name="max_context_chunks" type="number" min="1" max="12" value="{{ config.max_context_chunks }}"></label>
+        <label>{% trans "Max output tokens" %}<input name="max_output_tokens" type="number" min="50" max="2000" value="{{ config.max_output_tokens }}"></label>
+        <button type="submit" class="btn-secondary">{% trans "Save workflow" %}</button>
+      </form>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

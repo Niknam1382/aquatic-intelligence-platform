@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="aquariums-title">
+  <h1 id="aquariums-title" class="section-title">{% trans "My aquariums" %}</h1>
+  <p><a class="btn-primary" href="/{{ language }}/aquariums/new/">{% trans "New aquarium profile" %}</a></p>
+  {% if profiles %}
+    <div class="pillars">
+      {% for profile in profiles %}
+        <article class="card">
+          <h2 class="card-title"><a href="/{{ language }}/aquariums/{{ profile.public_id }}/">{{ profile.name }}</a></h2>
+          <p class="card-text">
+            {% if profile.volume_liters %}{{ profile.volume_liters }} L · {% endif %}
+            {{ profile.species_items.all|length }} {% trans "species" %}
+          </p>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-state">{% trans "No aquarium profiles yet. Create one to plan and check compatibility." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

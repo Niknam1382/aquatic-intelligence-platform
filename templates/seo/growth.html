@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="growth-title">
+  <p><a href="/{{ language }}/manage/">{% trans "Management" %}</a></p>
+  <h1 id="growth-title" class="section-title">{% trans "Organic growth" %}</h1>
+  <p class="section-text">{% trans "Suggestions are proposals only. Nothing is applied until a human approves it and explicitly applies it through the owning module. No ranking results are promised." %}</p>
+  {% if message %}<p class="flash-item" role="status">{{ message }}</p>{% endif %}
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if can_manage %}
+    <form method="post" class="inline-form">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="rebuild_audit">
+      <button type="submit" class="btn-primary">{% trans "Run deterministic audit" %}</button>
+    </form>
+  {% endif %}
+</section>
+
+<section class="section" aria-labelledby="suggestions-title">
+  <h2 id="suggestions-title" class="section-title">{% trans "Suggestions" %}</h2>
+  {% for item in suggestions %}
+    <article class="card">
+      <p class="eyebrow">{{ item.model.entity_type }} · {{ item.model.language }} · {{ item.model.category }} · {{ item.model.status }} · {{ item.model.source }}</p>
+      <h3 class="card-title">{{ item.model.issue }}</h3>
+      <dl class="detail-list">
+        <dt>{% trans "Problem" %}</dt><dd>{{ item.explanation.problem }}</dd>
+        <dt>{% trans "Why it matters" %}</dt><dd>{{ item.explanation.why_it_matters }}</dd>
+        <dt>{% trans "Recommended action" %}</dt><dd>{{ item.explanation.recommended_action }}</dd>
+        <dt>{% trans "Where" %}</dt><dd>{{ item.explanation.where }}</dd>
+        <dt>{% trans "How to verify" %}</dt><dd>{{ item.explanation.how_to_verify }}</dd>
+        <dt>{% trans "Expected benefit" %}</dt><dd>{{ item.model.expected_benefit }}</dd>
+      </dl>
+      {% if item.model.status == "suggested" and can_approve %}
+        <form method="post" class="inline-form">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="approve">
+          <input type="hidden" name="suggestion_id" value="{{ item.model.public_id }}">
+          <button type="submit" class="btn-primary">{% trans "Approve" %}</button>
+        </form>
+        <form method="post" class="inline-form">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="reject">
+          <input type="hidden" name="suggestion_id" value="{{ item.model.public_id }}">
+          <button type="submit" class="btn-secondary">{% trans "Reject" %}</button>
+        </form>
+      {% elif item.model.status == "approved" and can_approve %}
+        <form method="post" class="inline-form">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="apply">
+          <input type="hidden" name="suggestion_id" value="{{ item.model.public_id }}">
+          <button type="submit" class="btn-primary">{% trans "Apply via owning module" %}</button>
+        </form>
+      {% elif item.model.status == "applied" %}
+        <p class="card-text">{% trans "Applied" %}: {{ item.model.applied_at|date:"Y-m-d H:i" }}</p>
+      {% endif %}
+    </article>
+  {% empty %}
+    <p class="empty-state">{% trans "No suggestions yet. Run the deterministic audit." %}</p>
+  {% endfor %}
+</section>
+
+<section class="section" aria-labelledby="gsc-title">
+  <h2 id="gsc-title" class="section-title">{% trans "Search Console" %}</h2>
+  <p class="card-text">{% trans "Real Google API access stays disabled until approved; a deterministic fake adapter is used only in isolated tests and acceptance." %}</p>
+  {% if connections %}
+    <ul class="check-list">
+      {% for conn in connections %}
+        <li>
+          {{ conn.site_url }} — {{ conn.status }} · {% trans "Tokens stored" %}: {{ conn.has_tokens }}
+          {% if conn.last_sync_at %} · {% trans "Last sync" %}: {{ conn.last_sync_at }}{% endif %}
+          {% if can_gsc and conn.status == "connected" %}
+            <form method="post" class="inline-form">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="sync_gsc">
+              <input type="hidden" name="connection_id" value="{{ conn.public_id }}">
+              <button type="submit" class="btn-secondary">{% trans "Sync now" %}</button>
+            </form>
+            <form method="post" class="inline-form">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="revoke_gsc">
+              <input type="hidden" name="connection_id" value="{{ conn.public_id }}">
+              <button type="submit" class="btn-secondary">{% trans "Revoke" %}</button>
+            </form>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty-state">{% trans "No Search Console connection configured." %}</p>
+  {% endif %}
+  {% if can_gsc %}
+    <form method="post" class="commerce-form">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="create_oauth_state">
+      <button type="submit" class="btn-secondary">{% trans "Create one-time OAuth state" %}</button>
+    </form>
+    {% if pending_state %}
+      <p class="card-text">{% trans "One-time OAuth state (use immediately)" %}: <code>{{ pending_state }}</code></p>
+    {% endif %}
+    <form method="post" class="commerce-form">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="connect_gsc">
+      <label for="gsc-site">{% trans "Site URL" %}<input id="gsc-site" name="site_url" maxlength="300" required></label>
+      <label for="gsc-token">{% trans "Access token (write-only)" %}<input id="gsc-token" name="access_token" type="password" autocomplete="off"></label>
+      <label for="gsc-refresh">{% trans "Refresh token (write-only)" %}<input id="gsc-refresh" name="refresh_token" type="password" autocomplete="off"></label>
+      <label for="gsc-state">{% trans "OAuth state" %}<input id="gsc-state" name="oauth_state" maxlength="200" required></label>
+      <button type="submit" class="btn-primary">{% trans "Connect Search Console" %}</button>
+    </form>
+  {% endif %}
+  {% if sync_runs %}
+    <ul class="check-list">
+      {% for run in sync_runs %}
+        <li>{{ run.started_at }} — {{ run.status }} · {{ run.rows_fetched }} {% trans "rows" %} · {{ run.pages_fetched }} {% trans "pages" %}{% if run.error_message %} — {{ run.error_message }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
+
+<section class="section" aria-labelledby="learning-title">
+  <h2 id="learning-title" class="section-title">{% trans "SEO learning assistant" %}</h2>
+  <nav aria-label="{% trans 'Learning topics' %}">
+    <a class="menu-button" href="/{{ language }}/growth/?learn=titles">{% trans "Titles" %}</a>
+    <a class="menu-button" href="/{{ language }}/growth/?learn=descriptions">{% trans "Descriptions" %}</a>
+  </nav>
+  <dl class="detail-list">
+    <dt>{% trans "Problem" %}</dt><dd>{{ learning.problem }}</dd>
+    <dt>{% trans "Why it matters" %}</dt><dd>{{ learning.why_it_matters }}</dd>
+    <dt>{% trans "Recommended action" %}</dt><dd>{{ learning.recommended_action }}</dd>
+    <dt>{% trans "Where" %}</dt><dd>{{ learning.where }}</dd>
+    <dt>{% trans "How to verify" %}</dt><dd>{{ learning.how_to_verify }}</dd>
+  </dl>
+</section>
+{% endblock %}

@@ -41,3 +41,9 @@ CELERY_TASK_EAGER_PROPAGATES = True
 # Test-only deterministic Fernet key so production-like override tests can
 # exercise MFA encryption without production secrets.
 AIP_MFA_ENCRYPTION_KEY = "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
+AIP_AI_ENCRYPTION_KEY = "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
+
+# Deterministic test-only AI and GSC adapters; never real paid providers.
+AIP_AI_FAKE_ADAPTER_ENABLED = True
+AIP_GSC_ADAPTER = "fake"
+AIP_AI_ALLOWED_HOSTS = ["ai.example.test"]

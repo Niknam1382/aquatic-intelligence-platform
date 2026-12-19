@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="knowledge-title">
+  <h1 id="knowledge-title" class="section-title">{% trans "Knowledge Center" %}</h1>
+  <p class="section-text">{% trans "Only reviewed and published articles appear here. Draft and AI suggestions stay private." %}</p>
+  <form method="get" class="commerce-form" role="search">
+    <label for="knowledge-query">{% trans "Search articles" %}</label>
+    <input id="knowledge-query" name="q" type="search" value="{{ query }}" maxlength="100">
+    <label for="knowledge-domain">{% trans "Domain" %}</label>
+    <select id="knowledge-domain" name="domain">
+      <option value="">{% trans "All domains" %}</option>
+      {% for domain in domains %}
+        <option value="{{ domain.code }}"{% if domain.code == domain_code %} selected{% endif %}>{{ domain.name }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn-primary">{% trans "Search" %}</button>
+  </form>
+  {% if items %}
+    <div class="pillars">
+      {% for item in items %}
+        <article class="card">
+          <p class="eyebrow">{{ item.domain_name }}</p>
+          <h2 class="card-title"><a href="/{{ language }}/knowledge/{{ item.slug }}/">{{ item.title }}</a></h2>
+          <p class="card-text">{{ item.summary|truncatechars:180 }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-state">{% trans "No published articles match this search." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

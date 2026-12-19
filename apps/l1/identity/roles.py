@@ -24,6 +24,12 @@ FOUNDATION_APPS = [
     "payments",
     "cart",
     "checkout",
+    "species",
+    "knowledge",
+    "compatibility",
+    "aquariums",
+    "assistant",
+    "seo",
 ]
 
 

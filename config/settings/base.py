@@ -66,6 +66,12 @@ INSTALLED_APPS = [
     "apps.l2.payments",
     "apps.l3.cart",
     "apps.l3.checkout",
+    "apps.l2.species",
+    "apps.l2.knowledge",
+    "apps.l3.compatibility",
+    "apps.l3.aquariums",
+    "apps.l3.assistant",
+    "apps.l3.seo",
 ]
 
 MIDDLEWARE = [
@@ -235,6 +241,36 @@ CELERY_BEAT_SCHEDULE = {
         "schedule": float(os.environ.get("AIP_PAYMENT_RECONCILE_INTERVAL_SECONDS", "60")),
         "options": {"queue": "default"},
     },
+    "assistant-rag-reconcile": {
+        "task": "assistant.tasks.reconcile_rag",
+        "schedule": float(os.environ.get("AIP_AI_RAG_RECONCILE_INTERVAL_SECONDS", "86400")),
+        "options": {"queue": "default"},
+    },
+    "assistant-rag-orphans": {
+        "task": "assistant.tasks.sweep_rag_orphans",
+        "schedule": float(os.environ.get("AIP_AI_RAG_ORPHAN_INTERVAL_SECONDS", "3600")),
+        "options": {"queue": "default"},
+    },
+    "assistant-purge-conversations": {
+        "task": "assistant.tasks.purge_ai_conversations",
+        "schedule": float(os.environ.get("AIP_AI_PURGE_INTERVAL_SECONDS", "86400")),
+        "options": {"queue": "default"},
+    },
+    "assistant-provider-health": {
+        "task": "assistant.tasks.ai_provider_health",
+        "schedule": float(os.environ.get("AIP_AI_HEALTH_INTERVAL_SECONDS", "300")),
+        "options": {"queue": "default"},
+    },
+    "seo-rebuild-audit": {
+        "task": "seo.tasks.rebuild_audit_suggestions",
+        "schedule": float(os.environ.get("AIP_SEO_AUDIT_INTERVAL_SECONDS", "86400")),
+        "options": {"queue": "default"},
+    },
+    "seo-sync-gsc": {
+        "task": "seo.tasks.sync_gsc_metrics",
+        "schedule": float(os.environ.get("AIP_SEO_GSC_SYNC_INTERVAL_SECONDS", "86400")),
+        "options": {"queue": "default"},
+    },
 }
 
 # Commerce gates. Checkout and the live payment path stay disabled until the
@@ -284,6 +320,24 @@ AIP_INVENTORY_EXPIRY_BATCH_SIZE = env_int("AIP_INVENTORY_EXPIRY_BATCH_SIZE", 100
 AIP_MEDIA_MAX_UPLOAD_BYTES = env_int("AIP_MEDIA_MAX_UPLOAD_BYTES", 5 * 1024 * 1024)
 AIP_MEDIA_STORAGE_BACKEND = env_str("AIP_MEDIA_STORAGE_BACKEND", "local")
 AIP_BOOTSTRAP_OWNER_PASSWORD = os.environ.get("AIP_BOOTSTRAP_OWNER_PASSWORD", "")
+
+# A6 intelligence layer. Scientific review claims and live AI/GSC providers stay
+# disabled until ODD-09/ODD-10 and provider decisions are resolved.
+AIP_SPECIES_SCIENTIFIC_REVIEW_ENABLED = env_bool("AIP_SPECIES_SCIENTIFIC_REVIEW_ENABLED", False)
+AIP_KNOWLEDGE_SCIENTIFIC_REVIEW_ENABLED = env_bool(
+    "AIP_KNOWLEDGE_SCIENTIFIC_REVIEW_ENABLED", False
+)
+AIP_AI_FAKE_ADAPTER_ENABLED = env_bool("AIP_AI_FAKE_ADAPTER_ENABLED", False)
+AIP_AI_ALLOWED_HOSTS = env_list("AIP_AI_ALLOWED_HOSTS", [])
+AIP_AI_CIRCUIT_FAILURE_THRESHOLD = env_int("AIP_AI_CIRCUIT_FAILURE_THRESHOLD", 3)
+AIP_AI_CIRCUIT_OPEN_SECONDS = env_int("AIP_AI_CIRCUIT_OPEN_SECONDS", 60)
+AIP_AI_CLAIM_TOKEN_TTL_SECONDS = env_int("AIP_AI_CLAIM_TOKEN_TTL_SECONDS", 900)
+AIP_AI_RATE_LIMIT_PER_MINUTE = env_int("AIP_AI_RATE_LIMIT_PER_MINUTE", 20)
+_ai_retention_raw = os.environ.get("AIP_AI_RETENTION_DAYS", "").strip()
+AIP_AI_RETENTION_DAYS = int(_ai_retention_raw) if _ai_retention_raw else None
+AIP_AI_ENCRYPTION_KEY = os.environ.get("AIP_AI_ENCRYPTION_KEY", "")
+AIP_GSC_ADAPTER = env_str("AIP_GSC_ADAPTER", "unavailable")
+AIP_ACCEPTANCE_MODE = env_bool("AIP_ACCEPTANCE_MODE", False)
 
 TIME_ZONE = "Asia/Tehran"
 USE_I18N = True

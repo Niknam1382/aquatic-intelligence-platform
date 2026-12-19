@@ -11,7 +11,15 @@ os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings.development")
 app = Celery("aquatic_intelligence_platform")
 app.config_from_object("django.conf:settings", namespace="CELERY")
 app.autodiscover_tasks(
-    ["apps.l0.jobs", "apps.l0.observability", "apps.l1.identity", "apps.l2.inventory", "apps.l2.payments"]
+    [
+        "apps.l0.jobs",
+        "apps.l0.observability",
+        "apps.l1.identity",
+        "apps.l2.inventory",
+        "apps.l2.payments",
+        "apps.l3.assistant",
+        "apps.l3.seo",
+    ]
 )
 
 # Worker liveness is recorded only after the worker is ready. Failures here

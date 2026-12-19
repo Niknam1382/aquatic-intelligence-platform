@@ -753,3 +753,118 @@ def purchasable_product(product_public_id: object, language: str = "fa") -> dict
         "currency_code": product.currency_code,
         "price_configured": price_configured,
     }
+
+
+def products_for_species(
+    species_public_id: object, *, language: str = "fa", limit: int = 5
+) -> list[dict[str, Any]]:
+    """Public active catalog products linked to a species profile UUID (read-only boundary)."""
+    try:
+        species_uuid = uuid.UUID(str(species_public_id))
+    except (ValueError, TypeError, AttributeError):
+        return []
+    products = (
+        Product.objects.filter(
+            sale_status=Product.SALE_ACTIVE,
+            primary_species_ref=species_uuid,
+            translations__language_code=language,
+        )
+        .prefetch_related("translations")
+        .distinct()
+        .order_by("sku")[: max(1, min(int(limit), 20))]
+    )
+    rows: list[dict[str, Any]] = []
+    for product in products:
+        translation = next(
+            (t for t in product.translations.all() if t.language_code == language), None
+        )
+        if translation is None:
+            continue
+        rows.append(
+            {
+                "public_id": str(product.public_id),
+                "sku": product.sku,
+                "name": translation.name,
+                "slug": translation.slug,
+            }
+        )
+    return rows
+
+
+def active_products_for_indexing(product_id: object = None) -> list[dict[str, Any]]:
+    """Public active products for RAG indexing (read-only boundary for assistant)."""
+    qs = Product.objects.filter(sale_status=Product.SALE_ACTIVE).prefetch_related("translations")
+    if product_id is not None:
+        try:
+            target = uuid.UUID(str(product_id))
+        except (ValueError, TypeError, AttributeError):
+            return []
+        qs = qs.filter(public_id=target)
+    rows: list[dict[str, Any]] = []
+    for product in qs.order_by("sku")[:200]:
+        translations = [
+            {
+                "language_code": t.language_code,
+                "name": t.name,
+                "slug": t.slug,
+                "description": t.short_description or t.description,
+            }
+            for t in product.translations.all()
+        ]
+        rows.append(
+            {
+                "public_id": str(product.public_id),
+                "sku": product.sku,
+                "version": product.version,
+                "primary_species_ref": str(product.primary_species_ref)
+                if product.primary_species_ref
+                else "",
+                "translations": translations,
+            }
+        )
+    return rows
+
+
+def active_product_translation_rows(limit: int = 500) -> list[dict[str, Any]]:
+    """Active product translations for the deterministic SEO audit (read-only)."""
+    rows: list[dict[str, Any]] = []
+    qs = Product.objects.filter(sale_status=Product.SALE_ACTIVE).prefetch_related("translations")
+    for product in qs.order_by("sku")[: max(1, min(int(limit), 1000))]:
+        for t in product.translations.all():
+            rows.append(
+                {
+                    "product_id": product.public_id,
+                    "sku": product.sku,
+                    "language_code": t.language_code,
+                    "name": t.name,
+                    "slug": t.slug,
+                    "short_description": t.short_description,
+                    "description": t.description,
+                    "seo_title": t.seo_title,
+                    "seo_description": t.seo_description,
+                }
+            )
+    return rows
+
+
+def product_translation_row(product_id: object, language: str) -> dict[str, Any] | None:
+    try:
+        target = uuid.UUID(str(product_id))
+    except (ValueError, TypeError, AttributeError):
+        return None
+    product = Product.objects.filter(public_id=target).prefetch_related("translations").first()
+    if product is None:
+        return None
+    for t in product.translations.all():
+        if t.language_code == language:
+            return {
+                "product_id": str(product.public_id),
+                "language_code": t.language_code,
+                "name": t.name,
+                "slug": t.slug,
+                "short_description": t.short_description,
+                "description": t.description,
+                "seo_title": t.seo_title,
+                "seo_description": t.seo_description,
+            }
+    return None

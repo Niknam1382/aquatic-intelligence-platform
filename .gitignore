@@ -40,3 +40,6 @@ tmp/
 
 # Browser screenshots are generated evidence; keep JSON summaries in Git.
 docs/reports/artifacts/**/*.png
+
+# A6 browser E2E seed output
+a6-e2e-seed.json

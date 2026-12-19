@@ -230,3 +230,29 @@ name = "Commerce modules never import observability or config"
 type = "forbidden"
 source_modules = ["apps.l2.orders", "apps.l2.payments", "apps.l3.cart", "apps.l3.checkout"]
 forbidden_modules = ["apps.l0.observability", "config"]
+
+[[tool.importlinter.contracts]]
+name = "L2 species and knowledge never import L3, commerce, or observability/config"
+type = "forbidden"
+source_modules = ["apps.l2.species", "apps.l2.knowledge"]
+forbidden_modules = [
+    "apps.l0.observability",
+    "apps.l3.cart",
+    "apps.l3.checkout",
+    "apps.l3.compatibility",
+    "apps.l3.aquariums",
+    "apps.l3.assistant",
+    "apps.l3.seo",
+    "config",
+]
+
+[[tool.importlinter.contracts]]
+name = "L3 intelligence modules never import observability or config"
+type = "forbidden"
+source_modules = [
+    "apps.l3.compatibility",
+    "apps.l3.aquariums",
+    "apps.l3.assistant",
+    "apps.l3.seo",
+]
+forbidden_modules = ["apps.l0.observability", "config"]

@@ -96,7 +96,7 @@ jobs:
         run: uv run python tools/scan_secrets.py
 
       - name: Ruff
-        run: uv run ruff check apps config tests tools/compile_messages.py tools/scan_secrets.py tools/seed_inventory_e2e.py tools/inventory_migration_seed.py tools/seed_commerce_e2e.py tools/commerce_migration_seed.py tools/validate_docs_a4.py tools/backup_restore.py tools/backup_restore_check.py tools/db_roles_check.py tools/load_test.py tools/pg_outage_check.py tools/staging_load_check.py
+        run: uv run ruff check apps config tests tools/compile_messages.py tools/scan_secrets.py tools/seed_inventory_e2e.py tools/inventory_migration_seed.py tools/seed_commerce_e2e.py tools/commerce_migration_seed.py tools/validate_docs_a4.py tools/backup_restore.py tools/backup_restore_check.py tools/db_roles_check.py tools/load_test.py tools/pg_outage_check.py tools/staging_load_check.py tools/seed_a6_e2e.py
 
       - name: MyPy
         run: uv run mypy apps config
@@ -269,8 +269,14 @@ jobs:
       - name: Run commerce customer and staff browser workflow
         run: node tools/commerce_browser_check.mjs --base-url http://127.0.0.1:8010 --out-dir docs/reports/artifacts/a4-browser-ci --seed-file a4-e2e-seed.json
 
+      - name: Seed A6 intelligence browser data and accounts
+        run: uv run python tools/seed_a6_e2e.py a6-e2e-seed.json
+
+      - name: Run A6 intelligence browser workflow
+        run: node tools/a6_browser_check.mjs --base-url http://127.0.0.1:8010 --out-dir docs/reports/artifacts/a6-browser-ci --seed-file a6-e2e-seed.json
+
       - name: Run accessibility checks (axe-core, WCAG A/AA)
-        run: node tools/a11y_check.mjs --base-url http://127.0.0.1:8010 --out-dir docs/reports/artifacts/a5-browser-ci/a11y --paths "/fa/,/en/,/fa/catalog/,/fa/cart/,/fa/account/login/"
+        run: node tools/a11y_check.mjs --base-url http://127.0.0.1:8010 --out-dir docs/reports/artifacts/a5-browser-ci/a11y --paths "/fa/,/en/,/fa/catalog/,/fa/cart/,/fa/account/login/,/fa/species/,/en/species/,/fa/knowledge/,/fa/compatibility/,/fa/assistant/"
 
       - name: Upload browser artifacts
         if: always()
@@ -282,6 +288,7 @@ jobs:
             docs/reports/artifacts/a3-browser-ci
             docs/reports/artifacts/a4-browser-ci
             docs/reports/artifacts/a5-browser-ci/a11y
+            docs/reports/artifacts/a6-browser-ci
           if-no-files-found: warn
 
   mfa-browser:

@@ -16,6 +16,12 @@ urlpatterns = [
     path("media/", include("apps.l0.media.urls")),
     path("", include("apps.l2.payments.urls")),
     path("", include("apps.l2.catalog.urls")),
+    path("", include("apps.l2.species.urls")),
+    path("", include("apps.l2.knowledge.urls")),
+    path("", include("apps.l3.compatibility.urls")),
+    path("", include("apps.l3.aquariums.urls")),
+    path("", include("apps.l3.assistant.urls")),
+    path("", include("apps.l3.seo.urls")),
     path(
         "<str:language>/account/login/",
         identity_views.login_view,

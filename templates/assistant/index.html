@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="assistant-title">
+  <h1 id="assistant-title" class="section-title">{% trans "AI assistant" %}</h1>
+  <p class="section-text">{% trans "The assistant is read-only and answers only from approved sources. It cannot change prices, stock, orders, or compatibility results." %}</p>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if is_guest %}
+    <p class="card-text">{% trans "Guests can send up to 3 messages. Sign in to keep the conversation." %}</p>
+  {% endif %}
+  {% if conversation %}
+    <article class="card">
+      <p class="card-text">{% trans "Workflow" %}: {{ conversation.workflow }} · {% trans "Conversation" %}: {{ conversation.public_id }}</p>
+      <div class="chat-log" role="log" aria-live="polite">
+        {% for item in messages %}
+          <div class="chat-message" data-role="{{ item.role }}">
+            <p><strong>{% if item.role == "assistant" %}{% trans "Assistant" %}{% else %}{% trans "You" %}{% endif %}</strong></p>
+            <p>{{ item.content|linebreaksbr }}</p>
+            {% if item.citations %}
+              <ol class="check-list">
+                {% for citation in item.citations %}
+                  <li>[{{ citation.ref }}] {{ citation.title }}{% if citation.url %} — <a href="{{ citation.url }}">{{ citation.url }}</a>{% endif %}</li>
+                {% endfor %}
+              </ol>
+            {% endif %}
+            {% if item.error_state %}<p class="card-text">{% trans "Fallback response" %}: {{ item.error_state }}</p>{% endif %}
+          </div>
+        {% empty %}
+          <p class="empty-state">{% trans "No messages yet." %}</p>
+        {% endfor %}
+      </div>
+      {% if not is_guest and conversation.owner_id %}
+        <form method="post" class="inline-form">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="delete">
+          <input type="hidden" name="conversation" value="{{ conversation.public_id }}">
+          <button type="submit" class="btn-secondary">{% trans "Delete conversation" %}</button>
+        </form>
+      {% endif %}
+    </article>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="send">
+      <input type="hidden" name="conversation" value="{{ conversation.public_id }}">
+      <input type="hidden" name="workflow" value="{{ conversation.workflow }}">
+      <label for="assistant-message">{% trans "Your question" %}</label>
+      <textarea id="assistant-message" name="message" rows="3" maxlength="2000" required></textarea>
+      <button type="submit" class="btn-primary">{% trans "Send" %}</button>
+    </form>
+    {% if claim_token and is_guest %}
+      <form method="get" action="/{{ language }}/assistant/claim/" class="inline-form">
+        <input type="hidden" name="token" value="{{ claim_token }}">
+        <button type="submit" class="btn-secondary">{% trans "Sign in and claim this conversation" %}</button>
+      </form>
+    {% endif %}
+  {% endif %}
+  <form method="post" class="commerce-form">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="start">
+    <label for="assistant-workflow">{% trans "Workflow" %}</label>
+    <select id="assistant-workflow" name="workflow">
+      {% for code, label in workflows %}
+        <option value="{{ code }}"{% if code == workflow %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn-primary">{% trans "Start new conversation" %}</button>
+  </form>
+</section>
+{% endblock %}

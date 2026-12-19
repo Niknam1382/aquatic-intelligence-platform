@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="species-title">
+  <h1 id="species-title" class="section-title">{% trans "Species profiles" %}</h1>
+  <p class="section-text">{% trans "Reviewed species facts are published by the owner after human approval." %}</p>
+  <form method="get" class="commerce-form" role="search">
+    <label for="species-query">{% trans "Search species" %}</label>
+    <input id="species-query" name="q" type="search" value="{{ query }}" maxlength="100">
+    <button type="submit" class="btn-primary">{% trans "Search" %}</button>
+  </form>
+  {% if items %}
+    <div class="pillars">
+      {% for item in items %}
+        <article class="card">
+          <h2 class="card-title"><a href="/{{ language }}/species/{{ item.translation.slug }}/">{{ item.translation.common_name }}</a></h2>
+          <p class="card-text"><em>{{ item.scientific_name }}</em></p>
+          {% if item.scientific_reviewed %}
+            <span class="tag">{% trans "Scientifically reviewed" %}</span>
+          {% endif %}
+          <p class="card-text">{{ item.translation.description|truncatechars:160 }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-state">{% trans "No published species profiles yet." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

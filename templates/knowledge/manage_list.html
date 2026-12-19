@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="manage-knowledge-title">
+  <p><a href="/{{ language }}/manage/">{% trans "Management" %}</a></p>
+  <h1 id="manage-knowledge-title" class="section-title">{% trans "Manage knowledge" %}</h1>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if can_create %}
+    <form method="post" class="commerce-form">
+      {% csrf_token %}
+      <label for="kn-domain">{% trans "Domain" %}</label>
+      <select id="kn-domain" name="domain_code" required>
+        {% for domain in domains %}<option value="{{ domain.code }}">{{ domain.code }}</option>{% endfor %}
+      </select>
+      <label for="kn-fa-title">{% trans "Title (fa)" %}</label>
+      <input id="kn-fa-title" name="fa_title" required maxlength="240">
+      <label for="kn-fa-slug">{% trans "Slug (fa)" %}</label>
+      <input id="kn-fa-slug" name="fa_slug" required maxlength="240">
+      <label for="kn-fa-summary">{% trans "Summary (fa)" %}</label>
+      <textarea id="kn-fa-summary" name="fa_summary"></textarea>
+      <label for="kn-fa-body">{% trans "Body (fa)" %}</label>
+      <textarea id="kn-fa-body" name="fa_body"></textarea>
+      <button type="submit" class="btn-primary">{% trans "Create draft article" %}</button>
+    </form>
+  {% endif %}
+  {% if articles %}
+    <ul class="check-list">
+      {% for article in articles %}
+        <li>
+          <a href="/{{ language }}/manage/knowledge/{{ article.public_id }}/">{{ article.domain.code }} — {{ article.public_id }}</a>
+          — {{ article.status }} · v{{ article.version }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty-state">{% trans "No knowledge articles yet." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

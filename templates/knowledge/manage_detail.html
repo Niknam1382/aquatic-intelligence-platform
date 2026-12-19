@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="manage-knowledge-detail">
+  <p><a href="/{{ language }}/manage/knowledge/">{% trans "All articles" %}</a></p>
+  <h1 id="manage-knowledge-detail" class="section-title">{{ article_model.domain.code }} — {{ article_model.public_id }}</h1>
+  <p class="card-text">{% trans "Status" %}: {{ article_model.status }} · {% trans "Version" %}: {{ article_model.version }}</p>
+  {% if message %}<p class="flash-item" role="status">{{ message }}</p>{% endif %}
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if article_model.status == "suggested" and can_edit %}
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="adopt">
+      <button type="submit" class="btn-primary">{% trans "Adopt AI suggestion as draft" %}</button>
+    </form>
+  {% endif %}
+  {% if article_model.status != "published" and article_model.status != "archived" and article_model.status != "suggested" %}
+    {% if can_edit %}
+      <article class="card">
+        <h2 class="card-title">{% trans "Edit translation" %}</h2>
+        <form method="post" class="commerce-form">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="update_translation">
+          <label>{% trans "Language" %}
+            <select name="language"><option value="fa">fa</option><option value="en">en</option></select>
+          </label>
+          <label>{% trans "Title" %}<input name="title" required maxlength="240"></label>
+          <label>{% trans "Slug" %}<input name="slug" required maxlength="240"></label>
+          <label>{% trans "Summary" %}<textarea name="summary"></textarea></label>
+          <label>{% trans "Body" %}<textarea name="body"></textarea></label>
+          <label>{% trans "SEO title" %}<input name="seo_title" maxlength="200"></label>
+          <label>{% trans "SEO description" %}<input name="seo_description" maxlength="320"></label>
+          <label>{% trans "Reason" %}<input name="reason" maxlength="300"></label>
+          <button type="submit" class="btn-secondary">{% trans "Save translation" %}</button>
+        </form>
+      </article>
+      <article class="card">
+        <h2 class="card-title">{% trans "Add source" %}</h2>
+        <form method="post" class="commerce-form">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="add_source">
+          <label>{% trans "Source title" %}<input name="title" required maxlength="300"></label>
+          <label>{% trans "Citation" %}<input name="citation"></label>
+          <label>{% trans "URL" %}<input name="url"></label>
+          <label>{% trans "Reliability note" %}<input name="reliability_note" maxlength="300"></label>
+          <button type="submit" class="btn-secondary">{% trans "Add source" %}</button>
+        </form>
+        <ul class="check-list">
+          {% for source in sources %}
+            <li>
+              {{ source.title }}{% if source.revoked_at %} [revoked]{% endif %}
+              {% if not source.revoked_at and can_review %}
+                <form method="post">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="revoke_source">
+                  <input type="hidden" name="source_id" value="{{ source.pk }}">
+                  <button type="submit" class="btn-secondary">{% trans "Revoke" %}</button>
+                </form>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </article>
+    {% endif %}
+    {% if article_model.status == "draft" %}
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="submit">
+        <button type="submit" class="btn-primary">{% trans "Submit for review" %}</button>
+      </form>
+    {% endif %}
+    {% if article_model.status == "in_review" and can_review %}
+      <form method="post" class="commerce-form">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="review">
+        <label>{% trans "Decision" %}
+          <select name="decision">
+            <option value="approved">approved</option>
+            <option value="rejected">rejected</option>
+            <option value="changes_requested">changes_requested</option>
+          </select>
+        </label>
+        <label>{% trans "Reviewer name" %}<input name="reviewer_name" required maxlength="200"></label>
+        <label>{% trans "Notes" %}<input name="notes"></label>
+        <button type="submit" class="btn-primary">{% trans "Record review" %}</button>
+      </form>
+    {% endif %}
+    {% if article_model.status == "approved" and can_publish %}
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="publish">
+        <button type="submit" class="btn-primary">{% trans "Publish" %}</button>
+      </form>
+    {% endif %}
+  {% endif %}
+  {% if article_model.status == "published" and can_publish %}
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="unpublish">
+      <button type="submit" class="btn-secondary">{% trans "Unpublish" %}</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1435,3 +1435,38 @@ def archive_product(*, actor: Any, product: Product, reason: str = "") -> Produc
                 payload={"product_id": str(locked.public_id), "version": locked.version},
             )
     return locked
+
+
+def update_product_seo_metadata(
+    *,
+    actor: Any,
+    product_public_id: Any,
+    language: str,
+    seo_title: str,
+    seo_description: str,
+) -> ProductTranslation:
+    """Approval-gated SEO metadata update through the owning catalog service."""
+    from apps.l2.catalog.models import Product as CatalogProduct
+
+    try:
+        target = uuid.UUID(str(product_public_id))
+    except (ValueError, TypeError, AttributeError) as exc:
+        raise ValidationError("Product identifier must be a UUID.") from exc
+    product = CatalogProduct.objects.filter(public_id=target).first()
+    if product is None:
+        raise ValidationError("Product not found.")
+    translation = product.translations.filter(language_code=language).first()
+    if translation is None:
+        raise ValidationError("Product translation not found for the target language.")
+    return upsert_product_translation(
+        actor=actor,
+        product=product,
+        language=language,
+        name=translation.name,
+        slug=translation.slug,
+        short_description=translation.short_description,
+        description=translation.description,
+        care_summary=translation.care_summary,
+        seo_title=seo_title,
+        seo_description=seo_description,
+    )

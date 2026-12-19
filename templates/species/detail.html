@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<article class="section" aria-labelledby="species-detail-title">
+  <p><a href="/{{ language }}/species/">{% trans "Back to species" %}</a></p>
+  <h1 id="species-detail-title" class="section-title">{{ profile.translation.common_name }}</h1>
+  <p class="section-text"><em>{{ profile.scientific_name }}</em></p>
+  {% if profile.scientific_reviewed %}
+    <p><span class="tag">{% trans "Scientifically reviewed" %}: {{ profile.scientific_reviewer }}</span></p>
+  {% else %}
+    <p class="card-text">{% trans "This profile has human editorial approval. No scientific review claim is active." %}</p>
+  {% endif %}
+  <p class="section-text">{{ profile.translation.description|default:"" }}</p>
+  <section class="section" aria-labelledby="facts-title">
+    <h2 id="facts-title" class="section-title">{% trans "Water parameters" %}</h2>
+    {% if profile.ranges %}
+      <dl class="detail-list">
+        {% for parameter, bounds in profile.ranges.items %}
+          <dt>{{ parameter }}</dt>
+          <dd>{{ bounds.min }} – {{ bounds.max }}</dd>
+        {% endfor %}
+      </dl>
+    {% else %}
+      <p class="empty-state">{% trans "Water parameter ranges are not recorded yet." %}</p>
+    {% endif %}
+  </section>
+  <section class="section" aria-labelledby="taxonomy-title">
+    <h2 id="taxonomy-title" class="section-title">{% trans "Taxonomy" %}</h2>
+    <dl class="detail-list">
+      <dt>{% trans "Genus" %}</dt><dd>{{ profile.taxonomy.genus|default:"—" }}</dd>
+      <dt>{% trans "Family" %}</dt><dd>{{ profile.taxonomy.family|default:"—" }}</dd>
+      <dt>{% trans "Order" %}</dt><dd>{{ profile.taxonomy.order|default:"—" }}</dd>
+      <dt>{% trans "Class" %}</dt><dd>{{ profile.taxonomy.class_name|default:"—" }}</dd>
+    </dl>
+  </section>
+  <section class="section" aria-labelledby="care-title">
+    <h2 id="care-title" class="section-title">{% trans "Care" %}</h2>
+    <p>{{ profile.diet|default:profile.translation.care_summary }}</p>
+    <p>{{ profile.behavior }}</p>
+    <p>{{ profile.care_requirements }}</p>
+    <p>{{ profile.breeding_requirements }}</p>
+  </section>
+  {% if profile.warnings %}
+    <section class="section" aria-labelledby="warnings-title">
+      <h2 id="warnings-title" class="section-title">{% trans "Warnings" %}</h2>
+      <ul class="check-list">
+        {% for warning in profile.warnings %}
+          <li><strong>{{ warning.severity }}</strong>: {{ warning.message }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+  {% if profile.references %}
+    <section class="section" aria-labelledby="sources-title">
+      <h2 id="sources-title" class="section-title">{% trans "References" %}</h2>
+      <ul class="check-list">
+        {% for ref in profile.references %}
+          <li>{{ ref.title }}{% if ref.citation %} — {{ ref.citation }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</article>
+{% endblock %}
