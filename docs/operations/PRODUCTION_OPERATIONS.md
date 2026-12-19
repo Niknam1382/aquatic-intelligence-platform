@@ -68,3 +68,9 @@ Even with MFA and runtime hardening done, these decisions still block safe real 
 - PostgreSQL role setup: connect `tools/setup_db_roles.sql` to the target database as the bootstrap cluster admin (`aip_admin` in the staging compose profile). Default privileges are database-local; running the script against the `postgres` maintenance database does not grant application table access.
 - The staging Gunicorn container serves `/healthz` for its container healthcheck with `X-Forwarded-Proto: https` because staging forces HTTPS redirect and trusts only the proxy header.
 - Backup encryption key should be provisioned as a file via `AIP_BACKUP_ENCRYPTION_KEY_FILE` from an independent secret store, outside the repository and backup storage.
+
+## A6 intelligence layer gates
+
+- Production must keep `AIP_AI_FAKE_ADAPTER_ENABLED=false`, `AIP_GSC_ADAPTER=unavailable`, `AIP_SPECIES_SCIENTIFIC_REVIEW_ENABLED=false`, `AIP_KNOWLEDGE_SCIENTIFIC_REVIEW_ENABLED=false`, and `AIP_AI_RETENTION_DAYS` unset until ODD-09 (scientific review), ODD-10 (AI retention), and provider decisions are approved.
+- No real paid AI or Google Search Console provider is configured or called in default, staging, production, or CI test paths. Real provider use additionally requires an explicit HTTPS allowlist (`AIP_AI_ALLOWED_HOSTS`) and an owner-entered API key encrypted by `AIP_AI_ENCRYPTION_KEY`.
+- A6 does not resolve the residual A5 Debian 12 container findings; public production remains not approved until they are disposed and the owner approves.

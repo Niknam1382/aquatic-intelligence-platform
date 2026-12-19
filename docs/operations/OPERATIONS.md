@@ -123,3 +123,12 @@ After Redis starts again and becomes healthy, `/readyz` returns to `ok` with `ca
 - Operational checks: `bash tools/commerce_migration_check.sh aip_a4_mig` (disposable PostgreSQL only), `docs/reports/artifacts/a4-browser/results-commerce.json` for the latest local browser evidence, and `python tools/validate_docs_a4.py`.
 - Rollback/incident notes: do not delete payment attempts, captures, settlements, order lines, or status history (database triggers reject destructive changes). Resolve `amount_mismatch` or shortfall issues through documented reconciliation services with evidence; `resolved_refunded` is unavailable. Paid orders cannot be cancelled through customer cancellation; policy is open under ODD-03.
 - Production remains blocked by open decisions ODD-02 (shipping), ODD-03 (refunds/DOA), ODD-04 (tax), ODD-17/26 (currency), ODD-18 (BalePay), ODD-28 (Zarinpal), and the MFA boundary.
+
+## A6 intelligence layer operations
+
+- Celery Beat schedules added in `config/settings/base.py` (queue `default`): `assistant-rag-reconcile` (daily), `assistant-rag-orphans` (hourly), `assistant-purge-conversations` (daily), `assistant-provider-health` (5 min), `seo-rebuild-audit` (daily), `seo-sync-gsc` (daily). Intervals can be overridden with the `AIP_AI_*_INTERVAL_SECONDS` and `AIP_SEO_*_INTERVAL_SECONDS` env vars.
+- RAG indexing is driven by outbox handlers (`assistant.handlers.register`): `knowledge.article.published/unpublished`, `species.profile.published/unpublished`, and catalog product events. Re-index reconciliation and orphan sweep tasks guarantee de-indexing of unpublished content.
+- Feature gates stay closed by default: `AIP_SPECIES_SCIENTIFIC_REVIEW_ENABLED=false`, `AIP_KNOWLEDGE_SCIENTIFIC_REVIEW_ENABLED=false`, `AIP_AI_FAKE_ADAPTER_ENABLED=false`, `AIP_GSC_ADAPTER=unavailable`, `AIP_AI_ALLOWED_HOSTS` empty. `AIP_AI_RETENTION_DAYS` is unset until ODD-10 is resolved, so the purge task skips.
+- Provider/GSC secrets are encrypted with `AIP_AI_ENCRYPTION_KEY` (falls back to `AIP_MFA_ENCRYPTION_KEY`). Rotating the key requires re-entering provider API keys and GSC tokens through the management pages.
+- Management pages (staff capability required): `/fa/manage/species/`, `/fa/manage/knowledge/`, `/fa/manage/compatibility/`, `/fa/manage/ai/`, `/fa/growth/`.
+- PostgreSQL migrations add append-only triggers on `knowledge_articlerevision` and `compatibility_evaluation`, plus GIN full-text indexes on `knowledge_articletranslation.search_text` and `assistant_knowledgechunk.search_text`.

@@ -108,3 +108,7 @@ A5 adds TOTP MFA, a Gunicorn non-root production image, isolated staging Compose
 ## Final staging acceptance (2026-12-18)
 
 See `docs/reports/FINAL_STAGING_ACCEPTANCE_REPORT.md` and `docs/reports/MASTER_A1_A5_FINAL_VERIFICATION_REPORT.md`. Summary: full browser regression (shell/English-disabled, catalog, inventory, commerce, MFA) passed on A5 code; isolated staging Compose stack ran with non-root Gunicorn, internal PostgreSQL/Redis, migrations via least-privilege role, healthy Worker/Beat, Redis and worker degradation/recovery; independent backup key file and restore plus negative checks passed; real SQL role tests passed. Remote GitHub Actions was not executed and no commit/push/deploy occurred. Public production remains not approved.
+
+## A6 intelligence layer note
+
+A6 adds species profiles, Knowledge Center with review workflow and append-only revisions, the deterministic ADR-019 compatibility engine, owner-scoped aquarium profiles and planner, a central AI gateway with four read-only workflows, permission-filtered RAG with citations and prompt-injection controls, guest conversation handoff, SEO growth intelligence with human-approved suggestions, deterministic GSC test adapter, and the SEO learning assistant. Scientific review, live AI/GSC providers, and AI retention stay disabled by default (ODD-09/ODD-10). Reports: `docs/reports/MISSION_A6_INTELLIGENCE_IMPLEMENTATION_REPORT.md`, `A6_SECURITY_AND_RAG_AUDIT_REPORT.md`, `A6_BROWSER_AND_E2E_REPORT.md`, `MASTER_A5_A6_FINAL_VERIFICATION_REPORT.md`, `AIP_DISK_CLEANUP_REPORT.md`.

@@ -1,43 +1,63 @@
 # Autonomous Progress
 
-## Current checkpoint — A5 closure complete (exit gate satisfied with documented residual limitations)
+## Current checkpoint — A6 intelligence layer integrated; remote CI verification in progress
 
-- **Phase:** A5 final technical closure done; A6 not resumed yet.
-- **Branch:** `phase/a5-final-closure-2026-12-19`
-- **Commits on A5 branch:**
-  - `39151ff` baseline (previous remote HEAD)
-  - `338aa45` chore(a5): complete technical closure evidence and CI hardening
-  - `31a6500` fix(ui): prevent narrow-viewport overflow on reserve and operations pages
-  - plus docs/evidence update commit (this file; CI run checked after push)
-- **Remote CI verified:**
-  - Run `50416385717` on `338aa45`: quality success (Pytest passed), container-security success; catalog browser failed (inventory reserve-form 320 px overflow 4 px), MFA browser failed (operations-status 320 px overflow 18 px).
-  - Fixed in `31a6500` (responsive admin CSS included in reserve view; operations indicator wrapping; rebuilt `static/dist/app.css`).
-  - Run `50418226082` on `31a6500`: **all 4 jobs success** — Catalog browser workflow (incl. a11y step, pinned Chromium), Foundation quality checks (**198 passed in 124.50 s**), Container build + Trivy scan + SBOM (gate passed), MFA browser workflow.
-  - CI-pinned evidence saved under `docs/reports/artifacts/a5-closure/ci-run-50418226082/` (rebuilt-image scan 255 findings, 0 fixable; SBOM 163 components; pinned Chromium browser JSONs).
-- **A6 WIP stash:** `stash@{0}` = `fc1586cb5fcf3333855edc12363fa05244d18cb3` — `WIP A6 partial intelligence layer before A5 closure (preserve until A6 branch)`; 61 files (apps/l0/core/search.py, apps/l2/species, apps/l2/knowledge, apps/l3/compatibility, apps/l3/aquariums, apps/l3/assistant, apps/l3/seo, catalog queries/services, templates, package files). Do NOT drop until A6 branch restore verified.
+- **Phase:** A6 Intelligence Layer (species, knowledge, compatibility, aquariums, AI gateway/RAG/conversations, SEO growth/GSC/learning assistant).
+- **Branch:** `phase/a6-intelligence-2026-12-19`
+- **Current HEAD:** `d076e6eeca5bb97062fa3f9e19cd980e76fa6394` (pushed to `origin/phase/a6-intelligence-2026-12-19`).
+- **A6 commits on branch:**
+  - `b2ca1df` feat(a6): integrate intelligence layer modules, wiring, migrations and tests (94 files, +12,529)
+  - `add5db6` fix(a6): use AuditEvent model in A6 tests
+  - `d076e6e` fix(a6): allow owner-scoped RAG sources and fix test and CI fixtures
+- **A5 verified baseline:** branch `phase/a5-final-closure-2026-12-19`, tip `7ce3586a40ea7b4461e06b24637c912f39784292`, remote CI run `50420035898` all 4 jobs success.
+- **A6 preservation stash:** `stash@{0}` = `fc1586cb5fcf3333855edc12363fa05244d18cb3`, message `WIP A6 partial intelligence layer before A5 closure (preserve until A6 branch)` — **still intact, applied (not dropped)**. Drop only after the A6 branch commit/content and remote CI are fully verified.
+- **Working tree:** clean except gitignored scratch.
 
-## A5 results (final)
+## Disk cleanup (2026-12-19)
 
-- A5-01 baseline preserved; A6 stash intact; clean A5 worktree.
-- A5-02 browser: local system Chrome 159.0.8154.59 (pinned Playwright 1.66.0 container pull blocked: timeout 420 s exit 124, network ~200–500 KiB/s) + remote CI pinned Chromium; all A1/A1-English-disabled/A2/A3/A4/MFA workflows passed on final source. Local evidence `docs/reports/artifacts/a5-closure/browser/`; pinned CI evidence `docs/reports/artifacts/a5-closure/ci-run-50418226082/pinned-chromium/`.
-- A5-03 backup/restore: passed on isolated staging Postgres container; repeated restore; source unchanged; 6/6 negative checks rejected (`backup-restore-check.json`).
-- A5-04 live PostgreSQL outage/recovery: passed 8/8 checks on isolated staging stack (`pg-outage-recovery.json`); `/readyz` 503 → 200; outbox roundtrip processed after recovery.
-- A5-05 seeded load (12 products, 80 req/level, c=1/4/8/16): 0 errors; RPS 39.17/125.99/97.02/119.54; p95 47.11/57.05/151.22/215.13 ms; DB connections 3→5; lock waits 0; evidence `load-staging.json`. 12 `inventory.movement_posted` dead-letter rows observed by design (no consumer on A5; tested policy); readiness stays 200.
-- A5-06 Trivy 0.58.2: baseline image scan 301 findings (2 CRITICAL, 30 HIGH, 143 MEDIUM, 111 LOW, 15 UNKNOWN; 46 fixable) + CycloneDX SBOM 698 components (local); `Dockerfile.production` hardened (apt upgrade; remove pip/ensurepip/uv); rebuilt image scanned by CI: 255 findings (2 CRITICAL, 15 HIGH, 121 MEDIUM, 102 LOW, 15 UNKNOWN; **0 fixable**), SBOM 163 components, fixable gate passed. Residual unfixed Debian 12 CVEs disclosed (2 CRITICAL: libsqlite3-0 CVE-2025-7458, zlib1g CVE-2023-45853; 15 HIGH unfixed).
-- A5-07 accessibility: axe-core 4.10.3 local 10 cases 0 violations; CI pinned-Chromium a11y step passed. CI fixed for `phase/**`, labels cleaned, container-security job added.
-- A5-08 publication: commits pushed; remote CI all green on `31a6500`; final docs commit CI checked after push.
-- Reports: `docs/reports/FINAL_A5_TECHNICAL_CLOSURE_REPORT.md`, `A5_SECURITY_AND_CONTAINER_SCAN_REPORT.md`, `A5_BACKUP_RESTORE_ACCEPTANCE_REPORT.md`, `A5_PERFORMANCE_AND_RESILIENCE_REPORT.md`.
+- Docker engine unreachable (named pipe `//./pipe/docker_engine` missing; earlier HTTP 500). Docker inventory/pruning blocked; Docker engine **not restarted** (Smart Business containers untouched). Docker resources deleted: none.
+- Filesystem cleanup completed in project `tmp/`: before `565,004,896` bytes (~538.9 MiB), after `10,838` bytes (~10.6 KiB) — reclaimed ~538.8 MiB of disposable A5 artifacts (image tar, CI zip/extractions, temp logs, throwaway scripts), plus `.mypy_cache` (~14 MiB) and 42 `__pycache__` dirs. Preserved `tmp/staging.env`, drill override/scripts, seed JSONs.
+- Report: `docs/reports/AIP_DISK_CLEANUP_REPORT.md`.
+
+## A6 implementation summary
+
+- Wiring: `apps/l0/core/search.py` (Persian/English normalization), `apps/l0/core/crypto.py` (Fernet secret encryption using `AIP_AI_ENCRYPTION_KEY` with `AIP_MFA_ENCRYPTION_KEY` fallback), `apps/l3/assistant/__init__.py` + `apps.py` (registers outbox handlers), six apps in `INSTALLED_APPS`, capabilities + roles, `FOUNDATION_APPS`, settings gates (defaults off), URLs, Celery autodiscover + Beat schedules, import-linter contracts (19 kept, 0 broken).
+- Migrations: initial migrations for species, knowledge, compatibility, aquariums, assistant, seo; PostgreSQL append-only triggers for `knowledge_articlerevision` and `compatibility_evaluation`; GIN full-text indexes for knowledge translation search and assistant chunks.
+- Management views/templates added for species and knowledge (`/fa/manage/species/`, `/fa/manage/knowledge/`).
+- A6 tests: `tests/test_a6_intelligence.py` (25 tests covering species, knowledge, compatibility, aquariums, AI gateway/claims/RAG/injection, SEO/GSC, capabilities, HTTP views).
+- A6 browser: `tools/seed_a6_e2e.py`, `tools/a6_browser_check.mjs`; CI catalog-browser job runs A6 workflow and extends axe paths.
+
+## Local check results (exact)
+
+- `compileall apps config`: pass.
+- Django check (`config.settings.test`): no issues.
+- Production deploy check (`config.settings.production`, MFA enforced): no issues.
+- Migration drift (`makemigrations --check --dry-run`): no changes.
+- Ruff: All checks passed (incl. `tests/test_a6_intelligence.py`, `tools/seed_a6_e2e.py`).
+- MyPy: Success, no issues in 230 source files.
+- Import-linter: 19 kept, 0 broken.
+- Frontend validation: passed (61 templates, CSS/JS bundles).
+- Secret scan: passed (423 files).
+- Docs validators A0.2/A0.4/A0.5: pass.
+- Local Pytest: **not runnable** — Docker engine unreachable so PostgreSQL container is inaccessible. Remote CI is the test path.
+
+## Remote CI
+
+- Run `50488627648` on `b2ca1df`: Container security success; quality failed (wrong AuditLog import in new test); browser jobs cancelled by next push.
+- Run `50488875945` on `add5db6`: Container security success; quality failed 4 tests (trigger row test, valid claim expectation, RAG private workflow sources, GSC refresh_token arg); catalog browser failed 2 A6 checks (overlapping species ranges gave "compatible"; fake AI adapter not enabled/ chunks not indexed in browser env); MFA browser failed at background runserver cleanup.
+- Fixes in `d076e6e`: added `aquarium`/`order` sources to owner-scoped workflows, fixed tests, disjoint species temperatures + direct RAG indexing in seed, `AIP_AI_FAKE_ADAPTER_ENABLED=true` for browser job, explicit `pkill` stop-web-server steps in both browser jobs.
+- Run `50488875945`-successor on `d076e6e` started; record final status/URL after completion: `https://github.com/Niknam1382/aquatic-intelligence-platform/actions/runs/<id>`.
 
 ## Blockers / residual limitations
 
-- Local Docker engine API returns HTTP 500 (all routes) after the sec1 image build; caused by stuck local docker CLI calls? Stale client processes killed; engine still 500. Engine NOT restarted because that would stop owner's Smart Business containers. This blocked local sec1 rescan and local final Pytest; both resolved by remote CI.
-- Pinned Playwright container pull timed out locally; CI pinned Chromium used for final remote verification.
-- Unfixed Debian base OS CVEs remain (not suppressible); no public production readiness claimed.
-- Local staging containers keep running; dev stack untouched; do not touch Smart Business containers.
+- Docker engine unreachable on host (do not restart; Smart Business containers must stay up). Blocks local PostgreSQL/Redis tests, local Docker cleanup, and Trivy rescan.
+- A5 residual unfixed Debian 12 CVEs (2 CRITICAL, 15 HIGH) unchanged; no base image change in A6; CI container-security job rescans on every push.
+- Scientific review (ODD-09), AI retention (ODD-10), live AI/GSC providers, and all commerce/payment gates remain disabled by default.
+- Public production remains not approved.
 
-## Next exact actions (A6 resume — only now that A5 gate is met)
+## Next exact actions
 
-1. Verify final docs commit CI run success.
-2. Create `phase/a6-intelligence-2026-12-19` from verified remote A5 branch (`git fetch origin`, branch from `origin/phase/a5-final-closure-2026-12-19` or local HEAD after push).
-3. `git stash apply stash@{0}` (do NOT drop until all 61 restored files verified): restores tracked changes to `apps/l2/catalog/queries.py`, `apps/l2/catalog/services.py`, `package.json`, `package-lock.json` and 57 untracked A6 files. Resolve conflicts (package-lock axe-core already in A5; ensure dedupe).
-4. Audit and resume A6 scope: fix `apps/l3/assistant/tasks.py` imports/ownership; capabilities/RBAC; `FOUNDATION_APPS`/roles; INSTALLED_APPS; settings/encryption keys/test adapters/Celery; URL wiring; management views/templates; constraints + append-only/GIN migrations; import-linter; unit/Postgres/worker/security/browser tests; Persian/English UI; docs + 8 reports; commit/push/CI; keep ODD gates disabled; no A7/Priority C.
+1. Check remote CI run for `d076e6e`; fix any failures with regression tests and push.
+2. On all-green CI, record run IDs/artifacts and finalize the five A6/final reports (`MISSION_A6_INTELLIGENCE_IMPLEMENTATION_REPORT.md`, `A6_SECURITY_AND_RAG_AUDIT_REPORT.md`, `A6_BROWSER_AND_E2E_REPORT.md`, `MASTER_A5_A6_FINAL_VERIFICATION_REPORT.md`; disk cleanup report already written).
+3. Commit docs/reports, push, confirm final CI run.
+4. Verify the stash contents are all present in branch history and CI is green, then drop the exact A6 stash `fc1586cb...` if safe.
