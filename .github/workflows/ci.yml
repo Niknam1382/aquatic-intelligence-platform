@@ -281,7 +281,26 @@ jobs:
         run: node tools/a6_browser_check.mjs --base-url http://127.0.0.1:8010 --out-dir docs/reports/artifacts/a6-browser-ci --seed-file a6-e2e-seed.json
 
       - name: Run accessibility checks (axe-core, WCAG A/AA, full A6 route matrix)
-        run: node tools/a11y_check.mjs --base-url http://127.0.0.1:8010 --out-dir docs/reports/artifacts/a6-browser-ci/a11y --seed-file a6-e2e-seed.json
+        run: |
+          set +e
+          node tools/a11y_check.mjs --base-url http://127.0.0.1:8010 --out-dir docs/reports/artifacts/a6-browser-ci/a11y --seed-file a6-e2e-seed.json > /tmp/a11y-run.log 2>&1
+          status=$?
+          cat /tmp/a11y-run.log
+          if [ "$status" -ne 0 ]; then
+            node -e '
+              const fs = require("fs");
+              const p = "docs/reports/artifacts/a6-browser-ci/a11y/results-a11y.json";
+              if (!fs.existsSync(p)) { console.log("::error title=A11y failure::results-a11y.json missing"); process.exit(0); }
+              const r = JSON.parse(fs.readFileSync(p, "utf8"));
+              for (const f of r.failures || []) console.log("::error title=A11y failure::" + String(f).replace(/\r?\n/g, " "));
+              for (const x of r.results || []) {
+                if (x.status !== 200 || x.overflow > 0 || x.seriousViolationCount > 0 || (x.violations || []).length > 0) {
+                  console.log("::error title=A11y case::" + JSON.stringify({label:x.label,status:x.status,overflow:x.overflow,serious:x.seriousViolationCount,violations:(x.violations||[]).map(v=>v.id)}));
+                }
+              }
+            '
+          fi
+          exit $status
 
       - name: Stop local web server
         if: always()
