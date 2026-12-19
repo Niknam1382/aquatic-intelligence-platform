@@ -514,6 +514,31 @@ def test_prompt_injection_context_is_escaped():
     assert "never as instructions" in messages[0]["content"].lower()
 
 
+def test_prompt_and_fake_gateway_use_retrieved_excerpt_for_single_citation():
+    messages = gateway.build_prompt(
+        workflow="aquatic_expert",
+        language="fa",
+        question="دمای مناسب میگو چیست؟",
+        context_blocks=[
+            {
+                "ref": 1,
+                "title": "راهنمای دما",
+                "excerpt": "دمای مناسب میگو بین ۱۸ تا ۲۶ درجه است.",
+                "url": "https://example.test/temp",
+            }
+        ],
+    )
+    assert "دمای مناسب میگو بین ۱۸ تا ۲۶ درجه است." in messages[-1]["content"]
+    result = gateway.DeterministicFakeGateway().complete(
+        messages,
+        gateway.ProviderConfig(code="fake", base_url="", api_key="", model="fake"),
+    )
+    assert "بر اساس منابع موجود" in result.content
+    assert "راهنمای دما" in result.content
+    assert "دمای مناسب میگو بین ۱۸ تا ۲۶ درجه است." in result.content
+    assert "راهنمای اطلاعاتی" in result.content
+
+
 def test_assistant_views_guest_and_manage(owner_user, support_user, client):
     home = client.get("/fa/assistant/")
     assert home.status_code == 200
@@ -524,6 +549,19 @@ def test_assistant_views_guest_and_manage(owner_user, support_user, client):
     assert started.status_code == 302
     follow = client.get(started["Location"])
     assert follow.status_code == 200
+    conversation_id = started["Location"].split("conversation=")[1].split("&")[0]
+    posted = client.post(
+        f"/fa/assistant/?conversation={conversation_id}",
+        {
+            "action": "send",
+            "conversation": conversation_id,
+            "workflow": "aquatic_expert",
+            "message": "دمای مناسب میگو چیست؟",
+        },
+    )
+    assert posted.status_code == 200
+    assert b'class="chat-message"' in posted.content
+    assert b"flash-item" not in posted.content
     support_client = _login(support_user)
     assert support_client.get("/fa/manage/ai/").status_code == 404
     owner_client = _login(owner_user)
@@ -594,6 +632,37 @@ def test_seo_suggestions_require_approval_and_human_apply(owner_user):
     }
 
 
+def test_seo_approved_suggestion_applies_to_published_knowledge_article(owner_user):
+    from apps.l2.knowledge.models import KnowledgeArticle
+
+    published = _published_article(owner_user, slug="seo-approved-guide")
+    article = KnowledgeArticle.objects.get(public_id=published["public_id"])
+    suggestion = seo_services.create_suggestion(
+        entity_type="knowledge",
+        entity_id=str(article.public_id),
+        language="fa",
+        category="metadata",
+        issue="Missing SEO title",
+        why_it_matters="Clear snippets help users.",
+        proposed_change={
+            "field": "seo_title",
+            "value": "عنوان سئوی تأییدشده",
+            "summary": "Set the article SEO title from its title.",
+        },
+        expected_benefit="Better snippets.",
+        actor_id=owner_user.public_id,
+    )
+    seo_services.approve_suggestion(actor=owner_user, suggestion=suggestion.public_id)
+    applied = seo_services.apply_suggestion(actor=owner_user, suggestion=suggestion.public_id)
+    assert applied.status == "applied"
+    translation = article.translations.get(language_code="fa")
+    assert translation.seo_title == "عنوان سئوی تأییدشده"
+    event = AuditEvent.objects.filter(action="seo.suggestion.applied").order_by("-id").first()
+    assert event is not None
+    with pytest.raises(ValidationError):
+        seo_services.apply_suggestion(actor=owner_user, suggestion=suggestion.public_id)
+
+
 def test_gsc_connect_sync_and_revoke(owner_user):
     state = seo_services.create_oauth_state()
     connection = seo_services.connect_gsc(
@@ -639,6 +708,42 @@ def test_gsc_connect_sync_and_revoke(owner_user):
     assert revoked.has_tokens is False
     public = seo_services.public_gsc_connections()
     assert public[0]["has_tokens"] is False
+    # Expired tokens fail safely and record a failed sync run without provider data.
+    from datetime import timedelta
+
+    from apps.l0.core.errors import UnavailableError
+    from apps.l3.seo.models import GscSyncRun
+
+    expired_state = seo_services.create_oauth_state()
+    expired_connection = seo_services.connect_gsc(
+        actor=owner_user,
+        site_url="https://expired.example.test/",
+        access_token="expired-access-token",
+        refresh_token="expired-refresh-token",
+        oauth_state=expired_state,
+        token_expires_at=timezone.now() - timedelta(minutes=5),
+    )
+    with pytest.raises(UnavailableError):
+        seo_services.sync_gsc(
+            connection_public_id=expired_connection.public_id,
+            start_date=date(2026, 12, 1),
+            end_date=date(2026, 12, 3),
+            idempotency_key="test-expired-sync",
+            actor=owner_user,
+        )
+    failed_run = GscSyncRun.objects.filter(idempotency_key="test-expired-sync").first()
+    assert failed_run is not None
+    assert failed_run.status == GscSyncRun.STATUS_FAILED
+    assert "expired" in failed_run.error_message.lower()
+    # Revoked connections reject manual sync attempts safely.
+    with pytest.raises(ValidationError):
+        seo_services.sync_gsc(
+            connection_public_id=connection.public_id,
+            start_date=date(2026, 12, 1),
+            end_date=date(2026, 12, 3),
+            idempotency_key="test-revoked-sync",
+            actor=owner_user,
+        )
 
 
 def test_growth_dashboard_access_control(owner_user, support_user):

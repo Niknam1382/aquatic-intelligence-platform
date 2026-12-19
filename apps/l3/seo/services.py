@@ -382,14 +382,10 @@ def apply_suggestion(*, actor: Any, suggestion: SeoSuggestion | str | uuid.UUID)
                 raise NotFoundError("Target article translation not found.")
             seo_title = value if field == "seo_title" else row.get("seo_title") or ""
             seo_description = value if field == "seo_description" else row.get("seo_description") or ""
-            knowledge_services.update_article_translation(
+            knowledge_services.update_article_seo_metadata(
                 actor=actor,
                 article=locked.entity_id,
                 language=locked.language,
-                title=row["title"],
-                slug=row["slug"],
-                summary=row.get("summary") or "",
-                body=row.get("body") or "",
                 seo_title=seo_title,
                 seo_description=seo_description,
                 reason="SEO suggestion approved and applied",
@@ -651,6 +647,10 @@ def sync_gsc(
     rows_total = 0
     pages = 0
     try:
+        if connection.token_expires_at is not None and connection.token_expires_at <= timezone.now():
+            raise GscAdapterError(
+                "GSC access token has expired; refresh tokens or reconnect the connection."
+            )
         start_row: int | None = 0
         max_pages = 50
         while start_row is not None and pages < max_pages:

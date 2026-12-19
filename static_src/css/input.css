@@ -954,6 +954,7 @@
     color: var(--muted);
   }
 
+  .commerce-form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
   .commerce-form input[type="text"],
   .commerce-form input[type="email"],
   .commerce-form input[type="password"],
@@ -1051,6 +1052,10 @@
 
   .cart-line-remove {
     margin: 0;
+  }
+
+  .check-list a {
+    text-decoration: underline;
   }
 
   .qty-input {

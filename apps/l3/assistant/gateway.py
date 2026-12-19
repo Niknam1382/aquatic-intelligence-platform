@@ -122,7 +122,8 @@ def build_prompt(
     parts: list[str] = []
     for index, block in enumerate(context_blocks, start=1):
         safe_title = str(block.get("title", "")).replace("<", "‹").replace(">", "›")[:200]
-        safe_content = str(block.get("content", "")).replace("<", "‹").replace(">", "›")[:2000]
+        raw_content = block.get("content") or block.get("excerpt") or ""
+        safe_content = str(raw_content).replace("<", "‹").replace(">", "›")[:2000]
         parts.append(f"[{index}] {safe_title}\n{safe_content}")
     context_text = "\n\n".join(parts) if parts else "(no context)"
     messages: list[dict[str, str]] = [{"role": "system", "content": system}]
@@ -154,6 +155,7 @@ class DeterministicFakeGateway:
     def complete(self, messages: list[dict[str, str]], config: ProviderConfig) -> GatewayResult:
         user_message = messages[-1]["content"] if messages else ""
         context_part = user_message.split("</context>")[0] if "</context>" in user_message else ""
+        context_part = context_part.replace("<context>", "", 1).strip()
         blocks: list[str] = []
         for chunk in context_part.split("\n\n"):
             text = chunk.strip()

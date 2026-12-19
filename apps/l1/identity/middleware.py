@@ -85,6 +85,14 @@ class MFARequiredMiddleware:
     """
 
     PUBLIC_ADMIN_PATHS = {"/admin/login/", "/admin/logout/"}
+    PROTECTED_PREFIXES = (
+        "/admin",
+        "/dashboard",
+        "/fa/manage/",
+        "/en/manage/",
+        "/fa/growth/",
+        "/en/growth/",
+    )
 
     def __init__(self, get_response: Callable[[HttpRequest], HttpResponse]) -> None:
         self.get_response = get_response
@@ -92,7 +100,7 @@ class MFARequiredMiddleware:
     def __call__(self, request: HttpRequest) -> HttpResponse:
         if not bool(getattr(settings, "AIP_MFA_ENFORCED", False)):
             return self.get_response(request)
-        if not request.path.startswith(("/admin", "/dashboard")):
+        if not request.path.startswith(self.PROTECTED_PREFIXES):
             return self.get_response(request)
         if request.path in self.PUBLIC_ADMIN_PATHS:
             return self.get_response(request)

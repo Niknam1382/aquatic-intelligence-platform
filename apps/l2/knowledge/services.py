@@ -249,6 +249,47 @@ def update_article_translation(
     return translation
 
 
+def update_article_seo_metadata(
+    *,
+    actor: Any,
+    article: KnowledgeArticle | str | uuid.UUID,
+    language: str,
+    seo_title: str,
+    seo_description: str,
+    reason: str = "",
+) -> KnowledgeArticleTranslation:
+    """Approval-gated SEO metadata update for a published article through this module."""
+    actor_uuid = _actor_uuid(actor, "knowledge.edit")
+    if language not in {"fa", "en"}:
+        raise ValidationError("Unsupported language.")
+    target = _article_by_id(article)
+    clean_title = _clean(seo_title, max_length=200)
+    clean_description = _clean(seo_description, max_length=320)
+    with transaction.atomic():
+        locked = KnowledgeArticle.objects.select_for_update().get(pk=target.pk)
+        if locked.status != KnowledgeArticle.STATUS_PUBLISHED:
+            raise ValidationError(
+                "Only published articles can receive approved SEO metadata updates."
+            )
+        translation = locked.translations.filter(language_code=language).first()
+        if translation is None:
+            raise ValidationError("Article translation not found for the target language.")
+        translation.seo_title = clean_title
+        translation.seo_description = clean_description
+        translation.save(update_fields=["seo_title", "seo_description"])
+        locked.version += 1
+        locked.updated_by = actor_uuid
+        locked.save(update_fields=["version", "updated_by", "updated_at"])
+        _snapshot_revision(locked, actor_uuid, reason or "SEO metadata updated")
+        _audit(
+            actor_uuid,
+            "knowledge.seo_metadata.updated",
+            locked,
+            {"language": language},
+        )
+    return translation
+
+
 def adopt_ai_suggestion(*, actor: Any, article: KnowledgeArticle | str | uuid.UUID) -> KnowledgeArticle:
     actor_uuid = _actor_uuid(actor, "knowledge.edit")
     target = _article_by_id(article)

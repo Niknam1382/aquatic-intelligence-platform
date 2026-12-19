@@ -130,6 +130,11 @@ def test_staff_without_mfa_is_redirected_to_setup(staff_user):
         response = client.get("/admin/")
         assert response.status_code == 302
         assert "/account/mfa/setup/" in response["Location"]
+        # A6 staff management pages are protected by the same server-side MFA gate.
+        for path in ("/fa/manage/species/", "/fa/manage/ai/", "/fa/growth/", "/en/growth/"):
+            gated = client.get(path)
+            assert gated.status_code == 302, path
+            assert "/account/mfa/setup/" in gated["Location"], path
 
 
 def test_production_like_development_flag_false_does_not_block_customer_routes(customer_user):

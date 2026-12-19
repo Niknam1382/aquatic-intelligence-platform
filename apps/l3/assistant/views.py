@@ -133,11 +133,11 @@ def assistant_home(request: HttpRequest, language: str) -> HttpResponse:
         except AppError as exc:
             error = exc.message
             status = exc.http_status
-    # Reload conversation messages after POST
-    messages: list[AIMessage] = []
+    # Reload conversation messages after POST (separate name from Django flash messages).
+    chat_messages: list[AIMessage] = []
     claim_token = ""
     if conversation is not None:
-        messages = services.conversation_messages(conversation)
+        chat_messages = services.conversation_messages(conversation)
         if not authenticated and conversation.owner_id is None:
             claim_token = services.create_claim_token(conversation)
     with translation.override(language):
@@ -150,7 +150,7 @@ def assistant_home(request: HttpRequest, language: str) -> HttpResponse:
                 "workflow": workflow,
                 "workflows": WORKFLOW_CHOICES,
                 "conversation": conversation,
-                "messages": messages,
+                "chat_messages": chat_messages,
                 "error": error,
                 "status": status,
                 "claim_token": claim_token,
