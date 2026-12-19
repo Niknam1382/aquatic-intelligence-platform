@@ -115,6 +115,12 @@ try {
     `direct /admin/ bypassed enrollment: ${ownerPage.url()}`,
   );
   step("direct /admin/ access before enrollment is redirected");
+  const directA6Before = await ownerPage.goto(`${baseUrl}/fa/manage/ai/`, { waitUntil: "domcontentloaded" });
+  check(
+    ownerPage.url().includes("/account/mfa/setup/"),
+    `direct A6 /fa/manage/ai/ bypassed enrollment: ${ownerPage.url()}`,
+  );
+  step("direct A6 management URL before enrollment is redirected");
 
   secret = await ownerPage.evaluate(() => {
     const codes = [...document.querySelectorAll("code")].map((el) => el.textContent.trim());
@@ -155,6 +161,21 @@ try {
   check(adminResp?.status() === 200 && !ownerPage.url().includes("/account/mfa/"), "owner admin access failed after MFA");
   step("owner reaches /admin/ after MFA verification");
 
+  // A6 management pages use the same server-side MFA session gate.
+  for (const path of ["/fa/manage/species/", "/fa/manage/ai/", "/fa/growth/"]) {
+    const resp = await ownerPage.goto(`${baseUrl}${path}`, { waitUntil: "domcontentloaded" });
+    check(
+      resp?.status() === 200 && !ownerPage.url().includes("/account/mfa/"),
+      `owner MFA session failed for ${path}: status=${resp?.status()} url=${ownerPage.url()}`,
+    );
+    const pageText = await ownerPage.locator("body").innerText();
+    check(!pageText.includes(secret), `MFA secret leaked into ${path}`);
+    for (const code of recoveryCodes) {
+      check(!pageText.includes(code), `recovery code leaked into ${path}`);
+    }
+  }
+  step("owner reaches A6 management pages after MFA verification", { routes: 3 });
+
   // Operations dashboard access for authorized owner.
   const dashResp = await ownerPage.goto(`${baseUrl}/operations/status/`, { waitUntil: "domcontentloaded" });
   check(dashResp?.status() === 200, `owner operations status is ${dashResp?.status()}`);
@@ -175,12 +196,15 @@ try {
   step("authorized owner reads /operations/status/ (200) with safe indicators");
 
   // Admin viewport matrix with verified session.
+  const a6ManageResp = await ownerPage.goto(`${baseUrl}/fa/manage/ai/`, { waitUntil: "domcontentloaded" });
+  check(a6ManageResp?.status() === 200, `MFA owner AI manage status ${a6ManageResp?.status()}`);
   await ownerContext.addCookies([]);
   for (const width of adminViewports) {
     await ownerPage.setViewportSize({ width, height: 900 });
     for (const target of [
       { name: "admin-index", path: "/admin/" },
       { name: "operations-status", path: "/operations/status/" },
+      { name: "manage-ai", path: "/fa/manage/ai/" },
     ]) {
       const resp = await ownerPage.goto(`${baseUrl}${target.path}`, { waitUntil: "domcontentloaded" });
       const info = await ownerPage.evaluate(() => ({
@@ -191,7 +215,7 @@ try {
       const ok = resp?.status() === 200 && info.overflow <= 1;
       check(resp?.status() === 200, `${target.name}@${width}: status ${resp?.status()}`);
       check(info.overflow <= 1, `${target.name}@${width}: horizontal overflow ${info.overflow}`);
-      if (target.name === "operations-status") {
+      if (target.name === "operations-status" || target.name === "manage-ai") {
         const shot = join(outDir, `${target.name}-${width}.png`);
         await ownerPage.screenshot({ path: shot, fullPage: false });
         viewportResults.push({ page: target.name, width, ...info, screenshot: shot, ok });
@@ -217,6 +241,16 @@ try {
   check(verifyPage.url().includes("/account/mfa/verify/"), "direct protected admin URL bypassed MFA verify");
   check(directBypass?.status() !== 200 || verifyPage.url().includes("/verify/"), "protected admin returned 200 before verify");
   step("direct protected admin URL requires MFA verification");
+  const directA6Bypass = await verifyPage.goto(`${baseUrl}/fa/manage/ai/`, { waitUntil: "domcontentloaded" });
+  check(
+    verifyPage.url().includes("/account/mfa/verify/"),
+    `direct A6 management URL bypassed MFA verify: ${verifyPage.url()}`,
+  );
+  check(
+    directA6Bypass?.status() !== 200 || verifyPage.url().includes("/verify/"),
+    "A6 management page returned 200 before MFA verify",
+  );
+  step("direct A6 management URL requires MFA verification");
 
   // Expired code (many steps in the past).
   await verifyPage.fill("#mfa-code", totp(secret, currentStep() - 20));

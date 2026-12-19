@@ -1,9 +1,20 @@
-"""Reproducible Persian/English search quality benchmark.
+"""Reproducible Persian/English/mixed search quality benchmark.
 
 Runs against a disposable migrated database (development settings by default).
-The corpus is versioned in tools/search_quality_corpus.json. The script seeds
-the corpus through the normal domain services, runs the real public query
-functions and retrieval, computes relevance metrics, and prints a JSON report.
+The corpus is versioned in tools/search_quality_corpus.json (v1 smoke suite)
+and tools/search_quality_corpus_v2.json (expanded judged benchmark). The script
+seeds the corpus through the normal domain services, runs the real public query
+functions and retrieval, computes relevance, latency, and database-query
+metrics, and prints a JSON report.
+
+Methodology guarantees:
+- Relevance judgments come from the corpus JSON and are validated before the run.
+  The script never derives relevant document IDs from search output.
+- The cache is cleared before every query so no warmed result can leak between
+  queries.
+- No-result queries are scored separately from positive relevance metrics.
+- Latency and database query counts are measured per query with
+  CaptureQueriesContext around the real search call.
 """
 
 from __future__ import annotations
@@ -12,7 +23,9 @@ import argparse
 import json
 import math
 import os
+import statistics
 import sys
+import time
 import uuid
 from pathlib import Path
 from typing import Any
@@ -27,6 +40,10 @@ import django  # noqa: E402
 
 django.setup()
 
+from django.core.cache import cache  # noqa: E402
+from django.db import connection  # noqa: E402
+from django.test.utils import CaptureQueriesContext  # noqa: E402
+
 from apps.l1.identity.models import User  # noqa: E402
 from apps.l1.identity.services import assign_role  # noqa: E402
 from apps.l2.catalog import queries as catalog_queries  # noqa: E402
@@ -39,11 +56,45 @@ from apps.l2.species import services as species_services  # noqa: E402
 from apps.l3.assistant import retrieval  # noqa: E402
 
 CORPUS_PATH = ROOT / "tools" / "search_quality_corpus.json"
+CORPUS_V2_PATH = ROOT / "tools" / "search_quality_corpus_v2.json"
 RAG_NAMESPACE = uuid.UUID("f41e1f70-3d17-4a9f-a8a7-6f6f5b0b6c11")
+SURFACE_COLLECTIONS = {
+    "catalog": "catalog",
+    "knowledge": "knowledge",
+    "species": "species",
+    "rag": "rag",
+}
 
 
 def load_corpus(path: Path = CORPUS_PATH) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def validate_corpus(corpus: dict[str, Any]) -> None:
+    """Fail fast if judgments are missing, duplicated, or refer to unknown documents."""
+    known: dict[str, set[str]] = {}
+    for surface, collection in SURFACE_COLLECTIONS.items():
+        known[surface] = {str(item["id"]) for item in corpus.get(collection, [])}
+    seen_ids: set[str] = set()
+    for spec in corpus.get("queries", []):
+        query_id = spec.get("id")
+        if not query_id or query_id in seen_ids:
+            raise ValueError(f"Query id missing or duplicated: {query_id!r}")
+        seen_ids.add(query_id)
+        surface = spec.get("surface")
+        if surface not in known:
+            raise ValueError(f"Query {query_id} has unknown surface {surface!r}")
+        expect_no_result = bool(spec.get("expect_no_result"))
+        relevant = spec.get("relevant")
+        if not isinstance(relevant, list):
+            raise ValueError(f"Query {query_id} must list relevant ids (use [] for no-result)")
+        if expect_no_result and relevant:
+            raise ValueError(f"No-result query {query_id} must have empty relevant list")
+        if not expect_no_result and not relevant:
+            raise ValueError(f"Positive query {query_id} must have at least one relevant id")
+        unknown = [item for item in relevant if item not in known[surface]]
+        if unknown:
+            raise ValueError(f"Query {query_id} has unknown relevant ids: {unknown}")
 
 
 def ensure_owner() -> User:
@@ -191,16 +242,26 @@ def ranked_ids(
 
 
 def precision_at_k(ranked: list[str], relevant: list[str], k: int = 5) -> float:
+    """Precision over the returned result list up to k (FP-aware denominator)."""
     if not relevant:
-        return 1.0
-    cutoff = min(k, len(relevant))
+        return 0.0
+    if not ranked:
+        return 0.0
     hits = sum(1 for item in ranked[:k] if item in relevant)
-    return hits / cutoff
+    return hits / min(k, len(ranked))
+
+
+def precision_at_k_fixed(ranked: list[str], relevant: list[str], k: int = 5) -> float:
+    """Standard fixed-cutoff P@k: hits / k."""
+    if not relevant:
+        return 0.0
+    hits = sum(1 for item in ranked[:k] if item in relevant)
+    return hits / k
 
 
 def recall_at_k(ranked: list[str], relevant: list[str], k: int = 5) -> float:
     if not relevant:
-        return 1.0
+        return 0.0
     hits = sum(1 for item in ranked[:k] if item in relevant)
     return hits / len(relevant)
 
@@ -214,7 +275,7 @@ def reciprocal_rank(ranked: list[str], relevant: list[str], k: int = 5) -> float
 
 def ndcg_at_k(ranked: list[str], relevant: list[str], k: int = 5) -> float:
     if not relevant:
-        return 1.0
+        return 0.0
     dcg = 0.0
     for index, item in enumerate(ranked[:k], start=1):
         if item in relevant:
@@ -223,60 +284,158 @@ def ndcg_at_k(ranked: list[str], relevant: list[str], k: int = 5) -> float:
     return dcg / ideal if ideal else 0.0
 
 
+def _percentile(values: list[float], percentile: int) -> float:
+    if not values:
+        return 0.0
+    ordered = sorted(values)
+    rank = max(1, math.ceil(percentile / 100 * len(ordered)))
+    return ordered[min(rank, len(ordered)) - 1]
+
+
+def _mean(values: list[float]) -> float:
+    return round(sum(values) / len(values), 4) if values else 0.0
+
+
 def evaluate_corpus(
     corpus: dict[str, Any], lookups: dict[str, dict[str, str]]
 ) -> dict[str, Any]:
-    query_rows = []
+    validate_corpus(corpus)
+    # Warm up the connection and search path before measuring per-query latency.
+    cache.clear()
+    ranked_ids(surface="catalog", language="fa", query="", lookups=lookups, limit=5)
+
+    query_rows: list[dict[str, Any]] = []
     for spec in corpus["queries"]:
-        ranked = ranked_ids(
-            surface=spec["surface"],
-            language=spec["language"],
-            query=spec["query"],
-            lookups=lookups,
-        )
-        query_rows.append(
-            {
-                "id": spec["id"],
-                "surface": spec["surface"],
-                "language": spec["language"],
-                "query": spec["query"],
-                "variant": spec.get("variant", ""),
-                "relevant": spec["relevant"],
-                "ranked": ranked,
-                "precision_at_5": precision_at_k(ranked, spec["relevant"]),
-                "recall_at_5": recall_at_k(ranked, spec["relevant"]),
-                "mrr_at_5": reciprocal_rank(ranked, spec["relevant"]),
-                "ndcg_at_5": ndcg_at_k(ranked, spec["relevant"]),
-            }
-        )
+        surface = spec["surface"]
+        search_language = spec.get("search_language", spec["language"])
+        expect_no_result = bool(spec.get("expect_no_result"))
+        relevant = list(spec["relevant"])
+        cache.clear()
+        started = time.perf_counter()
+        with CaptureQueriesContext(connection) as query_log:
+            ranked = ranked_ids(
+                surface=surface,
+                language=search_language,
+                query=spec["query"],
+                lookups=lookups,
+            )
+        elapsed_ms = (time.perf_counter() - started) * 1000.0
+        row: dict[str, Any] = {
+            "id": spec["id"],
+            "surface": surface,
+            "language": spec["language"],
+            "search_language": search_language,
+            "query": spec["query"],
+            "variant": spec.get("variant", ""),
+            "held_out": bool(spec.get("held_out", False)),
+            "expect_no_result": expect_no_result,
+            "relevant": relevant,
+            "ranked": ranked,
+            "latency_ms": round(elapsed_ms, 3),
+            "db_queries": len(query_log.captured_queries),
+        }
+        if expect_no_result:
+            row.update(
+                {
+                    "precision_at_5": None,
+                    "precision_at_5_fixed": None,
+                    "recall_at_5": None,
+                    "mrr_at_5": None,
+                    "ndcg_at_5": None,
+                    "no_result_correct": len(ranked) == 0,
+                }
+            )
+        else:
+            row.update(
+                {
+                    "precision_at_5": round(precision_at_k(ranked, relevant), 4),
+                    "precision_at_5_fixed": round(precision_at_k_fixed(ranked, relevant), 4),
+                    "recall_at_5": round(recall_at_k(ranked, relevant), 4),
+                    "mrr_at_5": round(reciprocal_rank(ranked, relevant), 4),
+                    "ndcg_at_5": round(ndcg_at_k(ranked, relevant), 4),
+                    "no_result_correct": None,
+                }
+            )
+        query_rows.append(row)
 
     def _summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
-        if not rows:
-            return {
-                "queries": 0,
-                "precision_at_5": 0.0,
-                "recall_at_5": 0.0,
-                "mrr_at_5": 0.0,
-                "ndcg_at_5": 0.0,
-            }
+        positive = [row for row in rows if not row["expect_no_result"]]
+        negative = [row for row in rows if row["expect_no_result"]]
+        latencies = [row["latency_ms"] for row in rows]
+        db_counts = [row["db_queries"] for row in rows]
+        no_result_correct = sum(1 for row in negative if row["no_result_correct"])
         return {
             "queries": len(rows),
-            "precision_at_5": round(sum(r["precision_at_5"] for r in rows) / len(rows), 4),
-            "recall_at_5": round(sum(r["recall_at_5"] for r in rows) / len(rows), 4),
-            "mrr_at_5": round(sum(r["mrr_at_5"] for r in rows) / len(rows), 4),
-            "ndcg_at_5": round(sum(r["ndcg_at_5"] for r in rows) / len(rows), 4),
+            "positive_queries": len(positive),
+            "precision_at_5": _mean([row["precision_at_5"] for row in positive]),
+            "precision_at_5_fixed": _mean([row["precision_at_5_fixed"] for row in positive]),
+            "recall_at_5": _mean([row["recall_at_5"] for row in positive]),
+            "mrr_at_5": _mean([row["mrr_at_5"] for row in positive]),
+            "ndcg_at_5": _mean([row["ndcg_at_5"] for row in positive]),
+            "no_result_queries": len(negative),
+            "no_result_correct": no_result_correct,
+            "no_result_accuracy": (
+                round(no_result_correct / len(negative), 4) if negative else None
+            ),
+            "latency_ms": {
+                "mean": round(statistics.fmean(latencies), 3) if latencies else 0.0,
+                "p50": round(_percentile(latencies, 50), 3),
+                "p95": round(_percentile(latencies, 95), 3),
+                "max": round(max(latencies), 3) if latencies else 0.0,
+            },
+            "db_queries": {
+                "mean": round(statistics.fmean(db_counts), 2) if db_counts else 0.0,
+                "max": max(db_counts) if db_counts else 0,
+            },
         }
 
+    surfaces = [s for s in ("catalog", "knowledge", "species", "rag") if corpus.get(s)]
+    languages = sorted({row["language"] for row in query_rows})
     return {
         "corpus_version": corpus.get("version"),
+        "benchmark_version": 2,
+        "judgment_method": corpus.get("judgment_method", ""),
+        "thresholds_predeclared": corpus.get("thresholds_predeclared", {}),
+        "metric_definitions": {
+            "precision_at_5": (
+                "hits in top 5 / min(5, returned results up to 5); 0 if no results. "
+                "False positives are penalized."
+            ),
+            "precision_at_5_fixed": "standard fixed-cutoff hits / 5.",
+            "recall_at_5": "hits in top 5 / total relevant judgments.",
+            "mrr_at_5": "1 / rank of first relevant result in top 5, else 0.",
+            "ndcg_at_5": "binary nDCG@5 with ideal ordering of judged relevant documents.",
+            "no_result_accuracy": (
+                "share of expect_no_result queries returning zero results; scored separately."
+            ),
+            "latency_ms": "wall time around the real search call after cache.clear(); warm-up excluded.",
+            "db_queries": "SQL statements captured by CaptureQueriesContext during the search call.",
+        },
         "overall": _summary(query_rows),
         "by_surface": {
-            surface: _summary([r for r in query_rows if r["surface"] == surface])
-            for surface in ("catalog", "knowledge", "species", "rag")
+            surface: _summary([row for row in query_rows if row["surface"] == surface])
+            for surface in surfaces
         },
         "by_language": {
-            language: _summary([r for r in query_rows if r["language"] == language])
-            for language in ("fa", "en")
+            language: _summary([row for row in query_rows if row["language"] == language])
+            for language in languages
+        },
+        "by_split": {
+            "tuning": _summary([row for row in query_rows if not row["held_out"]]),
+            "held_out": _summary([row for row in query_rows if row["held_out"]]),
+        },
+        "by_surface_language": {
+            surface: {
+                language: _summary(
+                    [
+                        row
+                        for row in query_rows
+                        if row["surface"] == surface and row["language"] == language
+                    ]
+                )
+                for language in languages
+            }
+            for surface in surfaces
         },
         "queries": query_rows,
     }
@@ -284,10 +443,11 @@ def evaluate_corpus(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--corpus", default=str(CORPUS_PATH))
+    parser.add_argument("--corpus", default=str(CORPUS_V2_PATH))
     parser.add_argument("--output", default="")
     args = parser.parse_args()
     corpus = load_corpus(Path(args.corpus))
+    validate_corpus(corpus)
     owner = ensure_owner()
     lookups = seed_corpus(corpus, owner)
     report = evaluate_corpus(corpus, lookups)

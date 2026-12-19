@@ -1,0 +1,1878 @@
+{
+  "version": 2,
+  "description": "Expanded bilingual Persian/English/mixed search quality corpus with independent, pre-declared relevance judgments for catalog, knowledge, RAG retrieval, and species. Version 1 (tools/search_quality_corpus.json) is preserved as the initial smoke suite.",
+  "judgment_method": "Each query's relevant document IDs were authored from the corpus content before running the benchmark. The benchmark never derives relevance labels from search output. Expect-no-result queries carry relevant=[] and expect_no_result=true and are scored separately.",
+  "thresholds_predeclared": {
+    "precision_at_5": 0.8,
+    "recall_at_5": 0.8,
+    "mrr_at_5": 0.7,
+    "ndcg_at_5": 0.75,
+    "no_result_accuracy": 0.9
+  },
+  "catalog": [
+    {
+      "id": "blue-bolt",
+      "sku": "BENCH2-CAT-1",
+      "translations": {
+        "fa": {
+          "name": "میگوی آبی برقی",
+          "slug": "bench2-blue-bolt-fa",
+          "short_description": "سخت‌پوست آب شیرین",
+          "description": "میگوی کاریدینا Caridina با رنگ آبی برای آکواریوم گیاهی"
+        },
+        "en": {
+          "name": "Electric Blue Bolt Shrimp",
+          "slug": "bench2-blue-bolt-en",
+          "short_description": "Hardy freshwater dwarf shrimp",
+          "description": "Blue Caridina shrimp for planted tanks"
+        }
+      }
+    },
+    {
+      "id": "red-cherry",
+      "sku": "BENCH2-CAT-2",
+      "translations": {
+        "fa": {
+          "name": "میگوی قرمز گیلاس",
+          "slug": "bench2-red-cherry-fa",
+          "short_description": "نئوکاریدینا مقاوم",
+          "description": "میگوی نئوکاریدینا Neocaridina قرمز مقاوم برای تانک نانو"
+        },
+        "en": {
+          "name": "Red Cherry Shrimp",
+          "slug": "bench2-red-cherry-en",
+          "short_description": "Beginner freshwater shrimp",
+          "description": "Neocaridina red shrimp for nano tanks"
+        }
+      }
+    },
+    {
+      "id": "blue-dream",
+      "sku": "BENCH2-CAT-3",
+      "translations": {
+        "fa": {
+          "name": "میگوی آبی رویایی",
+          "slug": "bench2-blue-dream-fa",
+          "short_description": "آب شیرین و تانک گیاهی",
+          "description": "میگوی نئوکاریدینا Neocaridina آبی روشن برای تانک گیاهی"
+        },
+        "en": {
+          "name": "Blue Dream Shrimp",
+          "slug": "bench2-blue-dream-en",
+          "short_description": "Deep blue freshwater shrimp",
+          "description": "Neocaridina blue shrimp with deep blue color"
+        }
+      }
+    },
+    {
+      "id": "blue-velvet",
+      "sku": "BENCH2-CAT-4",
+      "translations": {
+        "fa": {
+          "name": "میگوی آبی مخملی",
+          "slug": "bench2-blue-velvet-fa",
+          "short_description": "سخت‌پوست آب شیرین",
+          "description": "میگوی نئوکاریدینا Neocaridina آبی تیره"
+        },
+        "en": {
+          "name": "Blue Velvet Shrimp",
+          "slug": "bench2-blue-velvet-en",
+          "short_description": "Dark blue dwarf shrimp",
+          "description": "Dark blue Neocaridina shrimp for nano tanks"
+        }
+      }
+    },
+    {
+      "id": "betta-plakat",
+      "sku": "BENCH2-CAT-5",
+      "translations": {
+        "fa": {
+          "name": "ماهی بتا پلاکات",
+          "slug": "bench2-betta-fa",
+          "short_description": "ماهی زینتی آب شیرین",
+          "description": "بتای نر Betta با باله کوتاه Plakat برای آکواریوم گیاهی"
+        },
+        "en": {
+          "name": "Betta splendens Plakat",
+          "slug": "bench2-betta-en",
+          "short_description": "Colorful freshwater fish",
+          "description": "Short-fin Betta splendens for planted aquariums"
+        }
+      }
+    },
+    {
+      "id": "betta-female",
+      "sku": "BENCH2-CAT-6",
+      "translations": {
+        "fa": {
+          "name": "ماهی بتای ماده",
+          "slug": "bench2-betta-female-fa",
+          "short_description": "ماهی آب شیرین اجتماعی",
+          "description": "بتای ماده Betta آرام برای آکواریوم اجتماعی"
+        },
+        "en": {
+          "name": "Female Betta Fish",
+          "slug": "bench2-betta-female-en",
+          "short_description": "Peaceful community fish",
+          "description": "Peaceful female betta for community aquariums"
+        }
+      }
+    },
+    {
+      "id": "betta-pellet",
+      "sku": "BENCH2-CAT-7",
+      "translations": {
+        "fa": {
+          "name": "غذای ماهی بتا",
+          "slug": "bench2-betta-pellet-fa",
+          "short_description": "غذای پروتئینی",
+          "description": "غذای پروتئینی ماهی بتا Betta به صورت پلت"
+        },
+        "en": {
+          "name": "Betta Fish Pellets",
+          "slug": "bench2-betta-pellet-en",
+          "short_description": "Protein food pellets",
+          "description": "Protein food pellets for Betta fish"
+        }
+      }
+    },
+    {
+      "id": "canister-filter",
+      "sku": "BENCH2-CAT-8",
+      "translations": {
+        "fa": {
+          "name": "فیلتر اکسترنال آکواریوم",
+          "slug": "bench2-canister-filter-fa",
+          "short_description": "تصفیه آب و جریان قابل تنظیم",
+          "description": "فیلتر سطلی Canister برای تانک گیاهی"
+        },
+        "en": {
+          "name": "External Aquarium Canister Filter",
+          "slug": "bench2-canister-filter-en",
+          "short_description": "Adjustable water flow filtration",
+          "description": "Canister filter for planted tanks"
+        }
+      }
+    },
+    {
+      "id": "sponge-filter",
+      "sku": "BENCH2-CAT-9",
+      "translations": {
+        "fa": {
+          "name": "فیلتر اسفنجی آکواریوم",
+          "slug": "bench2-sponge-filter-fa",
+          "short_description": "تصفیه ارزان برای میگو",
+          "description": "فیلتر اسفنجی Sponge Filter برای تانک میگو"
+        },
+        "en": {
+          "name": "Aquarium Sponge Filter",
+          "slug": "bench2-sponge-filter-en",
+          "short_description": "Simple filtration for shrimp tanks",
+          "description": "Sponge filter for shrimp tanks"
+        }
+      }
+    },
+    {
+      "id": "cherry-food",
+      "sku": "BENCH2-CAT-10",
+      "translations": {
+        "fa": {
+          "name": "غذای میگوی گیلاس",
+          "slug": "bench2-cherry-food-fa",
+          "short_description": "غذای مخصوص میگو",
+          "description": "غذای مخصوص میگوی نئوکاریدینا Neocaridina"
+        },
+        "en": {
+          "name": "Cherry Shrimp Food",
+          "slug": "bench2-cherry-food-en",
+          "short_description": "Balanced shrimp food",
+          "description": "Balanced food for Neocaridina shrimp"
+        }
+      }
+    },
+    {
+      "id": "heater-100",
+      "sku": "BENCH2-CAT-11",
+      "translations": {
+        "fa": {
+          "name": "بخاری آکواریوم ۱۰۰ وات",
+          "slug": "bench2-heater-fa",
+          "short_description": "بخاری قابل تنظیم با ترموستات",
+          "description": "بخاری آکواریوم 100W با ترموستات"
+        },
+        "en": {
+          "name": "Aquarium Heater 100W",
+          "slug": "bench2-heater-en",
+          "short_description": "Adjustable thermostat heater",
+          "description": "Submersible aquarium heater with thermostat"
+        }
+      }
+    },
+    {
+      "id": "ph-kit",
+      "sku": "BENCH2-CAT-12",
+      "translations": {
+        "fa": {
+          "name": "کیت تست pH آکواریوم",
+          "slug": "bench2-ph-kit-fa",
+          "short_description": "تست pH و سختی آب",
+          "description": "کیت تست pH، TDS و سختی آب آکواریوم"
+        },
+        "en": {
+          "name": "Aquarium pH Test Kit",
+          "slug": "bench2-ph-kit-en",
+          "short_description": "pH and water hardness test kit",
+          "description": "Liquid test kit for pH, GH, KH, and TDS"
+        }
+      }
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "water-guide",
+      "domain_code": "water-parameters",
+      "translations": {
+        "fa": {
+          "title": "راهنمای پارامترهای آب",
+          "slug": "bench2-water-guide-fa",
+          "summary": "دمای مناسب میگو و سختی آب",
+          "body": "دمای آب برای میگوی آب شیرین بین ۲۰ تا ۲۴ درجه سانتی‌گراد است و pH و سختی آب (GH و KH) باید پایدار بماند. TDS نیز مهم است."
+        },
+        "en": {
+          "title": "Water Parameters Guide",
+          "slug": "bench2-water-guide-en",
+          "summary": "Temperature and water hardness for shrimp",
+          "body": "Shrimp temperature should stay between 20 and 24 C, and pH, GH, KH water hardness, and TDS must remain stable."
+        }
+      }
+    },
+    {
+      "id": "filter-care",
+      "domain_code": "aquarium-setup",
+      "translations": {
+        "fa": {
+          "title": "نگهداری فیلتر آکواریوم",
+          "slug": "bench2-filter-care-fa",
+          "summary": "چرخه نیتروژن و باکتری مفید",
+          "body": "باکتری مفید در فیلتر آکواریوم چرخه نیتروژن را حفظ می‌کند."
+        },
+        "en": {
+          "title": "Aquarium Filter Care",
+          "slug": "bench2-filter-care-en",
+          "summary": "Nitrogen cycle and beneficial bacteria",
+          "body": "Beneficial bacteria in the aquarium filter maintain the nitrogen cycle."
+        }
+      }
+    },
+    {
+      "id": "shrimp-molting",
+      "domain_code": "neocaridina",
+      "translations": {
+        "fa": {
+          "title": "پوست‌اندازی میگو",
+          "slug": "bench2-shrimp-molting-fa",
+          "summary": "کلسیم و سختی آب در پوست‌اندازی",
+          "body": "میگو برای پوست‌اندازی موفق به کلسیم (Calcium) و سختی آب مناسب نیاز دارد."
+        },
+        "en": {
+          "title": "Shrimp Molting",
+          "slug": "bench2-shrimp-molting-en",
+          "summary": "Calcium and water hardness during molting",
+          "body": "Shrimp need calcium and suitable water hardness for successful molting."
+        }
+      }
+    },
+    {
+      "id": "betta-care",
+      "domain_code": "betta",
+      "translations": {
+        "fa": {
+          "title": "مراقبت از ماهی بتا",
+          "slug": "bench2-betta-care-fa",
+          "summary": "دمای آب گرم برای بتا",
+          "body": "ماهی بتا به آب گرم با دمای پایدار نیاز دارد."
+        },
+        "en": {
+          "title": "Betta Fish Care",
+          "slug": "bench2-betta-care-en",
+          "summary": "Warm water temperature for bettas",
+          "body": "Betta fish need warm water with a stable temperature."
+        }
+      }
+    },
+    {
+      "id": "algae-control",
+      "domain_code": "aquarium-setup",
+      "translations": {
+        "fa": {
+          "title": "کنترل جلبک آکواریوم",
+          "slug": "bench2-algae-control-fa",
+          "summary": "نور و فسفات در رشد جلبک",
+          "body": "برای کنترل جلبک آکواریوم نور را کم کنید و فسفات آب را کاهش دهید. حلزون نریت (Nerite) به تمیز کردن جلبک کمک می‌کند."
+        },
+        "en": {
+          "title": "Aquarium Algae Control",
+          "slug": "bench2-algae-control-en",
+          "summary": "Light and phosphate in algae growth",
+          "body": "To control aquarium algae, reduce light hours and lower phosphate. Nerite snails help clean algae."
+        }
+      }
+    },
+    {
+      "id": "nitrogen-cycle",
+      "domain_code": "aquarium-setup",
+      "translations": {
+        "fa": {
+          "title": "چرخه نیتروژن آکواریوم",
+          "slug": "bench2-nitrogen-cycle-fa",
+          "summary": "آمونیاک، نیتریت و نیترات",
+          "body": "در چرخه نیتروژن آب، آمونیاک (Ammonia) به نیتریت و سپس به نیترات تبدیل می‌شود."
+        },
+        "en": {
+          "title": "Aquarium Nitrogen Cycle Guide",
+          "slug": "bench2-nitrogen-cycle-en",
+          "summary": "Ammonia, nitrite, and nitrate",
+          "body": "In the nitrogen cycle, ammonia becomes nitrite and then nitrate."
+        }
+      }
+    },
+    {
+      "id": "shrimp-diet",
+      "domain_code": "neocaridina",
+      "translations": {
+        "fa": {
+          "title": "تغذیه میگو",
+          "slug": "bench2-shrimp-diet-fa",
+          "summary": "بیوفیلم و غذای میگو",
+          "body": "میگو از بیوفیلم (Biofilm)، جلبک و غذای مخصوص میگو تغذیه می‌کند."
+        },
+        "en": {
+          "title": "Shrimp Diet and Feeding",
+          "slug": "bench2-shrimp-diet-en",
+          "summary": "Biofilm and shrimp food",
+          "body": "Shrimp feed on biofilm, algae, and dedicated shrimp food."
+        }
+      }
+    },
+    {
+      "id": "betta-fin-rot",
+      "domain_code": "betta",
+      "translations": {
+        "fa": {
+          "title": "درمان خوردگی باله بتا",
+          "slug": "bench2-betta-fin-rot-fa",
+          "summary": "آب تمیز و دمای گرم",
+          "body": "خوردگی باله بتا با آب تمیز و دمای پایدار درمان می‌شود."
+        },
+        "en": {
+          "title": "Betta Fin Rot Treatment",
+          "slug": "bench2-betta-fin-rot-en",
+          "summary": "Clean water and warm temperature",
+          "body": "Betta fin rot is treated with clean water and stable warm temperature."
+        }
+      }
+    },
+    {
+      "id": "planted-co2",
+      "domain_code": "aquarium-setup",
+      "translations": {
+        "fa": {
+          "title": "دی‌اکسید کربن تانک گیاهی",
+          "slug": "bench2-planted-co2-fa",
+          "summary": "CO2 و افت pH",
+          "body": "در تانک گیاهی، تزریق CO2 می‌تواند pH آب را کاهش دهد."
+        },
+        "en": {
+          "title": "CO2 in Planted Aquariums",
+          "slug": "bench2-planted-co2-en",
+          "summary": "CO2 and pH drop",
+          "body": "In planted aquariums, CO2 injection can lower water pH."
+        }
+      }
+    },
+    {
+      "id": "quarantine",
+      "domain_code": "aquarium-setup",
+      "translations": {
+        "fa": {
+          "title": "قرنطینه ماهی جدید",
+          "slug": "bench2-quarantine-fa",
+          "summary": "مشاهده ۱۴ روزه",
+          "body": "ماهی جدید را ۱۴ روز در تانک قرنطینه نگه دارید تا بیمار نباشد."
+        },
+        "en": {
+          "title": "Quarantine New Fish",
+          "slug": "bench2-quarantine-en",
+          "summary": "14-day observation",
+          "body": "Keep new fish in a quarantine tank for 14 days before adding them."
+        }
+      }
+    }
+  ],
+  "species": [
+    {
+      "id": "neocaridina",
+      "scientific_name": "Neocaridina davidi",
+      "translations": {
+        "fa": {
+          "common_name": "میگوی نئوکاریدینا",
+          "slug": "bench2-neocaridina-fa",
+          "description": "میگوی آب شیرین مقاوم برای مبتدیان",
+          "care_summary": "نگهداری ساده"
+        },
+        "en": {
+          "common_name": "Neocaridina Shrimp",
+          "slug": "bench2-neocaridina-en",
+          "description": "Hardy freshwater dwarf shrimp for beginners",
+          "care_summary": "Easy care"
+        }
+      }
+    },
+    {
+      "id": "betta",
+      "scientific_name": "Betta splendens",
+      "translations": {
+        "fa": {
+          "common_name": "ماهی بتا",
+          "slug": "bench2-betta-sp-fa",
+          "description": "ماهی آب گرم با قلمروطلبی",
+          "care_summary": "آب گرم پایدار"
+        },
+        "en": {
+          "common_name": "Betta Fish",
+          "slug": "bench2-betta-sp-en",
+          "description": "Territorial fish that needs warm water",
+          "care_summary": "Stable warm water"
+        }
+      }
+    },
+    {
+      "id": "caridina",
+      "scientific_name": "Caridina cantonensis",
+      "translations": {
+        "fa": {
+          "common_name": "میگوی کاردینا",
+          "slug": "bench2-caridina-fa",
+          "description": "میگوی آب اسیدی و حساس",
+          "care_summary": "آب اسیدی پایدار"
+        },
+        "en": {
+          "common_name": "Caridina Shrimp",
+          "slug": "bench2-caridina-en",
+          "description": "Sensitive shrimp for acidic water",
+          "care_summary": "Stable acidic water"
+        }
+      }
+    },
+    {
+      "id": "nerite",
+      "scientific_name": "Neritina natalensis",
+      "translations": {
+        "fa": {
+          "common_name": "حلزون نریت",
+          "slug": "bench2-nerite-fa",
+          "description": "حلزون تمیزکننده جلبک‌های آکواریوم",
+          "care_summary": "سازگار با میگو"
+        },
+        "en": {
+          "common_name": "Nerite Snail",
+          "slug": "bench2-nerite-en",
+          "description": "Snail that cleans aquarium algae",
+          "care_summary": "Safe with shrimp"
+        }
+      }
+    },
+    {
+      "id": "amano",
+      "scientific_name": "Caridina multidentata",
+      "translations": {
+        "fa": {
+          "common_name": "میگوی آمانو",
+          "slug": "bench2-amano-fa",
+          "description": "میگوی تمیزکننده جلبک آکواریوم",
+          "care_summary": "آب شیرین خنک"
+        },
+        "en": {
+          "common_name": "Amano Shrimp",
+          "slug": "bench2-amano-en",
+          "description": "Algae eating freshwater shrimp",
+          "care_summary": "Cool freshwater"
+        }
+      }
+    },
+    {
+      "id": "guppy",
+      "scientific_name": "Poecilia reticulata",
+      "translations": {
+        "fa": {
+          "common_name": "گوپی",
+          "slug": "bench2-guppy-fa",
+          "description": "ماهی آب شیرین زینتی",
+          "care_summary": "نگهداری ساده"
+        },
+        "en": {
+          "common_name": "Guppy",
+          "slug": "bench2-guppy-en",
+          "description": "Colorful freshwater community fish",
+          "care_summary": "Easy care"
+        }
+      }
+    }
+  ],
+  "rag": [
+    {
+      "id": "rag-water-fa",
+      "source_type": "knowledge",
+      "language": "fa",
+      "title": "راهنمای آب و دما",
+      "content": "دمای مناسب میگوی آب شیرین بین ۲۰ تا ۲۴ درجه سانتی‌گراد است و سختی آب و pH و TDS باید ثابت بماند.",
+      "url": "/fa/knowledge/bench2-water-guide-fa/"
+    },
+    {
+      "id": "rag-filter-fa",
+      "source_type": "knowledge",
+      "language": "fa",
+      "title": "فیلتر و باکتری",
+      "content": "باکتری مفید فیلتر (Filter) آکواریوم چرخه نیتروژن (Nitrogen) را در آب حفظ می‌کند.",
+      "url": "/fa/knowledge/bench2-filter-care-fa/"
+    },
+    {
+      "id": "rag-molting-fa",
+      "source_type": "knowledge",
+      "language": "fa",
+      "title": "پوست‌اندازی میگو",
+      "content": "پوست‌اندازی میگو به کلسیم (Calcium) و سختی آب مناسب نیاز دارد.",
+      "url": "/fa/knowledge/bench2-shrimp-molting-fa/"
+    },
+    {
+      "id": "rag-betta-fa",
+      "source_type": "knowledge",
+      "language": "fa",
+      "title": "مراقبت بتا",
+      "content": "ماهی بتا (Betta) به آب گرم با دمای پایدار نیاز دارد.",
+      "url": "/fa/knowledge/bench2-betta-care-fa/"
+    },
+    {
+      "id": "rag-algae-fa",
+      "source_type": "knowledge",
+      "language": "fa",
+      "title": "کنترل جلبک",
+      "content": "برای کنترل جلبک آکواریوم نور را کم کنید و فسفات را کاهش دهید. حلزون نریت (Nerite) به تمیز کردن جلبک کمک می‌کند.",
+      "url": "/fa/knowledge/bench2-algae-control-fa/"
+    },
+    {
+      "id": "rag-diet-fa",
+      "source_type": "knowledge",
+      "language": "fa",
+      "title": "تغذیه میگو",
+      "content": "میگو از بیوفیلم (Biofilm) و غذای مخصوص میگو تغذیه می‌کند.",
+      "url": "/fa/knowledge/bench2-shrimp-diet-fa/"
+    },
+    {
+      "id": "rag-water-en",
+      "source_type": "knowledge",
+      "language": "en",
+      "title": "Shrimp Temperature Guide",
+      "content": "Suitable shrimp temperature is 20 to 24 C. Freshwater shrimp need stable water parameters, pH, and TDS.",
+      "url": "/en/knowledge/bench2-water-guide-en/"
+    },
+    {
+      "id": "rag-filter-en",
+      "source_type": "knowledge",
+      "language": "en",
+      "title": "Aquarium Filter Bacteria",
+      "content": "Beneficial bacteria in the filter maintain the nitrogen cycle and clean aquarium water.",
+      "url": "/en/knowledge/bench2-filter-care-en/"
+    },
+    {
+      "id": "rag-molting-en",
+      "source_type": "knowledge",
+      "language": "en",
+      "title": "Shrimp Molting Calcium",
+      "content": "Shrimp need calcium and suitable water hardness for successful molting.",
+      "url": "/en/knowledge/bench2-shrimp-molting-en/"
+    },
+    {
+      "id": "rag-betta-en",
+      "source_type": "knowledge",
+      "language": "en",
+      "title": "Betta Fish Care",
+      "content": "Betta fish need warm water with a stable temperature.",
+      "url": "/en/knowledge/bench2-betta-care-en/"
+    },
+    {
+      "id": "rag-algae-en",
+      "source_type": "knowledge",
+      "language": "en",
+      "title": "Aquarium Algae Control",
+      "content": "Reduce light hours and phosphate to control aquarium algae. Nerite snails eat algae.",
+      "url": "/en/knowledge/bench2-algae-control-en/"
+    },
+    {
+      "id": "rag-cycling-en",
+      "source_type": "knowledge",
+      "language": "en",
+      "title": "Nitrogen Cycle",
+      "content": "Ammonia turns into nitrite and then nitrate in the aquarium nitrogen cycle.",
+      "url": "/en/knowledge/bench2-nitrogen-cycle-en/"
+    }
+  ],
+  "queries": [
+    {
+      "id": "cat2-fa-exact-blue",
+      "surface": "catalog",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "میگوی آبی برقی",
+      "relevant": [
+        "blue-bolt"
+      ],
+      "variant": "exact"
+    },
+    {
+      "id": "cat2-fa-common-blue",
+      "surface": "catalog",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "میگوی آبی",
+      "relevant": [
+        "blue-bolt",
+        "blue-dream",
+        "blue-velvet"
+      ],
+      "variant": "common_name",
+      "held_out": true
+    },
+    {
+      "id": "cat2-fa-cherry",
+      "surface": "catalog",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "میگوی قرمز گیلاس",
+      "relevant": [
+        "red-cherry"
+      ],
+      "variant": "exact"
+    },
+    {
+      "id": "cat2-fa-shrimp-partial",
+      "surface": "catalog",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "میگو",
+      "relevant": [
+        "blue-bolt",
+        "red-cherry",
+        "blue-dream",
+        "blue-velvet"
+      ],
+      "variant": "partial"
+    },
+    {
+      "id": "cat2-fa-filter",
+      "surface": "catalog",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "فیلتر",
+      "relevant": [
+        "canister-filter",
+        "sponge-filter"
+      ],
+      "variant": "partial",
+      "held_out": true
+    },
+    {
+      "id": "cat2-fa-freshwater",
+      "surface": "catalog",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "آب شیرین",
+      "relevant": [
+        "blue-bolt",
+        "red-cherry",
+        "blue-dream",
+        "blue-velvet",
+        "betta-plakat",
+        "betta-female"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "cat2-fa-yeh-kaf",
+      "surface": "catalog",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "ميگو آبي",
+      "relevant": [
+        "blue-bolt",
+        "blue-dream",
+        "blue-velvet"
+      ],
+      "variant": "yeh_kaf"
+    },
+    {
+      "id": "cat2-fa-digits",
+      "surface": "catalog",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "بخاری ۱۰۰ وات",
+      "relevant": [
+        "heater-100"
+      ],
+      "variant": "persian_digits",
+      "held_out": true
+    },
+    {
+      "id": "cat2-fa-food",
+      "surface": "catalog",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "غذای میگو",
+      "relevant": [
+        "cherry-food"
+      ],
+      "variant": "similar_name"
+    },
+    {
+      "id": "cat2-en-exact-velvet",
+      "surface": "catalog",
+      "language": "en",
+      "search_language": "en",
+      "query": "Blue Velvet Shrimp",
+      "relevant": [
+        "blue-velvet"
+      ],
+      "variant": "exact"
+    },
+    {
+      "id": "cat2-en-prefix-shrim",
+      "surface": "catalog",
+      "language": "en",
+      "search_language": "en",
+      "query": "shrim",
+      "relevant": [
+        "blue-bolt",
+        "red-cherry",
+        "blue-dream",
+        "blue-velvet",
+        "cherry-food"
+      ],
+      "variant": "prefix",
+      "held_out": true
+    },
+    {
+      "id": "cat2-en-filter",
+      "surface": "catalog",
+      "language": "en",
+      "search_language": "en",
+      "query": "aquarium filter",
+      "relevant": [
+        "canister-filter",
+        "sponge-filter"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "cat2-en-betta",
+      "surface": "catalog",
+      "language": "en",
+      "search_language": "en",
+      "query": "betta",
+      "relevant": [
+        "betta-plakat",
+        "betta-female",
+        "betta-pellet"
+      ],
+      "variant": "common_name"
+    },
+    {
+      "id": "cat2-en-scientific-betta",
+      "surface": "catalog",
+      "language": "en",
+      "search_language": "en",
+      "query": "Betta splendens",
+      "relevant": [
+        "betta-plakat"
+      ],
+      "variant": "scientific",
+      "held_out": true
+    },
+    {
+      "id": "cat2-en-scientific-caridina",
+      "surface": "catalog",
+      "language": "en",
+      "search_language": "en",
+      "query": "Caridina",
+      "relevant": [
+        "blue-bolt"
+      ],
+      "variant": "scientific"
+    },
+    {
+      "id": "cat2-en-heater",
+      "surface": "catalog",
+      "language": "en",
+      "search_language": "en",
+      "query": "heater 100w",
+      "relevant": [
+        "heater-100"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "cat2-en-ph-kit",
+      "surface": "catalog",
+      "language": "en",
+      "search_language": "en",
+      "query": "pH test kit",
+      "relevant": [
+        "ph-kit"
+      ],
+      "variant": "multi_token",
+      "held_out": true
+    },
+    {
+      "id": "cat2-en-food",
+      "surface": "catalog",
+      "language": "en",
+      "search_language": "en",
+      "query": "shrimp food",
+      "relevant": [
+        "cherry-food"
+      ],
+      "variant": "similar_name"
+    },
+    {
+      "id": "cat2-mix-fa-caridina",
+      "surface": "catalog",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "میگو Caridina",
+      "relevant": [
+        "blue-bolt"
+      ],
+      "variant": "mixed_language"
+    },
+    {
+      "id": "cat2-mix-fa-neocaridina",
+      "surface": "catalog",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "میگو Neocaridina",
+      "relevant": [
+        "red-cherry",
+        "blue-dream",
+        "blue-velvet"
+      ],
+      "variant": "mixed_language",
+      "held_out": true
+    },
+    {
+      "id": "cat2-mix-fa-plakat",
+      "surface": "catalog",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "بتا Plakat",
+      "relevant": [
+        "betta-plakat"
+      ],
+      "variant": "mixed_language"
+    },
+    {
+      "id": "cat2-mix-fa-ph",
+      "surface": "catalog",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "کیت pH",
+      "relevant": [
+        "ph-kit"
+      ],
+      "variant": "mixed_language"
+    },
+    {
+      "id": "cat2-mix-fa-sponge",
+      "surface": "catalog",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "فیلتر Sponge",
+      "relevant": [
+        "sponge-filter"
+      ],
+      "variant": "mixed_language",
+      "held_out": true
+    },
+    {
+      "id": "cat2-mix-fa-heater",
+      "surface": "catalog",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "بخاری 100W",
+      "relevant": [
+        "heater-100"
+      ],
+      "variant": "mixed_language"
+    },
+    {
+      "id": "cat2-mix-fa-betta",
+      "surface": "catalog",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "غذای Betta",
+      "relevant": [
+        "betta-pellet"
+      ],
+      "variant": "mixed_language"
+    },
+    {
+      "id": "cat2-mix-fa-tds",
+      "surface": "catalog",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "کیت TDS",
+      "relevant": [
+        "ph-kit"
+      ],
+      "variant": "mixed_language",
+      "held_out": true
+    },
+    {
+      "id": "cat2-en-misspelling",
+      "surface": "catalog",
+      "language": "en",
+      "search_language": "en",
+      "query": "shirmp blue",
+      "relevant": [
+        "blue-bolt",
+        "blue-dream",
+        "blue-velvet"
+      ],
+      "variant": "misspelling"
+    },
+    {
+      "id": "cat2-fa-ambiguous-water",
+      "surface": "catalog",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "آب",
+      "relevant": [
+        "blue-bolt",
+        "red-cherry",
+        "blue-dream",
+        "blue-velvet",
+        "betta-plakat",
+        "betta-female"
+      ],
+      "variant": "ambiguous"
+    },
+    {
+      "id": "cat2-fa-noresult",
+      "surface": "catalog",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "درخت آکواریوم",
+      "relevant": [],
+      "variant": "no_result",
+      "expect_no_result": true,
+      "held_out": true
+    },
+    {
+      "id": "cat2-en-noresult",
+      "surface": "catalog",
+      "language": "en",
+      "search_language": "en",
+      "query": "goldfish bowl",
+      "relevant": [],
+      "variant": "no_result",
+      "expect_no_result": true
+    },
+    {
+      "id": "cat2-mix-noresult",
+      "surface": "catalog",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "صندوق UV",
+      "relevant": [],
+      "variant": "no_result",
+      "expect_no_result": true
+    },
+    {
+      "id": "cat2-fa-noresult-2",
+      "surface": "catalog",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "کوسه",
+      "relevant": [],
+      "variant": "no_result",
+      "expect_no_result": true,
+      "held_out": true
+    },
+    {
+      "id": "kn2-fa-exact",
+      "surface": "knowledge",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "راهنمای پارامترهای آب",
+      "relevant": [
+        "water-guide"
+      ],
+      "variant": "exact"
+    },
+    {
+      "id": "kn2-fa-arabic",
+      "surface": "knowledge",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "ميگو دما",
+      "relevant": [
+        "water-guide"
+      ],
+      "variant": "yeh_kaf",
+      "held_out": true
+    },
+    {
+      "id": "kn2-fa-zwnj",
+      "surface": "knowledge",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "پوست‌اندازی",
+      "relevant": [
+        "shrimp-molting"
+      ],
+      "variant": "zwnj"
+    },
+    {
+      "id": "kn2-fa-zwnj-space",
+      "surface": "knowledge",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "پوست اندازی",
+      "relevant": [
+        "shrimp-molting"
+      ],
+      "variant": "spacing"
+    },
+    {
+      "id": "kn2-fa-filter",
+      "surface": "knowledge",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "فیلتر باکتری",
+      "relevant": [
+        "filter-care"
+      ],
+      "variant": "multi_token",
+      "held_out": true
+    },
+    {
+      "id": "kn2-fa-betta",
+      "surface": "knowledge",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "بتا آب گرم",
+      "relevant": [
+        "betta-care"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "kn2-fa-algae",
+      "surface": "knowledge",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "جلبک نور",
+      "relevant": [
+        "algae-control"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "kn2-fa-nitrogen",
+      "surface": "knowledge",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "آمونیاک نیتریت",
+      "relevant": [
+        "nitrogen-cycle"
+      ],
+      "variant": "multi_token",
+      "held_out": true
+    },
+    {
+      "id": "kn2-fa-diet",
+      "surface": "knowledge",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "بیوفیلم تغذیه",
+      "relevant": [
+        "shrimp-diet"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "kn2-en-exact",
+      "surface": "knowledge",
+      "language": "en",
+      "search_language": "en",
+      "query": "Water Parameters Guide",
+      "relevant": [
+        "water-guide"
+      ],
+      "variant": "exact"
+    },
+    {
+      "id": "kn2-en-molting",
+      "surface": "knowledge",
+      "language": "en",
+      "search_language": "en",
+      "query": "molting calcium",
+      "relevant": [
+        "shrimp-molting"
+      ],
+      "variant": "multi_token",
+      "held_out": true
+    },
+    {
+      "id": "kn2-en-filter",
+      "surface": "knowledge",
+      "language": "en",
+      "search_language": "en",
+      "query": "filter bacteria",
+      "relevant": [
+        "filter-care"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "kn2-en-algae",
+      "surface": "knowledge",
+      "language": "en",
+      "search_language": "en",
+      "query": "algae light phosphate",
+      "relevant": [
+        "algae-control"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "kn2-en-nitrogen",
+      "surface": "knowledge",
+      "language": "en",
+      "search_language": "en",
+      "query": "nitrogen cycle ammonia",
+      "relevant": [
+        "nitrogen-cycle"
+      ],
+      "variant": "multi_token",
+      "held_out": true
+    },
+    {
+      "id": "kn2-en-betta-fin",
+      "surface": "knowledge",
+      "language": "en",
+      "search_language": "en",
+      "query": "fin rot treatment",
+      "relevant": [
+        "betta-fin-rot"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "kn2-en-co2",
+      "surface": "knowledge",
+      "language": "en",
+      "search_language": "en",
+      "query": "CO2 pH",
+      "relevant": [
+        "planted-co2"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "kn2-en-quarantine",
+      "surface": "knowledge",
+      "language": "en",
+      "search_language": "en",
+      "query": "quarantine fish",
+      "relevant": [
+        "quarantine"
+      ],
+      "variant": "multi_token",
+      "held_out": true
+    },
+    {
+      "id": "kn2-en-feed",
+      "surface": "knowledge",
+      "language": "en",
+      "search_language": "en",
+      "query": "shrimp diet biofilm",
+      "relevant": [
+        "shrimp-diet"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "kn2-mix-fa-ph",
+      "surface": "knowledge",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "پارامترهای pH",
+      "relevant": [
+        "water-guide"
+      ],
+      "variant": "mixed_language"
+    },
+    {
+      "id": "kn2-mix-fa-tds",
+      "surface": "knowledge",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "سختی TDS",
+      "relevant": [
+        "water-guide"
+      ],
+      "variant": "mixed_language",
+      "held_out": true
+    },
+    {
+      "id": "kn2-mix-fa-co2",
+      "surface": "knowledge",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "تانک CO2",
+      "relevant": [
+        "planted-co2"
+      ],
+      "variant": "mixed_language"
+    },
+    {
+      "id": "kn2-mix-fa-gh",
+      "surface": "knowledge",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "سختی GH",
+      "relevant": [
+        "water-guide"
+      ],
+      "variant": "mixed_language"
+    },
+    {
+      "id": "kn2-mix-fa-nerite",
+      "surface": "knowledge",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "جلبک Nerite",
+      "relevant": [
+        "algae-control"
+      ],
+      "variant": "mixed_language",
+      "held_out": true
+    },
+    {
+      "id": "kn2-mix-fa-14",
+      "surface": "knowledge",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "قرنطینه 14 روز",
+      "relevant": [
+        "quarantine"
+      ],
+      "variant": "mixed_language"
+    },
+    {
+      "id": "kn2-mix-fa-ammonia",
+      "surface": "knowledge",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "آمونیاک Ammonia",
+      "relevant": [
+        "nitrogen-cycle"
+      ],
+      "variant": "mixed_language"
+    },
+    {
+      "id": "kn2-mix-fa-calcium",
+      "surface": "knowledge",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "پوست‌اندازی Calcium",
+      "relevant": [
+        "shrimp-molting"
+      ],
+      "variant": "mixed_language",
+      "held_out": true
+    },
+    {
+      "id": "kn2-en-misspelling",
+      "surface": "knowledge",
+      "language": "en",
+      "search_language": "en",
+      "query": "temprature",
+      "relevant": [
+        "water-guide",
+        "betta-care"
+      ],
+      "variant": "misspelling"
+    },
+    {
+      "id": "kn2-fa-ambiguous-water",
+      "surface": "knowledge",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "آب",
+      "relevant": [
+        "water-guide",
+        "filter-care",
+        "shrimp-molting",
+        "betta-care",
+        "nitrogen-cycle"
+      ],
+      "variant": "ambiguous"
+    },
+    {
+      "id": "kn2-fa-noresult",
+      "surface": "knowledge",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "کوسه",
+      "relevant": [],
+      "variant": "no_result",
+      "expect_no_result": true,
+      "held_out": true
+    },
+    {
+      "id": "kn2-en-noresult",
+      "surface": "knowledge",
+      "language": "en",
+      "search_language": "en",
+      "query": "goldfish",
+      "relevant": [],
+      "variant": "no_result",
+      "expect_no_result": true
+    },
+    {
+      "id": "kn2-en-noresult-uv",
+      "surface": "knowledge",
+      "language": "en",
+      "search_language": "en",
+      "query": "UV sterilizer",
+      "relevant": [],
+      "variant": "no_result",
+      "expect_no_result": true
+    },
+    {
+      "id": "kn2-mix-noresult",
+      "surface": "knowledge",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "قورباغه aquarium",
+      "relevant": [],
+      "variant": "no_result",
+      "expect_no_result": true,
+      "held_out": true
+    },
+    {
+      "id": "sp2-fa-exact",
+      "surface": "species",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "میگوی نئوکاریدینا",
+      "relevant": [
+        "neocaridina"
+      ],
+      "variant": "exact"
+    },
+    {
+      "id": "sp2-fa-arabic",
+      "surface": "species",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "ميگو",
+      "relevant": [
+        "neocaridina",
+        "caridina",
+        "amano"
+      ],
+      "variant": "yeh_kaf",
+      "held_out": true
+    },
+    {
+      "id": "sp2-fa-diacritics",
+      "surface": "species",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "مِیگو",
+      "relevant": [
+        "neocaridina",
+        "caridina",
+        "amano"
+      ],
+      "variant": "normalization"
+    },
+    {
+      "id": "sp2-fa-zwnj-snail",
+      "surface": "species",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "حلزون نریت",
+      "relevant": [
+        "nerite"
+      ],
+      "variant": "exact"
+    },
+    {
+      "id": "sp2-fa-guppy",
+      "surface": "species",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "گوپی",
+      "relevant": [
+        "guppy"
+      ],
+      "variant": "common_name",
+      "held_out": true
+    },
+    {
+      "id": "sp2-en-scientific-caridina",
+      "surface": "species",
+      "language": "en",
+      "search_language": "en",
+      "query": "Caridina cantonensis",
+      "relevant": [
+        "caridina"
+      ],
+      "variant": "scientific"
+    },
+    {
+      "id": "sp2-en-scientific-neo",
+      "surface": "species",
+      "language": "en",
+      "search_language": "en",
+      "query": "Neocaridina davidi",
+      "relevant": [
+        "neocaridina"
+      ],
+      "variant": "scientific"
+    },
+    {
+      "id": "sp2-en-prefix",
+      "surface": "species",
+      "language": "en",
+      "search_language": "en",
+      "query": "shrim",
+      "relevant": [
+        "neocaridina",
+        "caridina",
+        "amano"
+      ],
+      "variant": "prefix",
+      "held_out": true
+    },
+    {
+      "id": "sp2-en-algae",
+      "surface": "species",
+      "language": "en",
+      "search_language": "en",
+      "query": "algae snail",
+      "relevant": [
+        "nerite",
+        "amano"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "sp2-en-betta",
+      "surface": "species",
+      "language": "en",
+      "search_language": "en",
+      "query": "Betta Fish",
+      "relevant": [
+        "betta"
+      ],
+      "variant": "common_name"
+    },
+    {
+      "id": "sp2-fa-noresult",
+      "surface": "species",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "کوسه",
+      "relevant": [],
+      "variant": "no_result",
+      "expect_no_result": true,
+      "held_out": true
+    },
+    {
+      "id": "sp2-en-noresult",
+      "surface": "species",
+      "language": "en",
+      "search_language": "en",
+      "query": "goldfish",
+      "relevant": [],
+      "variant": "no_result",
+      "expect_no_result": true
+    },
+    {
+      "id": "rag2-fa-exact",
+      "surface": "rag",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "راهنمای آب و دما",
+      "relevant": [
+        "rag-water-fa"
+      ],
+      "variant": "exact"
+    },
+    {
+      "id": "rag2-fa-arabic",
+      "surface": "rag",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "ميگو دما",
+      "relevant": [
+        "rag-water-fa"
+      ],
+      "variant": "yeh_kaf",
+      "held_out": true
+    },
+    {
+      "id": "rag2-fa-digits",
+      "surface": "rag",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "۲۰ درجه",
+      "relevant": [
+        "rag-water-fa"
+      ],
+      "variant": "persian_digits"
+    },
+    {
+      "id": "rag2-fa-zwnj",
+      "surface": "rag",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "پوست‌اندازی",
+      "relevant": [
+        "rag-molting-fa"
+      ],
+      "variant": "zwnj"
+    },
+    {
+      "id": "rag2-fa-zwnj-space",
+      "surface": "rag",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "پوست اندازی",
+      "relevant": [
+        "rag-molting-fa"
+      ],
+      "variant": "spacing",
+      "held_out": true
+    },
+    {
+      "id": "rag2-fa-filter",
+      "surface": "rag",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "فیلتر باکتری",
+      "relevant": [
+        "rag-filter-fa"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "rag2-fa-betta",
+      "surface": "rag",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "بتا آب گرم",
+      "relevant": [
+        "rag-betta-fa"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "rag2-fa-algae",
+      "surface": "rag",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "جلبک فسفات",
+      "relevant": [
+        "rag-algae-fa"
+      ],
+      "variant": "multi_token",
+      "held_out": true
+    },
+    {
+      "id": "rag2-fa-diet",
+      "surface": "rag",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "بیوفیلم تغذیه",
+      "relevant": [
+        "rag-diet-fa"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "rag2-en-exact",
+      "surface": "rag",
+      "language": "en",
+      "search_language": "en",
+      "query": "Shrimp Temperature Guide",
+      "relevant": [
+        "rag-water-en"
+      ],
+      "variant": "exact"
+    },
+    {
+      "id": "rag2-en-prefix",
+      "surface": "rag",
+      "language": "en",
+      "search_language": "en",
+      "query": "shrim temperature",
+      "relevant": [
+        "rag-water-en"
+      ],
+      "variant": "prefix",
+      "held_out": true
+    },
+    {
+      "id": "rag2-en-filter",
+      "surface": "rag",
+      "language": "en",
+      "search_language": "en",
+      "query": "filter bacteria",
+      "relevant": [
+        "rag-filter-en"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "rag2-en-molting",
+      "surface": "rag",
+      "language": "en",
+      "search_language": "en",
+      "query": "molting calcium",
+      "relevant": [
+        "rag-molting-en"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "rag2-en-betta",
+      "surface": "rag",
+      "language": "en",
+      "search_language": "en",
+      "query": "betta warm water",
+      "relevant": [
+        "rag-betta-en"
+      ],
+      "variant": "multi_token",
+      "held_out": true
+    },
+    {
+      "id": "rag2-en-algae",
+      "surface": "rag",
+      "language": "en",
+      "search_language": "en",
+      "query": "algae phosphate",
+      "relevant": [
+        "rag-algae-en"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "rag2-en-nitrogen",
+      "surface": "rag",
+      "language": "en",
+      "search_language": "en",
+      "query": "nitrogen cycle ammonia",
+      "relevant": [
+        "rag-cycling-en"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "rag2-en-tds",
+      "surface": "rag",
+      "language": "en",
+      "search_language": "en",
+      "query": "TDS water",
+      "relevant": [
+        "rag-water-en"
+      ],
+      "variant": "multi_token",
+      "held_out": true
+    },
+    {
+      "id": "rag2-en-nerite",
+      "surface": "rag",
+      "language": "en",
+      "search_language": "en",
+      "query": "nerite snails",
+      "relevant": [
+        "rag-algae-en"
+      ],
+      "variant": "multi_token"
+    },
+    {
+      "id": "rag2-mix-fa-ph",
+      "surface": "rag",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "دما pH",
+      "relevant": [
+        "rag-water-fa"
+      ],
+      "variant": "mixed_language"
+    },
+    {
+      "id": "rag2-mix-fa-tds",
+      "surface": "rag",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "سختی TDS",
+      "relevant": [
+        "rag-water-fa"
+      ],
+      "variant": "mixed_language",
+      "held_out": true
+    },
+    {
+      "id": "rag2-mix-fa-calcium",
+      "surface": "rag",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "پوست‌اندازی Calcium",
+      "relevant": [
+        "rag-molting-fa"
+      ],
+      "variant": "mixed_language"
+    },
+    {
+      "id": "rag2-mix-fa-betta",
+      "surface": "rag",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "بتا Betta",
+      "relevant": [
+        "rag-betta-fa"
+      ],
+      "variant": "mixed_language"
+    },
+    {
+      "id": "rag2-mix-fa-nerite",
+      "surface": "rag",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "جلبک Nerite",
+      "relevant": [
+        "rag-algae-fa"
+      ],
+      "variant": "mixed_language",
+      "held_out": true
+    },
+    {
+      "id": "rag2-mix-fa-biofilm",
+      "surface": "rag",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "تغذیه Biofilm",
+      "relevant": [
+        "rag-diet-fa"
+      ],
+      "variant": "mixed_language"
+    },
+    {
+      "id": "rag2-mix-fa-filter",
+      "surface": "rag",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "فیلتر Filter",
+      "relevant": [
+        "rag-filter-fa"
+      ],
+      "variant": "mixed_language"
+    },
+    {
+      "id": "rag2-mix-fa-nitrogen",
+      "surface": "rag",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "نیتروژن Nitrogen",
+      "relevant": [
+        "rag-filter-fa"
+      ],
+      "variant": "mixed_language",
+      "held_out": true
+    },
+    {
+      "id": "rag2-en-misspelling",
+      "surface": "rag",
+      "language": "en",
+      "search_language": "en",
+      "query": "tempreature",
+      "relevant": [
+        "rag-water-en",
+        "rag-betta-en"
+      ],
+      "variant": "misspelling"
+    },
+    {
+      "id": "rag2-fa-ambiguous-water",
+      "surface": "rag",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "آب",
+      "relevant": [
+        "rag-water-fa",
+        "rag-filter-fa",
+        "rag-molting-fa",
+        "rag-betta-fa"
+      ],
+      "variant": "ambiguous"
+    },
+    {
+      "id": "rag2-fa-noresult",
+      "surface": "rag",
+      "language": "fa",
+      "search_language": "fa",
+      "query": "کوسه",
+      "relevant": [],
+      "variant": "no_result",
+      "expect_no_result": true,
+      "held_out": true
+    },
+    {
+      "id": "rag2-en-noresult",
+      "surface": "rag",
+      "language": "en",
+      "search_language": "en",
+      "query": "goldfish",
+      "relevant": [],
+      "variant": "no_result",
+      "expect_no_result": true
+    },
+    {
+      "id": "rag2-en-noresult-uv",
+      "surface": "rag",
+      "language": "en",
+      "search_language": "en",
+      "query": "UV sterilizer",
+      "relevant": [],
+      "variant": "no_result",
+      "expect_no_result": true
+    },
+    {
+      "id": "rag2-mix-noresult",
+      "surface": "rag",
+      "language": "mixed",
+      "search_language": "fa",
+      "query": "قورباغه aquarium",
+      "relevant": [],
+      "variant": "no_result",
+      "expect_no_result": true,
+      "held_out": true
+    }
+  ]
+}
