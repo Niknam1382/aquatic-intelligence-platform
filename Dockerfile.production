@@ -19,6 +19,11 @@ COPY --from=ghcr.io/astral-sh/uv:0.13.17 /uv /usr/local/bin/uv
 WORKDIR /app
 COPY pyproject.toml uv.lock .python-version ./
 RUN uv sync --frozen --no-dev
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/* \
+    && rm -rf /usr/local/lib/python3.14/site-packages/pip /usr/local/lib/python3.14/site-packages/pip-*.dist-info /usr/local/lib/python3.14/ensurepip /usr/local/bin/pip* \
+    && rm -f /usr/local/bin/uv
 COPY . .
 COPY --from=assets /build/static/dist ./static/dist
 RUN useradd --create-home --uid 10001 appuser \

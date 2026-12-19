@@ -665,6 +665,7 @@ async function visitorFlowsAndViewportMatrix(browser) {
 }
 
 const browser = await chromium.launch({ executablePath, headless: true });
+const browserVersion = browser.version();
 try {
   await createViaAdmin(browser);
   await visitorFlowsAndViewportMatrix(browser);
@@ -677,6 +678,7 @@ try {
 const summary = {
   baseUrl,
   executablePath,
+  browserVersion,
   viewports,
   languages: languages.map((language) => language.code),
   workflow,

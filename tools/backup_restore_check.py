@@ -44,12 +44,15 @@ def _run(cmd: list[str], *, env: dict[str, str] | None = None) -> subprocess.Com
 def _psql(db: str, sql: str) -> str:
     user = os.environ.get("POSTGRES_USER", "aip")
     password = os.environ.get("POSTGRES_PASSWORD", "")
-    result = _run(
-        [
+    container = os.environ.get("AIP_BACKUP_PG_CONTAINER", "").strip()
+    if container:
+        cmd = ["docker", "exec", "-i", "-e", f"PGPASSWORD={password}", container, "psql", "-U", user, "-d", db, "-Atc", sql]
+    else:
+        cmd = [
             "docker", "compose", "exec", "-T", "-e", f"PGPASSWORD={password}",
             "postgres", "psql", "-U", user, "-d", db, "-Atc", sql,
         ]
-    )
+    result = _run(cmd)
     if result.returncode != 0:
         raise RuntimeError(result.stderr[:500])
     return result.stdout.strip()
@@ -155,8 +158,8 @@ def main() -> int:
         try:
             for db in dbs:
                 _psql("postgres", f'DROP DATABASE IF EXISTS "{db}" WITH (FORCE)')
-            _psql("postgres", f'CREATE DATABASE "{source}" OWNER aip')
-            _psql("postgres", f'CREATE DATABASE "{target}" OWNER aip')
+            _psql("postgres", f'CREATE DATABASE "{source}" OWNER {os.environ.get("POSTGRES_USER", "aip")}')
+            _psql("postgres", f'CREATE DATABASE "{target}" OWNER {os.environ.get("POSTGRES_USER", "aip")}')
             _manage(["migrate", "--noinput"], source, {"DJANGO_SETTINGS_MODULE": "config.settings.development"})
             seeded = _manage(
                 ["shell", "-c", SEED_CODE],

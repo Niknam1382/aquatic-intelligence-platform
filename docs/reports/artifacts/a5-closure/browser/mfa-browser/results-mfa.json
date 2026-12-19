@@ -1,0 +1,157 @@
+{
+  "baseUrl": "http://127.0.0.1:8032",
+  "executablePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "browserVersion": "159.0.8154.59",
+  "playwrightCoreVersion": "1.66.0",
+  "steps": [
+    {
+      "step": "staff login redirects unenrolled owner to MFA setup",
+      "ok": true,
+      "urlPath": "/fa/account/mfa/setup/"
+    },
+    {
+      "step": "direct /admin/ access before enrollment is redirected",
+      "ok": true
+    },
+    {
+      "step": "invalid TOTP code rejected (400)",
+      "ok": true
+    },
+    {
+      "step": "valid TOTP confirmed enrollment and issued 10 recovery codes",
+      "ok": true,
+      "count": 10
+    },
+    {
+      "step": "owner reaches /admin/ after MFA verification",
+      "ok": true
+    },
+    {
+      "step": "authorized owner reads /operations/status/ (200) with safe indicators",
+      "ok": true
+    },
+    {
+      "step": "admin and operations pages fit at 320/390/768/1440",
+      "ok": true,
+      "cases": 8
+    },
+    {
+      "step": "direct protected admin URL requires MFA verification",
+      "ok": true
+    },
+    {
+      "step": "expired TOTP code rejected",
+      "ok": true
+    },
+    {
+      "step": "replayed TOTP code rejected",
+      "ok": true,
+      "enrollStep": 59921247
+    },
+    {
+      "step": "valid TOTP verifies session and lands on admin",
+      "ok": true
+    },
+    {
+      "step": "recovery code accepted once",
+      "ok": true
+    },
+    {
+      "step": "recovery codes regenerated (10 new codes; old invalidated)",
+      "ok": true
+    },
+    {
+      "step": "duplicate recovery code rejected",
+      "ok": true
+    },
+    {
+      "step": "unenrolled staff blocked from administration; editor dashboard 403",
+      "ok": true
+    },
+    {
+      "step": "customer routes work and privileged routes return 403/redirect",
+      "ok": true
+    },
+    {
+      "step": "anonymous dashboard 403; readyz exposes safe indicators only",
+      "ok": true,
+      "readyStatus": 200
+    },
+    {
+      "step": "logout invalidates verified session",
+      "ok": true
+    }
+  ],
+  "viewports": [
+    {
+      "page": "admin-index",
+      "width": 320,
+      "overflow": 0,
+      "dir": "rtl",
+      "lang": "fa",
+      "ok": true
+    },
+    {
+      "page": "operations-status",
+      "width": 320,
+      "overflow": 0,
+      "dir": "rtl",
+      "lang": "fa",
+      "screenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\mfa-browser\\operations-status-320.png",
+      "ok": true
+    },
+    {
+      "page": "admin-index",
+      "width": 390,
+      "overflow": 0,
+      "dir": "rtl",
+      "lang": "fa",
+      "ok": true
+    },
+    {
+      "page": "operations-status",
+      "width": 390,
+      "overflow": 0,
+      "dir": "rtl",
+      "lang": "fa",
+      "screenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\mfa-browser\\operations-status-390.png",
+      "ok": true
+    },
+    {
+      "page": "admin-index",
+      "width": 768,
+      "overflow": 0,
+      "dir": "rtl",
+      "lang": "fa",
+      "ok": true
+    },
+    {
+      "page": "operations-status",
+      "width": 768,
+      "overflow": 0,
+      "dir": "rtl",
+      "lang": "fa",
+      "screenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\mfa-browser\\operations-status-768.png",
+      "ok": true
+    },
+    {
+      "page": "admin-index",
+      "width": 1440,
+      "overflow": 0,
+      "dir": "rtl",
+      "lang": "fa",
+      "ok": true
+    },
+    {
+      "page": "operations-status",
+      "width": 1440,
+      "overflow": 0,
+      "dir": "rtl",
+      "lang": "fa",
+      "screenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\mfa-browser\\operations-status-1440.png",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "passed": true
+}

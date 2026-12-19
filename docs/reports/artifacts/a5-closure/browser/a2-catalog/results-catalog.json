@@ -1,0 +1,753 @@
+{
+  "baseUrl": "http://127.0.0.1:8031",
+  "executablePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "browserVersion": "159.0.8154.59",
+  "viewports": [
+    320,
+    360,
+    375,
+    390,
+    430,
+    768,
+    1024,
+    1280,
+    1440
+  ],
+  "languages": [
+    "fa",
+    "en"
+  ],
+  "workflow": [
+    {
+      "step": "staff login",
+      "ok": true
+    },
+    {
+      "step": "staff creates product type",
+      "ok": true
+    },
+    {
+      "step": "staff creates category",
+      "ok": true
+    },
+    {
+      "step": "staff creates dynamic attribute definition",
+      "ok": true
+    },
+    {
+      "step": "attribute definition bound to category product type",
+      "ok": true
+    },
+    {
+      "step": "staff creates product with fa/en content",
+      "ok": true
+    },
+    {
+      "step": "publication fails when required attribute is missing",
+      "ok": true,
+      "productId": "1"
+    },
+    {
+      "step": "staff provides required attribute value",
+      "ok": true
+    },
+    {
+      "step": "staff uploads and orders product image",
+      "ok": true
+    },
+    {
+      "step": "publication succeeds when product is valid",
+      "ok": true
+    },
+    {
+      "step": "editor without publish/archive/attribute permission is blocked",
+      "ok": true,
+      "attrAddStatus": 403
+    },
+    {
+      "step": "non-staff customer cannot enter admin",
+      "ok": true
+    },
+    {
+      "step": "language switching shows the correct translation",
+      "ok": true
+    }
+  ],
+  "results": [
+    {
+      "viewport": 320,
+      "language": "fa",
+      "dir": "rtl",
+      "categoryStatus": 200,
+      "productStatus": 200,
+      "categoryStructure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/fa/catalog/category/browser-category/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "productStructure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/fa/catalog/product/browser-shrimp/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "categoryOverflow": {
+        "innerWidth": 320,
+        "docScrollWidth": 320,
+        "bodyScrollWidth": 320
+      },
+      "productOverflow": {
+        "innerWidth": 320,
+        "docScrollWidth": 320,
+        "bodyScrollWidth": 320
+      },
+      "categoryScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\fa-320-category.png",
+      "productScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\fa-320-product.png"
+    },
+    {
+      "viewport": 320,
+      "language": "en",
+      "dir": "ltr",
+      "categoryStatus": 200,
+      "productStatus": 200,
+      "categoryStructure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/en/catalog/category/browser-category/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "productStructure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/en/catalog/product/browser-shrimp/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "categoryOverflow": {
+        "innerWidth": 320,
+        "docScrollWidth": 320,
+        "bodyScrollWidth": 320
+      },
+      "productOverflow": {
+        "innerWidth": 320,
+        "docScrollWidth": 320,
+        "bodyScrollWidth": 320
+      },
+      "categoryScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\en-320-category.png",
+      "productScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\en-320-product.png"
+    },
+    {
+      "viewport": 360,
+      "language": "fa",
+      "dir": "rtl",
+      "categoryStatus": 200,
+      "productStatus": 200,
+      "categoryStructure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/fa/catalog/category/browser-category/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "productStructure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/fa/catalog/product/browser-shrimp/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "categoryOverflow": {
+        "innerWidth": 360,
+        "docScrollWidth": 360,
+        "bodyScrollWidth": 360
+      },
+      "productOverflow": {
+        "innerWidth": 360,
+        "docScrollWidth": 360,
+        "bodyScrollWidth": 360
+      },
+      "categoryScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\fa-360-category.png",
+      "productScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\fa-360-product.png"
+    },
+    {
+      "viewport": 360,
+      "language": "en",
+      "dir": "ltr",
+      "categoryStatus": 200,
+      "productStatus": 200,
+      "categoryStructure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/en/catalog/category/browser-category/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "productStructure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/en/catalog/product/browser-shrimp/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "categoryOverflow": {
+        "innerWidth": 360,
+        "docScrollWidth": 360,
+        "bodyScrollWidth": 360
+      },
+      "productOverflow": {
+        "innerWidth": 360,
+        "docScrollWidth": 360,
+        "bodyScrollWidth": 360
+      },
+      "categoryScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\en-360-category.png",
+      "productScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\en-360-product.png"
+    },
+    {
+      "viewport": 375,
+      "language": "fa",
+      "dir": "rtl",
+      "categoryStatus": 200,
+      "productStatus": 200,
+      "categoryStructure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/fa/catalog/category/browser-category/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "productStructure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/fa/catalog/product/browser-shrimp/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "categoryOverflow": {
+        "innerWidth": 375,
+        "docScrollWidth": 375,
+        "bodyScrollWidth": 375
+      },
+      "productOverflow": {
+        "innerWidth": 375,
+        "docScrollWidth": 375,
+        "bodyScrollWidth": 375
+      },
+      "categoryScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\fa-375-category.png",
+      "productScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\fa-375-product.png"
+    },
+    {
+      "viewport": 375,
+      "language": "en",
+      "dir": "ltr",
+      "categoryStatus": 200,
+      "productStatus": 200,
+      "categoryStructure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/en/catalog/category/browser-category/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "productStructure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/en/catalog/product/browser-shrimp/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "categoryOverflow": {
+        "innerWidth": 375,
+        "docScrollWidth": 375,
+        "bodyScrollWidth": 375
+      },
+      "productOverflow": {
+        "innerWidth": 375,
+        "docScrollWidth": 375,
+        "bodyScrollWidth": 375
+      },
+      "categoryScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\en-375-category.png",
+      "productScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\en-375-product.png"
+    },
+    {
+      "viewport": 390,
+      "language": "fa",
+      "dir": "rtl",
+      "categoryStatus": 200,
+      "productStatus": 200,
+      "categoryStructure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/fa/catalog/category/browser-category/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "productStructure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/fa/catalog/product/browser-shrimp/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "categoryOverflow": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      },
+      "productOverflow": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      },
+      "categoryScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\fa-390-category.png",
+      "productScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\fa-390-product.png"
+    },
+    {
+      "viewport": 390,
+      "language": "en",
+      "dir": "ltr",
+      "categoryStatus": 200,
+      "productStatus": 200,
+      "categoryStructure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/en/catalog/category/browser-category/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "productStructure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/en/catalog/product/browser-shrimp/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "categoryOverflow": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      },
+      "productOverflow": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      },
+      "categoryScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\en-390-category.png",
+      "productScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\en-390-product.png"
+    },
+    {
+      "viewport": 430,
+      "language": "fa",
+      "dir": "rtl",
+      "categoryStatus": 200,
+      "productStatus": 200,
+      "categoryStructure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/fa/catalog/category/browser-category/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "productStructure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/fa/catalog/product/browser-shrimp/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "categoryOverflow": {
+        "innerWidth": 430,
+        "docScrollWidth": 430,
+        "bodyScrollWidth": 430
+      },
+      "productOverflow": {
+        "innerWidth": 430,
+        "docScrollWidth": 430,
+        "bodyScrollWidth": 430
+      },
+      "categoryScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\fa-430-category.png",
+      "productScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\fa-430-product.png"
+    },
+    {
+      "viewport": 430,
+      "language": "en",
+      "dir": "ltr",
+      "categoryStatus": 200,
+      "productStatus": 200,
+      "categoryStructure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/en/catalog/category/browser-category/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "productStructure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/en/catalog/product/browser-shrimp/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "categoryOverflow": {
+        "innerWidth": 430,
+        "docScrollWidth": 430,
+        "bodyScrollWidth": 430
+      },
+      "productOverflow": {
+        "innerWidth": 430,
+        "docScrollWidth": 430,
+        "bodyScrollWidth": 430
+      },
+      "categoryScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\en-430-category.png",
+      "productScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\en-430-product.png"
+    },
+    {
+      "viewport": 768,
+      "language": "fa",
+      "dir": "rtl",
+      "categoryStatus": 200,
+      "productStatus": 200,
+      "categoryStructure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/fa/catalog/category/browser-category/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "productStructure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/fa/catalog/product/browser-shrimp/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "categoryOverflow": {
+        "innerWidth": 768,
+        "docScrollWidth": 768,
+        "bodyScrollWidth": 768
+      },
+      "productOverflow": {
+        "innerWidth": 768,
+        "docScrollWidth": 768,
+        "bodyScrollWidth": 768
+      },
+      "categoryScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\fa-768-category.png",
+      "productScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\fa-768-product.png"
+    },
+    {
+      "viewport": 768,
+      "language": "en",
+      "dir": "ltr",
+      "categoryStatus": 200,
+      "productStatus": 200,
+      "categoryStructure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/en/catalog/category/browser-category/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "productStructure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/en/catalog/product/browser-shrimp/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "categoryOverflow": {
+        "innerWidth": 768,
+        "docScrollWidth": 768,
+        "bodyScrollWidth": 768
+      },
+      "productOverflow": {
+        "innerWidth": 768,
+        "docScrollWidth": 768,
+        "bodyScrollWidth": 768
+      },
+      "categoryScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\en-768-category.png",
+      "productScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\en-768-product.png"
+    },
+    {
+      "viewport": 1024,
+      "language": "fa",
+      "dir": "rtl",
+      "categoryStatus": 200,
+      "productStatus": 200,
+      "categoryStructure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/fa/catalog/category/browser-category/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "productStructure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/fa/catalog/product/browser-shrimp/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "categoryOverflow": {
+        "innerWidth": 1024,
+        "docScrollWidth": 1024,
+        "bodyScrollWidth": 1024
+      },
+      "productOverflow": {
+        "innerWidth": 1024,
+        "docScrollWidth": 1024,
+        "bodyScrollWidth": 1024
+      },
+      "categoryScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\fa-1024-category.png",
+      "productScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\fa-1024-product.png"
+    },
+    {
+      "viewport": 1024,
+      "language": "en",
+      "dir": "ltr",
+      "categoryStatus": 200,
+      "productStatus": 200,
+      "categoryStructure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/en/catalog/category/browser-category/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "productStructure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/en/catalog/product/browser-shrimp/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "categoryOverflow": {
+        "innerWidth": 1024,
+        "docScrollWidth": 1024,
+        "bodyScrollWidth": 1024
+      },
+      "productOverflow": {
+        "innerWidth": 1024,
+        "docScrollWidth": 1024,
+        "bodyScrollWidth": 1024
+      },
+      "categoryScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\en-1024-category.png",
+      "productScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\en-1024-product.png"
+    },
+    {
+      "viewport": 1280,
+      "language": "fa",
+      "dir": "rtl",
+      "categoryStatus": 200,
+      "productStatus": 200,
+      "categoryStructure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/fa/catalog/category/browser-category/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "productStructure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/fa/catalog/product/browser-shrimp/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "categoryOverflow": {
+        "innerWidth": 1280,
+        "docScrollWidth": 1280,
+        "bodyScrollWidth": 1280
+      },
+      "productOverflow": {
+        "innerWidth": 1280,
+        "docScrollWidth": 1280,
+        "bodyScrollWidth": 1280
+      },
+      "categoryScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\fa-1280-category.png",
+      "productScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\fa-1280-product.png"
+    },
+    {
+      "viewport": 1280,
+      "language": "en",
+      "dir": "ltr",
+      "categoryStatus": 200,
+      "productStatus": 200,
+      "categoryStructure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/en/catalog/category/browser-category/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "productStructure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/en/catalog/product/browser-shrimp/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "categoryOverflow": {
+        "innerWidth": 1280,
+        "docScrollWidth": 1280,
+        "bodyScrollWidth": 1280
+      },
+      "productOverflow": {
+        "innerWidth": 1280,
+        "docScrollWidth": 1280,
+        "bodyScrollWidth": 1280
+      },
+      "categoryScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\en-1280-category.png",
+      "productScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\en-1280-product.png"
+    },
+    {
+      "viewport": 1440,
+      "language": "fa",
+      "dir": "rtl",
+      "categoryStatus": 200,
+      "productStatus": 200,
+      "categoryStructure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/fa/catalog/category/browser-category/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "productStructure": {
+        "lang": "fa",
+        "dir": "rtl",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/fa/catalog/product/browser-shrimp/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "categoryOverflow": {
+        "innerWidth": 1440,
+        "docScrollWidth": 1440,
+        "bodyScrollWidth": 1440
+      },
+      "productOverflow": {
+        "innerWidth": 1440,
+        "docScrollWidth": 1440,
+        "bodyScrollWidth": 1440
+      },
+      "categoryScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\fa-1440-category.png",
+      "productScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\fa-1440-product.png"
+    },
+    {
+      "viewport": 1440,
+      "language": "en",
+      "dir": "ltr",
+      "categoryStatus": 200,
+      "productStatus": 200,
+      "categoryStructure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/en/catalog/category/browser-category/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "productStructure": {
+        "lang": "en",
+        "dir": "ltr",
+        "h1Count": 1,
+        "robots": "index, follow",
+        "canonical": "http://127.0.0.1:8031/en/catalog/product/browser-shrimp/",
+        "imagesWithoutAlt": 0,
+        "smallControls": []
+      },
+      "categoryOverflow": {
+        "innerWidth": 1440,
+        "docScrollWidth": 1440,
+        "bodyScrollWidth": 1440
+      },
+      "productOverflow": {
+        "innerWidth": 1440,
+        "docScrollWidth": 1440,
+        "bodyScrollWidth": 1440
+      },
+      "categoryScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\en-1440-category.png",
+      "productScreenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a2-catalog\\en-1440-product.png"
+    },
+    {
+      "mode": "reduced-motion",
+      "viewport": 390,
+      "matches": true,
+      "transitionDuration": "1e-06s",
+      "animationDuration": "1e-06s"
+    }
+  ],
+  "failures": [],
+  "passed": true
+}

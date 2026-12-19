@@ -89,6 +89,7 @@ function currentStep() {
 }
 
 const browser = await chromium.launch({ executablePath, headless: true });
+const browserVersion = browser.version();
 let secret = "";
 let recoveryCodes = [];
 try {
@@ -399,6 +400,7 @@ try {
 const summary = {
   baseUrl,
   executablePath,
+  browserVersion,
   playwrightCoreVersion: JSON.parse(readFileSync("node_modules/playwright-core/package.json", "utf-8")).version,
   steps,
   viewports: viewportResults,

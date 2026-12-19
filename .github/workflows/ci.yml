@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "phase/**"]
   pull_request:
   workflow_dispatch:
 
@@ -96,7 +96,7 @@ jobs:
         run: uv run python tools/scan_secrets.py
 
       - name: Ruff
-        run: uv run ruff check apps config tests tools/compile_messages.py tools/scan_secrets.py tools/seed_inventory_e2e.py tools/inventory_migration_seed.py tools/seed_commerce_e2e.py tools/commerce_migration_seed.py tools/validate_docs_a4.py tools/backup_restore.py tools/backup_restore_check.py tools/db_roles_check.py tools/load_test.py
+        run: uv run ruff check apps config tests tools/compile_messages.py tools/scan_secrets.py tools/seed_inventory_e2e.py tools/inventory_migration_seed.py tools/seed_commerce_e2e.py tools/commerce_migration_seed.py tools/validate_docs_a4.py tools/backup_restore.py tools/backup_restore_check.py tools/db_roles_check.py tools/load_test.py tools/pg_outage_check.py tools/staging_load_check.py
 
       - name: MyPy
         run: uv run mypy apps config
@@ -157,7 +157,7 @@ jobs:
         run: npm audit --audit-level=high
 
   catalog-browser:
-    name: Catalog browser workflow (advisory CI configuration)
+    name: Catalog browser workflow
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -269,6 +269,9 @@ jobs:
       - name: Run commerce customer and staff browser workflow
         run: node tools/commerce_browser_check.mjs --base-url http://127.0.0.1:8010 --out-dir docs/reports/artifacts/a4-browser-ci --seed-file a4-e2e-seed.json
 
+      - name: Run accessibility checks (axe-core, WCAG A/AA)
+        run: node tools/a11y_check.mjs --base-url http://127.0.0.1:8010 --out-dir docs/reports/artifacts/a5-browser-ci/a11y --paths "/fa/,/en/,/fa/catalog/,/fa/cart/,/fa/account/login/"
+
       - name: Upload browser artifacts
         if: always()
         uses: actions/upload-artifact@v4
@@ -278,10 +281,11 @@ jobs:
             docs/reports/artifacts/a2-browser-ci
             docs/reports/artifacts/a3-browser-ci
             docs/reports/artifacts/a4-browser-ci
+            docs/reports/artifacts/a5-browser-ci/a11y
           if-no-files-found: warn
 
   mfa-browser:
-    name: MFA and operations browser workflow (advisory CI configuration)
+    name: MFA and operations browser workflow
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -389,4 +393,31 @@ jobs:
         with:
           name: mfa-browser-results
           path: docs/reports/artifacts/a5-browser-ci/mfa
+          if-no-files-found: warn
+
+  container-security:
+    name: Container build, vulnerability scan, and SBOM
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build production image
+        run: docker build -f Dockerfile.production -t "aip-ci:${GITHUB_SHA}" .
+
+      - name: Scan image and generate SBOM (Trivy)
+        run: |
+          mkdir -p docs/reports/artifacts/a5-ci "${RUNNER_TEMP}/trivy-cache"
+          docker run --rm             -v "${RUNNER_TEMP}/trivy-cache:/root/.cache/trivy"             -v "${PWD}/docs/reports/artifacts/a5-ci:/out"             -v /var/run/docker.sock:/var/run/docker.sock             aquasec/trivy:0.58.2 image --format json --output /out/trivy-image-scan.json "aip-ci:${GITHUB_SHA}"
+          docker run --rm             -v "${RUNNER_TEMP}/trivy-cache:/root/.cache/trivy"             -v "${PWD}/docs/reports/artifacts/a5-ci:/out"             -v /var/run/docker.sock:/var/run/docker.sock             aquasec/trivy:0.58.2 image --format cyclonedx --output /out/sbom-cyclonedx.json "aip-ci:${GITHUB_SHA}"
+          docker run --rm             -v "${RUNNER_TEMP}/trivy-cache:/root/.cache/trivy"             -v /var/run/docker.sock:/var/run/docker.sock             aquasec/trivy:0.58.2 image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --no-progress "aip-ci:${GITHUB_SHA}"
+
+      - name: Upload scan artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: container-security-results
+          path: docs/reports/artifacts/a5-ci
           if-no-files-found: warn

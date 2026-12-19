@@ -1,0 +1,76 @@
+{
+  "baseUrl": "http://127.0.0.1:8031",
+  "executablePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "browserVersion": "159.0.8154.59",
+  "mode": "english-disabled",
+  "viewports": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "results": [
+    {
+      "mode": "english-disabled",
+      "viewport": 320,
+      "enStatus": 404,
+      "enFragmentStatus": 404,
+      "faStatus": 200,
+      "englishLinkCount": 0,
+      "overflow": {
+        "innerWidth": 320,
+        "docScrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "docClientWidth": 320
+      },
+      "screenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a1-shell-english-disabled\\english-disabled-320.png"
+    },
+    {
+      "mode": "english-disabled",
+      "viewport": 390,
+      "enStatus": 404,
+      "enFragmentStatus": 404,
+      "faStatus": 200,
+      "englishLinkCount": 0,
+      "overflow": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "docClientWidth": 390
+      },
+      "screenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a1-shell-english-disabled\\english-disabled-390.png"
+    },
+    {
+      "mode": "english-disabled",
+      "viewport": 768,
+      "enStatus": 404,
+      "enFragmentStatus": 404,
+      "faStatus": 200,
+      "englishLinkCount": 0,
+      "overflow": {
+        "innerWidth": 768,
+        "docScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "docClientWidth": 768
+      },
+      "screenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a1-shell-english-disabled\\english-disabled-768.png"
+    },
+    {
+      "mode": "english-disabled",
+      "viewport": 1440,
+      "enStatus": 404,
+      "enFragmentStatus": 404,
+      "faStatus": 200,
+      "englishLinkCount": 0,
+      "overflow": {
+        "innerWidth": 1440,
+        "docScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "docClientWidth": 1440
+      },
+      "screenshot": "docs\\reports\\artifacts\\a5-closure\\browser\\a1-shell-english-disabled\\english-disabled-1440.png"
+    }
+  ],
+  "failures": [],
+  "passed": true
+}

@@ -101,13 +101,20 @@ def _fernet() -> Fernet:
 
 
 def _docker_postgres(args: list[str], *, input_bytes: bytes | None = None) -> subprocess.CompletedProcess[bytes]:
-    compose = ["docker", "compose", "exec", "-T"]
+    container = os.environ.get("AIP_BACKUP_PG_CONTAINER", "").strip()
     password = os.environ.get("POSTGRES_PASSWORD", "")
-    if password:
-        compose += ["-e", f"PGPASSWORD={password}"]
-    compose += ["postgres", *args]
+    if container:
+        cmd = ["docker", "exec", "-i"]
+        if password:
+            cmd += ["-e", f"PGPASSWORD={password}"]
+        cmd += [container, *args]
+    else:
+        cmd = ["docker", "compose", "exec", "-T"]
+        if password:
+            cmd += ["-e", f"PGPASSWORD={password}"]
+        cmd += ["postgres", *args]
     return subprocess.run(
-        compose,
+        cmd,
         input=input_bytes,
         capture_output=True,
         cwd=ROOT,
@@ -144,7 +151,7 @@ def backup(out_dir: Path, *, label: str = "aip", media_dir: Path | None = None) 
     port = int(_env("POSTGRES_PORT", "55432"))
     if host not in {"127.0.0.1", "localhost", "postgres"}:
         raise RuntimeError("Backup tool only supports the approved local/Compose PostgreSQL endpoint.")
-    if port not in {5432, 55432}:
+    if port not in {5432, 55432, 55433}:
         raise RuntimeError("Unexpected PostgreSQL port.")
     db_name = _env("POSTGRES_DB", "aip")
     db_user = _env("POSTGRES_USER", "aip")

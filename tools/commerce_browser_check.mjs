@@ -143,6 +143,7 @@ async function stockCell(page, productId, columnIndex) {
 }
 
 const browser = await chromium.launch({ executablePath, headless: true });
+const browserVersion = browser.version();
 const languageOrders = {};
 try {
   // ------------------------------------------------------------ Main flows

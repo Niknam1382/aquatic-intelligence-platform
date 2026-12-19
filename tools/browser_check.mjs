@@ -304,6 +304,7 @@ async function runEnglishDisabled(browser) {
 }
 
 const browser = await chromium.launch({ executablePath, headless: true });
+const browserVersion = browser.version();
 try {
   if (englishDisabled) {
     await runEnglishDisabled(browser);
@@ -317,6 +318,7 @@ try {
 const summary = {
   baseUrl,
   executablePath,
+  browserVersion,
   mode: englishDisabled ? "english-disabled" : "normal",
   viewports,
   results,

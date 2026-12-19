@@ -78,6 +78,7 @@ function attachDiagnostics(page) {
 }
 
 const browser = await chromium.launch({ executablePath, headless: true });
+const browserVersion = browser.version();
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   const page = await context.newPage();

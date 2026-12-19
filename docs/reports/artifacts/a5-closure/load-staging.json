@@ -1,0 +1,280 @@
+{
+  "procedure": "tools/staging_load_check.py (GET-only, seeded staging stack, loopback only)",
+  "base_url": "http://127.0.0.1:8090",
+  "paths": [
+    "/fa/",
+    "/en/",
+    "/fa/catalog/",
+    "/fa/catalog/?q=shrimp",
+    "/fa/catalog/category/shrimp-category/",
+    "/fa/catalog/product/shrimp-neocaridina-1/",
+    "/fa/cart/",
+    "/static/dist/app.css",
+    "/healthz",
+    "/readyz"
+  ],
+  "requests_per_level": 80,
+  "levels": [
+    1,
+    4,
+    8,
+    16
+  ],
+  "results": [
+    {
+      "concurrency": 1,
+      "requests": 80,
+      "duration_seconds": 2.043,
+      "throughput_rps": 39.17,
+      "latency_ms_mean": 25.5,
+      "latency_ms_p50": 22.78,
+      "latency_ms_p95": 47.11,
+      "latency_ms_p99": 52.22,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "statuses": [
+        200
+      ]
+    },
+    {
+      "concurrency": 4,
+      "requests": 80,
+      "duration_seconds": 0.635,
+      "throughput_rps": 125.99,
+      "latency_ms_mean": 31.25,
+      "latency_ms_p50": 28.57,
+      "latency_ms_p95": 57.05,
+      "latency_ms_p99": 67.15,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "statuses": [
+        200
+      ]
+    },
+    {
+      "concurrency": 8,
+      "requests": 80,
+      "duration_seconds": 0.825,
+      "throughput_rps": 97.02,
+      "latency_ms_mean": 78.86,
+      "latency_ms_p50": 77.91,
+      "latency_ms_p95": 151.22,
+      "latency_ms_p99": 184.4,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "statuses": [
+        200
+      ]
+    },
+    {
+      "concurrency": 16,
+      "requests": 80,
+      "duration_seconds": 0.669,
+      "throughput_rps": 119.54,
+      "latency_ms_mean": 122.62,
+      "latency_ms_p50": 113.0,
+      "latency_ms_p95": 215.13,
+      "latency_ms_p99": 258.82,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "statuses": [
+        200
+      ]
+    }
+  ],
+  "readyz_before": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "checks": {
+        "database": "ok",
+        "cache": "ok",
+        "worker": "ok",
+        "scheduler": "ok"
+      },
+      "capabilities": {
+        "web": "ok",
+        "asynchronous": "ok"
+      },
+      "operations": {
+        "outbox_pending": 0,
+        "outbox_processing": 0,
+        "outbox_dead_letter": 12,
+        "outbox_oldest_pending_age_seconds": 0,
+        "inventory_active_reservations": 0,
+        "inventory_expired_still_active": 0,
+        "inventory_open_shortfalls": 0,
+        "inventory_stale_allocations": 0,
+        "payments_unknown_attempts": 0,
+        "payments_amount_mismatch_attempts": 0,
+        "payments_open_reconciliation_issues": 0,
+        "orders_captured_awaiting_commit": 0
+      }
+    }
+  },
+  "readyz_after": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "checks": {
+        "database": "ok",
+        "cache": "ok",
+        "worker": "ok",
+        "scheduler": "ok"
+      },
+      "capabilities": {
+        "web": "ok",
+        "asynchronous": "ok"
+      },
+      "operations": {
+        "outbox_pending": 0,
+        "outbox_processing": 0,
+        "outbox_dead_letter": 12,
+        "outbox_oldest_pending_age_seconds": 0,
+        "inventory_active_reservations": 0,
+        "inventory_expired_still_active": 0,
+        "inventory_open_shortfalls": 0,
+        "inventory_stale_allocations": 0,
+        "payments_unknown_attempts": 0,
+        "payments_amount_mismatch_attempts": 0,
+        "payments_open_reconciliation_issues": 0,
+        "orders_captured_awaiting_commit": 0
+      }
+    }
+  },
+  "postgres_before": {
+    "connections_total": 3,
+    "connections_active": 1,
+    "connections_idle": 2,
+    "max_connections": 100,
+    "lock_waits": 0,
+    "longest_transaction_seconds": 0.0
+  },
+  "postgres_after": {
+    "connections_total": 5,
+    "connections_active": 1,
+    "connections_idle": 4,
+    "max_connections": 100,
+    "lock_waits": 0,
+    "longest_transaction_seconds": 0.0
+  },
+  "container_stats_samples": [
+    [
+      {
+        "container": "aip_a5_staging-web-1",
+        "cpu_percent": "0.03%",
+        "memory_usage": "159.8MiB / 7.622GiB",
+        "memory_percent": "2.05%"
+      },
+      {
+        "container": "aip_a5_staging-worker-1",
+        "cpu_percent": "0.81%",
+        "memory_usage": "120.9MiB / 7.622GiB",
+        "memory_percent": "1.55%"
+      },
+      {
+        "container": "aip_a5_staging-postgres-1",
+        "cpu_percent": "0.59%",
+        "memory_usage": "42.4MiB / 7.622GiB",
+        "memory_percent": "0.54%"
+      },
+      {
+        "container": "aip_a5_staging-redis-1",
+        "cpu_percent": "0.44%",
+        "memory_usage": "6.34MiB / 7.622GiB",
+        "memory_percent": "0.08%"
+      }
+    ],
+    [
+      {
+        "container": "aip_a5_staging-web-1",
+        "cpu_percent": "0.02%",
+        "memory_usage": "160.7MiB / 7.622GiB",
+        "memory_percent": "2.06%"
+      },
+      {
+        "container": "aip_a5_staging-worker-1",
+        "cpu_percent": "24.12%",
+        "memory_usage": "170.5MiB / 7.622GiB",
+        "memory_percent": "2.18%"
+      },
+      {
+        "container": "aip_a5_staging-postgres-1",
+        "cpu_percent": "0.00%",
+        "memory_usage": "46.16MiB / 7.622GiB",
+        "memory_percent": "0.59%"
+      },
+      {
+        "container": "aip_a5_staging-redis-1",
+        "cpu_percent": "0.37%",
+        "memory_usage": "6.348MiB / 7.622GiB",
+        "memory_percent": "0.08%"
+      }
+    ],
+    [
+      {
+        "container": "aip_a5_staging-web-1",
+        "cpu_percent": "0.03%",
+        "memory_usage": "161.1MiB / 7.622GiB",
+        "memory_percent": "2.06%"
+      },
+      {
+        "container": "aip_a5_staging-worker-1",
+        "cpu_percent": "12.63%",
+        "memory_usage": "120.9MiB / 7.622GiB",
+        "memory_percent": "1.55%"
+      },
+      {
+        "container": "aip_a5_staging-postgres-1",
+        "cpu_percent": "2.87%",
+        "memory_usage": "46.19MiB / 7.622GiB",
+        "memory_percent": "0.59%"
+      },
+      {
+        "container": "aip_a5_staging-redis-1",
+        "cpu_percent": "0.43%",
+        "memory_usage": "6.098MiB / 7.622GiB",
+        "memory_percent": "0.08%"
+      }
+    ],
+    [
+      {
+        "container": "aip_a5_staging-web-1",
+        "cpu_percent": "0.03%",
+        "memory_usage": "161.2MiB / 7.622GiB",
+        "memory_percent": "2.06%"
+      },
+      {
+        "container": "aip_a5_staging-worker-1",
+        "cpu_percent": "0.16%",
+        "memory_usage": "120.9MiB / 7.622GiB",
+        "memory_percent": "1.55%"
+      },
+      {
+        "container": "aip_a5_staging-postgres-1",
+        "cpu_percent": "0.65%",
+        "memory_usage": "46.17MiB / 7.622GiB",
+        "memory_percent": "0.59%"
+      },
+      {
+        "container": "aip_a5_staging-redis-1",
+        "cpu_percent": "0.42%",
+        "memory_usage": "6.355MiB / 7.622GiB",
+        "memory_percent": "0.08%"
+      }
+    ]
+  ],
+  "outbox_counts_before": {
+    "dead_letter": 12,
+    "processed": 14
+  },
+  "outbox_counts_after": {
+    "dead_letter": 12,
+    "processed": 14
+  },
+  "timestamp": "2026-12-18T23:26:08Z",
+  "limitations": [
+    "Staging commerce gates (checkout and test payment adapter) are intentionally closed by policy; write flows are verified in the E2E profile.",
+    "No approved SLO exists; values are measured samples on one local host, not capacity guarantees."
+  ]
+}
