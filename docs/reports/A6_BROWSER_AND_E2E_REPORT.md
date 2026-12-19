@@ -41,3 +41,17 @@ Local browser execution of the new A6 script could not run because the host Dock
 - Viewport checks simulate widths; they are not physical-device testing.
 - Browser evidence artifacts are uploaded by CI as `browser-results` (includes `docs/reports/artifacts/a6-browser-ci/results-a6.json` and screenshots). Downloaded artifacts are not committed because the CI artifact requires authenticated download and screenshots are gitignored (`docs/reports/artifacts/**/*.png`).
 - Two A6 browser checks failed in the earlier run `50488875945` (seed ranges overlapped so result was `compatible`; fake AI adapter disabled and chunks not indexed). Fixed in `d076e6e` (disjoint seed ranges, direct RAG indexing in seed, `AIP_AI_FAKE_ADAPTER_ENABLED=true` only for the CI browser job) and passed in run `50490174269`.
+
+## 6. Final acceptance continuation (2026-12-19)
+
+- Expanded `tools/a6_browser_check.mjs` from 6 to **12 workflow steps** while keeping 36 viewport cases (6 public pages × 2 languages × 3 widths). Added authenticated owner flows:
+  1. Real owner login through `/fa/account/login/`.
+  2. Species management lifecycle (`/fa/manage/species/`): create draft, save fa/en translations, water range, reference, submit for review, approve review, publish; open public detail and verify Persian search finds it.
+  3. Knowledge management lifecycle (`/fa/manage/knowledge/`): create draft, add source, submit, approve review, publish; open public detail and verify Persian search finds it.
+  4. Aquarium owner workflow (`/fa/aquariums/new/`): create profile, add seeded species, add equipment, add water parameter log, save plan snapshot, verify latest saved plan, delete profile.
+  5. Growth dashboard (`/fa/growth/`): run deterministic audit, approve a suggestion when present (verify Apply action appears), open learning assistant topic and verify five explanation parts.
+  6. AI configuration (`/fa/manage/ai/`): verify write-only key field stays empty and save `aquatic_expert` workflow configuration.
+- Local acceptance run on final search/container code: Windows Edge `159.0.4402.55` via `playwright-core`, real Django development settings + disposable PostgreSQL and Redis containers on `127.0.0.1:8016`. Result: **passed: true**, 12 workflow steps, 36 viewport cases, failures `[]`, consoleErrors `[]`, pageErrors `[]`, failedRequests `[]`, badResponses `[]`. Result artifact: `docs/reports/artifacts/a6-acceptance/browser-results-a6.json`.
+- Real defect found and fixed by this browser run: `templates/aquariums/detail.html` crashed with HTTP 500 because a recommendation (`measure_parameter`) has `text_fa`/`text_en` but no `common_name`/`name`; chained `default` filter arguments raised `VariableDoesNotExist`. Template now branches on the actual keys, and the aquarium workflow passes.
+- Local accessibility check on final code: `tools/a11y_check.mjs`, 10 paths × 2 widths = 20 cases, axe-core `4.10.3`, Windows Edge `159.0.4402.55`, **passed: true**, failures `[]`. Artifact: `docs/reports/artifacts/a6-acceptance/a11y-results.json`.
+- Remote CI for this continuation commit is listed in `AUTONOMOUS_PROGRESS.md`.

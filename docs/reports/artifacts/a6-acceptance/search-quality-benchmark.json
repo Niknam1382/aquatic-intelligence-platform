@@ -1,0 +1,466 @@
+{
+  "corpus_version": 1,
+  "overall": {
+    "queries": 23,
+    "precision_at_5": 1.0,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 1.0,
+    "ndcg_at_5": 1.0
+  },
+  "by_surface": {
+    "catalog": {
+      "queries": 6,
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    "knowledge": {
+      "queries": 6,
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    "species": {
+      "queries": 6,
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    "rag": {
+      "queries": 5,
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    }
+  },
+  "by_language": {
+    "fa": {
+      "queries": 14,
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    "en": {
+      "queries": 9,
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    }
+  },
+  "queries": [
+    {
+      "id": "cat-fa-arabic-variants",
+      "surface": "catalog",
+      "language": "fa",
+      "query": "ميگو آبي",
+      "variant": "arabic_yeh_kaf",
+      "relevant": [
+        "blue-bolt"
+      ],
+      "ranked": [
+        "blue-bolt"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "cat-fa-freshwater",
+      "surface": "catalog",
+      "language": "fa",
+      "query": "آب شیرین",
+      "variant": "multi_token",
+      "relevant": [
+        "blue-bolt",
+        "red-cherry",
+        "betta-plakat"
+      ],
+      "ranked": [
+        "blue-bolt",
+        "betta-plakat",
+        "red-cherry"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "cat-fa-filter",
+      "surface": "catalog",
+      "language": "fa",
+      "query": "فیلتر",
+      "variant": "single_token",
+      "relevant": [
+        "canister-filter"
+      ],
+      "ranked": [
+        "canister-filter"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "cat-en-blue-shrimp",
+      "surface": "catalog",
+      "language": "en",
+      "query": "blue shrimp",
+      "variant": "multi_token",
+      "relevant": [
+        "blue-bolt"
+      ],
+      "ranked": [
+        "blue-bolt"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "cat-en-prefix",
+      "surface": "catalog",
+      "language": "en",
+      "query": "shrim",
+      "variant": "prefix",
+      "relevant": [
+        "blue-bolt",
+        "red-cherry"
+      ],
+      "ranked": [
+        "red-cherry",
+        "blue-bolt"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "cat-en-filter",
+      "surface": "catalog",
+      "language": "en",
+      "query": "aquarium filter",
+      "variant": "multi_token",
+      "relevant": [
+        "canister-filter"
+      ],
+      "ranked": [
+        "canister-filter"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "kn-fa-arabic-variant",
+      "surface": "knowledge",
+      "language": "fa",
+      "query": "ميگو دما",
+      "variant": "arabic_yeh_kaf",
+      "relevant": [
+        "water-guide"
+      ],
+      "ranked": [
+        "water-guide"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "kn-fa-zwnj",
+      "surface": "knowledge",
+      "language": "fa",
+      "query": "پوست‌اندازی",
+      "variant": "zwnj",
+      "relevant": [
+        "shrimp-molting"
+      ],
+      "ranked": [
+        "shrimp-molting"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "kn-fa-filter-bacteria",
+      "surface": "knowledge",
+      "language": "fa",
+      "query": "فیلتر باکتری",
+      "variant": "multi_token",
+      "relevant": [
+        "filter-care"
+      ],
+      "ranked": [
+        "filter-care"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "kn-fa-betta",
+      "surface": "knowledge",
+      "language": "fa",
+      "query": "بتا آب",
+      "variant": "multi_token",
+      "relevant": [
+        "betta-care"
+      ],
+      "ranked": [
+        "betta-care"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "kn-en-temperature",
+      "surface": "knowledge",
+      "language": "en",
+      "query": "water temperature",
+      "variant": "multi_token",
+      "relevant": [
+        "water-guide",
+        "betta-care"
+      ],
+      "ranked": [
+        "water-guide",
+        "betta-care"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "kn-en-molting",
+      "surface": "knowledge",
+      "language": "en",
+      "query": "molting calcium",
+      "variant": "multi_token",
+      "relevant": [
+        "shrimp-molting"
+      ],
+      "ranked": [
+        "shrimp-molting"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "sp-fa-arabic-variant",
+      "surface": "species",
+      "language": "fa",
+      "query": "ميگو",
+      "variant": "arabic_yeh_kaf",
+      "relevant": [
+        "neocaridina",
+        "caridina"
+      ],
+      "ranked": [
+        "caridina",
+        "neocaridina",
+        "nerite"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "sp-fa-diacritics",
+      "surface": "species",
+      "language": "fa",
+      "query": "مِیگو",
+      "variant": "diacritics",
+      "relevant": [
+        "neocaridina",
+        "caridina"
+      ],
+      "ranked": [
+        "caridina",
+        "neocaridina",
+        "nerite"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "sp-fa-freshwater",
+      "surface": "species",
+      "language": "fa",
+      "query": "آب شيرين",
+      "variant": "arabic_yeh_kaf",
+      "relevant": [
+        "neocaridina"
+      ],
+      "ranked": [
+        "neocaridina"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "sp-fa-snail",
+      "surface": "species",
+      "language": "fa",
+      "query": "حلزون",
+      "variant": "single_token",
+      "relevant": [
+        "nerite"
+      ],
+      "ranked": [
+        "nerite"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "sp-en-shrimp-prefix",
+      "surface": "species",
+      "language": "en",
+      "query": "shrim",
+      "variant": "prefix",
+      "relevant": [
+        "neocaridina",
+        "caridina"
+      ],
+      "ranked": [
+        "caridina",
+        "neocaridina",
+        "nerite"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "sp-en-nerite",
+      "surface": "species",
+      "language": "en",
+      "query": "nerite snail",
+      "variant": "multi_token",
+      "relevant": [
+        "nerite"
+      ],
+      "ranked": [
+        "nerite"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "rag-fa-arabic-variant",
+      "surface": "rag",
+      "language": "fa",
+      "query": "ميگو دما",
+      "variant": "arabic_yeh_kaf",
+      "relevant": [
+        "rag-water-fa"
+      ],
+      "ranked": [
+        "rag-water-fa"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "rag-fa-persian-digits",
+      "surface": "rag",
+      "language": "fa",
+      "query": "۲۰ درجه",
+      "variant": "persian_digits",
+      "relevant": [
+        "rag-water-fa"
+      ],
+      "ranked": [
+        "rag-water-fa"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "rag-fa-filter",
+      "surface": "rag",
+      "language": "fa",
+      "query": "فيلتر باکتري",
+      "variant": "arabic_yeh_kaf",
+      "relevant": [
+        "rag-filter-fa"
+      ],
+      "ranked": [
+        "rag-filter-fa"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "rag-en-shrimp-prefix",
+      "surface": "rag",
+      "language": "en",
+      "query": "shrim temperature",
+      "variant": "prefix",
+      "relevant": [
+        "rag-shrimp-en"
+      ],
+      "ranked": [
+        "rag-shrimp-en"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "id": "rag-en-filter",
+      "surface": "rag",
+      "language": "en",
+      "query": "filter bacteria",
+      "variant": "multi_token",
+      "relevant": [
+        "rag-filter-en"
+      ],
+      "ranked": [
+        "rag-filter-en"
+      ],
+      "precision_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    }
+  ]
+}

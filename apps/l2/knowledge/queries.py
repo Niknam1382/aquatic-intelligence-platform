@@ -5,10 +5,10 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
-from django.db.models import QuerySet
+from django.db.models import BooleanField, FloatField, OuterRef, QuerySet, Subquery
 from django.db.models.expressions import RawSQL
 
-from apps.l0.core.search import build_or_prefix_query
+from apps.l0.core.search import build_and_prefix_query, build_or_prefix_query, normalize_text
 from apps.l2.knowledge.models import (
     KnowledgeArticle,
     KnowledgeArticleTranslation,
@@ -53,17 +53,44 @@ def list_public_articles(
     if domain_code:
         qs = qs.filter(domain__code=domain_code, domain__is_active=True)
     text = (query or "").strip()[:200]
-    tsquery = build_or_prefix_query(text)
+    normalized_query = normalize_text(text)
     ranked = False
     if text:
-        # Normalized search_text is populated by the write services on every save.
-        if tsquery:
-            qs = qs.annotate(
-                rank=RawSQL(
-                    "ts_rank(to_tsvector('simple', coalesce(kt.search_text, '')), to_tsquery('simple', %s))",
-                    [tsquery],
+        if normalized_query:
+            def _matched(tsquery: str) -> QuerySet[KnowledgeArticle]:
+                translation_rank = (
+                    KnowledgeArticleTranslation.objects.filter(
+                        article=OuterRef("pk"), language_code=language
+                    )
+                    .annotate(
+                        match_rank=RawSQL(
+                            "ts_rank(to_tsvector('simple', coalesce(search_text, '')), "
+                            "to_tsquery('simple', %s))",
+                            [tsquery],
+                        )
+                    )
+                    .filter(
+                        RawSQL(
+                            "to_tsvector('simple', coalesce(search_text, '')) "
+                            "@@ to_tsquery('simple', %s)",
+                            [tsquery],
+                            output_field=BooleanField(),
+                        )
+                    )
+                    .order_by("-match_rank")
+                    .values("match_rank")[:1]
                 )
-            ).filter(rank__gt=0)
+                return qs.annotate(
+                    rank=Subquery(translation_rank, output_field=FloatField())
+                ).filter(rank__isnull=False)
+
+            and_tsquery = build_and_prefix_query(normalized_query)
+            matched = _matched(and_tsquery)
+            if not matched.exists():
+                or_tsquery = build_or_prefix_query(normalized_query)
+                if or_tsquery and or_tsquery != and_tsquery:
+                    matched = _matched(or_tsquery)
+            qs = matched
             ranked = True
         else:
             qs = qs.none()

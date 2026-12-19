@@ -1,0 +1,228 @@
+{
+  "baseUrl": "http://127.0.0.1:8016",
+  "executablePath": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "browserVersion": "159.0.4402.55",
+  "playwrightVersion": "1.66.0",
+  "engine": "axe-core",
+  "axeVersion": "4.10.3",
+  "viewports": [
+    390,
+    1440
+  ],
+  "paths": [
+    "/fa/",
+    "/en/",
+    "/fa/catalog/",
+    "/fa/cart/",
+    "/fa/account/login/",
+    "/fa/species/",
+    "/en/species/",
+    "/fa/knowledge/",
+    "/fa/compatibility/",
+    "/fa/assistant/"
+  ],
+  "results": [
+    {
+      "path": "/fa/",
+      "viewport": 390,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "path": "/en/",
+      "viewport": 390,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/catalog/",
+      "viewport": 390,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 29,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/cart/",
+      "viewport": 390,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 23,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/account/login/",
+      "viewport": 390,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 23,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/species/",
+      "viewport": 390,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 24,
+      "incomplete": 1
+    },
+    {
+      "path": "/en/species/",
+      "viewport": 390,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 25,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/knowledge/",
+      "viewport": 390,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 26,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/compatibility/",
+      "viewport": 390,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 22,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/assistant/",
+      "viewport": 390,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 22,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/",
+      "viewport": 1440,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "path": "/en/",
+      "viewport": 1440,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/catalog/",
+      "viewport": 1440,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 29,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/cart/",
+      "viewport": 1440,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 23,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/account/login/",
+      "viewport": 1440,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 23,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/species/",
+      "viewport": 1440,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 24,
+      "incomplete": 1
+    },
+    {
+      "path": "/en/species/",
+      "viewport": 1440,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 25,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/knowledge/",
+      "viewport": 1440,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 26,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/compatibility/",
+      "viewport": 1440,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 22,
+      "incomplete": 1
+    },
+    {
+      "path": "/fa/assistant/",
+      "viewport": 1440,
+      "status": 200,
+      "violationCount": 0,
+      "seriousViolationCount": 0,
+      "violations": [],
+      "passes": 22,
+      "incomplete": 1
+    }
+  ],
+  "failures": [],
+  "passed": true
+}

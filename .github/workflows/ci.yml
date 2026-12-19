@@ -96,7 +96,7 @@ jobs:
         run: uv run python tools/scan_secrets.py
 
       - name: Ruff
-        run: uv run ruff check apps config tests tools/compile_messages.py tools/scan_secrets.py tools/seed_inventory_e2e.py tools/inventory_migration_seed.py tools/seed_commerce_e2e.py tools/commerce_migration_seed.py tools/validate_docs_a4.py tools/backup_restore.py tools/backup_restore_check.py tools/db_roles_check.py tools/load_test.py tools/pg_outage_check.py tools/staging_load_check.py tools/seed_a6_e2e.py
+        run: uv run ruff check apps config tests tools/compile_messages.py tools/scan_secrets.py tools/seed_inventory_e2e.py tools/inventory_migration_seed.py tools/seed_commerce_e2e.py tools/commerce_migration_seed.py tools/validate_docs_a4.py tools/backup_restore.py tools/backup_restore_check.py tools/db_roles_check.py tools/load_test.py tools/pg_outage_check.py tools/staging_load_check.py tools/seed_a6_e2e.py tools/search_quality_benchmark.py
 
       - name: MyPy
         run: uv run mypy apps config

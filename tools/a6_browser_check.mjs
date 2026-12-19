@@ -201,6 +201,262 @@ try {
     step("keyboard-skip-link");
     await context.close();
   }
+
+  // Authenticated A6 management and owner workflows.
+  {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    attachDiagnostics(page);
+    const ownerEmail = seed.owner_email || "owner@example.com";
+    const ownerPassword = seed.owner_password || "OwnerStrongPass!2026";
+    const submitAndWait = async () => {
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        page.locator('form button[type="submit"]').first().click(),
+      ]);
+    };
+    try {
+      await page.goto(`${baseUrl}/fa/account/login/?next=/fa/manage/species/`, {
+        waitUntil: "domcontentloaded",
+      });
+      await page.fill('input[name="email"]', ownerEmail);
+      await page.fill('input[name="password"]', ownerPassword);
+      await Promise.all([
+        page.waitForLoadState("domcontentloaded"),
+        page.locator('form button[type="submit"]').first().click(),
+      ]);
+      await page.waitForLoadState("networkidle").catch(() => null);
+      check(!page.url().includes("/account/login/"), `owner login failed: ${page.url()}`);
+      step("owner-login");
+
+      // Species management: create draft, translate, add source/range, review, publish.
+      const speciesList = await page.goto(`${baseUrl}/fa/manage/species/`, {
+        waitUntil: "domcontentloaded",
+      });
+      check(speciesList?.status() === 200, `species manage list status ${speciesList?.status()}`);
+      await page.fill("#sp-name", "Acceptance Shrimp");
+      await page.fill("#sp-genus", "Caridina");
+      await page.fill("#sp-family", "Atyidae");
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        page.locator('form:has(#sp-name) button[type="submit"]').click(),
+      ]);
+      check(/\/fa\/manage\/species\/[0-9a-f-]{36}\//.test(page.url()), `species create failed: ${page.url()}`);
+      const speciesManageUrl = page.url();
+      // Persian and English translations.
+      for (const t of [
+        { lang: "fa", name: "میگوی پذیرش", slug: "acceptance-shrimp-fa" },
+        { lang: "en", name: "Acceptance Shrimp", slug: "acceptance-shrimp-en" },
+      ]) {
+        const form = page.locator('form:has(input[name="action"][value="translation"])');
+        await form.locator('select[name="language"]').selectOption(t.lang);
+        await form.locator('input[name="common_name"]').fill(t.name);
+        await form.locator('input[name="slug"]').fill(t.slug);
+        await form.locator('textarea[name="description"]').fill("پروفایل پذیرش برای آزمون مرورگر");
+        await form.locator('textarea[name="care_summary"]').fill("نگهداری ساده");
+        await Promise.all([
+          page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+          form.locator('button[type="submit"]').click(),
+        ]);
+      }
+      const rangeForm = page.locator('form:has(input[name="action"][value="range"])');
+      await rangeForm.locator('select[name="parameter"]').selectOption("temperature");
+      await rangeForm.locator('input[name="min_value"]').fill("20");
+      await rangeForm.locator('input[name="max_value"]').fill("24");
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        rangeForm.locator('button[type="submit"]').click(),
+      ]);
+      const refForm = page.locator('form:has(input[name="action"][value="reference"])');
+      await refForm.locator('input[name="title"]').fill("Acceptance reference");
+      await refForm.locator('input[name="url"]').fill("https://example.test/acceptance-ref");
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        refForm.locator('button[type="submit"]').click(),
+      ]);
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        page.locator('form:has(input[name="action"][value="submit"]) button[type="submit"]').click(),
+      ]);
+      const reviewSpeciesForm = page.locator('form:has(input[name="action"][value="review"])');
+      await reviewSpeciesForm.locator('select[name="decision"]').selectOption("approve");
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        reviewSpeciesForm.locator('button[type="submit"]').click(),
+      ]);
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        page.locator('form:has(input[name="action"][value="publish"]) button[type="submit"]').click(),
+      ]);
+      const speciesText = await page.locator("body").innerText();
+      check(speciesText.includes("published"), "species was not published in management view");
+      check(page.url() === speciesManageUrl, "species management left detail page");
+      const publicSpecies = await page.goto(`${baseUrl}/fa/species/acceptance-shrimp-fa/`, {
+        waitUntil: "domcontentloaded",
+      });
+      check(publicSpecies?.status() === 200, `public new species status ${publicSpecies?.status()}`);
+      await page.goto(`${baseUrl}/fa/species/?q=پذيرش`, { waitUntil: "domcontentloaded" });
+      check((await page.locator("body").innerText()).includes("میگوی پذیرش"), "Persian search did not find new species");
+      await page.screenshot({ path: join(outDir, "manage-species-published-fa.png"), fullPage: false });
+      step("species-management-lifecycle");
+
+      // Knowledge management: create draft, add source, review, publish, public search.
+      const knowledgeList = await page.goto(`${baseUrl}/fa/manage/knowledge/`, {
+        waitUntil: "domcontentloaded",
+      });
+      check(knowledgeList?.status() === 200, `knowledge manage list status ${knowledgeList?.status()}`);
+      await page.selectOption("#kn-domain", "water-parameters");
+      await page.fill("#kn-fa-title", "راهنمای پذیرش آب");
+      await page.fill("#kn-fa-slug", "acceptance-water-guide");
+      await page.fill("#kn-fa-summary", "خلاصه پذیرش برای جستجو");
+      await page.fill("#kn-fa-body", "دمای مناسب میگو در آب شیرین پایدار است.");
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        page.locator('form:has(#kn-fa-title) button[type="submit"]').click(),
+      ]);
+      check(/\/fa\/manage\/knowledge\/[0-9a-f-]{36}\//.test(page.url()), `knowledge create failed: ${page.url()}`);
+      const sourceForm = page.locator('form:has(input[name="action"][value="add_source"])');
+      await sourceForm.locator('input[name="title"]').fill("Acceptance source");
+      await sourceForm.locator('input[name="url"]').fill("https://example.test/acceptance-source");
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        sourceForm.locator('button[type="submit"]').click(),
+      ]);
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        page.locator('form:has(input[name="action"][value="submit"]) button[type="submit"]').click(),
+      ]);
+      const reviewKnowledgeForm = page.locator('form:has(input[name="action"][value="review"])');
+      await reviewKnowledgeForm.locator('select[name="decision"]').selectOption("approved");
+      await reviewKnowledgeForm.locator('input[name="reviewer_name"]').fill("Acceptance Editor");
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        reviewKnowledgeForm.locator('button[type="submit"]').click(),
+      ]);
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        page.locator('form:has(input[name="action"][value="publish"]) button[type="submit"]').click(),
+      ]);
+      const knowledgeText = await page.locator("body").innerText();
+      check(knowledgeText.includes("published"), "knowledge article was not published in management view");
+      const publicArticle = await page.goto(`${baseUrl}/fa/knowledge/acceptance-water-guide/`, {
+        waitUntil: "domcontentloaded",
+      });
+      check(publicArticle?.status() === 200, `public new article status ${publicArticle?.status()}`);
+      await page.goto(`${baseUrl}/fa/knowledge/?q=دما ميو`, { waitUntil: "domcontentloaded" });
+      check(
+        (await page.locator("body").innerText()).includes("راهنمای پذیرش آب"),
+        "Persian search did not find new knowledge article",
+      );
+      await page.screenshot({ path: join(outDir, "manage-knowledge-published-fa.png"), fullPage: false });
+      step("knowledge-management-lifecycle");
+
+      // Aquarium owner workflow: create, add species/equipment/log, save plan, delete.
+      const aquariumForm = await page.goto(`${baseUrl}/fa/aquariums/new/`, {
+        waitUntil: "domcontentloaded",
+      });
+      check(aquariumForm?.status() === 200, `aquarium form status ${aquariumForm?.status()}`);
+      await page.fill("#aq-name", "Acceptance Tank");
+      await page.fill("#aq-length", "60");
+      await page.fill("#aq-width", "30");
+      await page.fill("#aq-height", "30");
+      await page.fill("#aq-temp", "23");
+      await page.fill("#aq-substrate", "Sand");
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        page.locator('form:has(#aq-name) button[type="submit"]').click(),
+      ]);
+      check(/\/fa\/aquariums\/[0-9a-f-]{36}\//.test(page.url()), `aquarium create failed: ${page.url()}`);
+      const addSpeciesForm = page.locator('form:has(input[name="action"][value="add_species"])');
+      await addSpeciesForm.locator('select[name="species_id"]').selectOption(seed.species_ids[0]);
+      await addSpeciesForm.locator('input[name="count"]').fill("2");
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        addSpeciesForm.locator('button[type="submit"]').click(),
+      ]);
+      const equipForm = page.locator('form:has(input[name="action"][value="add_equipment"])');
+      await equipForm.locator('input[name="name"]').fill("Acceptance Heater");
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        equipForm.locator('button[type="submit"]').click(),
+      ]);
+      const parameterForm = page.locator('form:has(input[name="action"][value="add_parameter"])');
+      await parameterForm.locator('input[name="temperature_c"]').fill("23");
+      await parameterForm.locator('input[name="ph"]').fill("7.2");
+      await parameterForm.locator('input[name="note"]').fill("acceptance log");
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        parameterForm.locator('button[type="submit"]').click(),
+      ]);
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        page.locator('form:has(input[name="action"][value="save_plan"]) button[type="submit"]').click(),
+      ]);
+      const aquariumText = await page.locator("body").innerText();
+      check(aquariumText.includes("Acceptance Heater"), "aquarium equipment was not added");
+      check(aquariumText.includes("pH 7.2"), "aquarium parameter log was not added");
+      check(aquariumText.includes("Latest saved plan"), "aquarium plan snapshot was not saved");
+      await page.screenshot({ path: join(outDir, "aquarium-plan-fa.png"), fullPage: false });
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        page.locator('form:has(input[name="action"][value="delete"]) button[type="submit"]').click(),
+      ]);
+      check(!(await page.locator("body").innerText()).includes("Acceptance Tank"), "aquarium was not deleted");
+      step("aquarium-owner-workflow");
+
+      // Growth dashboard: deterministic audit, human approval, learning topics.
+      const growth = await page.goto(`${baseUrl}/fa/growth/`, { waitUntil: "domcontentloaded" });
+      check(growth?.status() === 200, `growth dashboard status ${growth?.status()}`);
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        page.locator('form:has(input[name="action"][value="rebuild_audit"]) button[type="submit"]').click(),
+      ]);
+      check((await page.locator("body").innerText()).includes("Audit rebuilt"), "growth audit did not run");
+      const approveButton = page.locator('form:has(input[name="action"][value="approve"]) button[type="submit"]');
+      if ((await approveButton.count()) > 0) {
+        await Promise.all([
+          page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+          approveButton.first().click(),
+        ]);
+        check(
+          (await page.locator('form:has(input[name="action"][value="apply"])').count()) > 0,
+          "approved SEO suggestion did not show apply action",
+        );
+      }
+      const learning = await page.goto(`${baseUrl}/fa/growth/?learn=descriptions`, {
+        waitUntil: "domcontentloaded",
+      });
+      check(learning?.status() === 200, `SEO learning page status ${learning?.status()}`);
+      const learningItems = page.locator('section[aria-labelledby="learning-title"] dl.detail-list dd');
+      const learningCount = await learningItems.count();
+      const learningText = (await learningItems.allInnerTexts()).join(" ").trim();
+      check(learningCount >= 5 && learningText.length > 20, "SEO learning answer missing");
+      await page.screenshot({ path: join(outDir, "growth-dashboard-fa.png"), fullPage: false });
+      step("growth-audit-and-learning");
+
+      // AI configuration page: provider form is write-only and workflow save works.
+      const aiManage = await page.goto(`${baseUrl}/fa/manage/ai/`, { waitUntil: "domcontentloaded" });
+      check(aiManage?.status() === 200, `AI manage status ${aiManage?.status()}`);
+      const keyValue = await page.locator("#provider-key").inputValue();
+      check(keyValue === "", "AI provider key field was prefilled");
+      // Attribute selectors on two inputs with the same name/value do not combine; locate by hidden code input.
+      const aquaticForm = page.locator('form:has(input[name="code"][value="aquatic_expert"])');
+      check((await aquaticForm.count()) === 1, "aquatic_expert workflow form missing");
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
+        aquaticForm.locator('button[type="submit"]').click(),
+      ]);
+      check(
+        (await page.locator("body").innerText()).includes("Workflow configuration saved"),
+        "AI workflow configuration was not saved",
+      );
+      step("ai-configuration-view");
+    } catch (error) {
+      failures.push(`authenticated workflow error: ${String(error?.message || error)}`);
+    } finally {
+      await context.close();
+    }
+  }
 } finally {
   await browser.close();
 }

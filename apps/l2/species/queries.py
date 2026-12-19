@@ -5,11 +5,13 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
-from django.db.models import Prefetch
+from django.db.models import Exists, OuterRef, Prefetch, Q
 
+from apps.l0.core.search import normalize_text, tokenize
 from apps.l2.species.models import (
     SpeciesParameterRange,
     SpeciesProfile,
+    SpeciesProfileTranslation,
     SpeciesReference,
     SpeciesWarning,
 )
@@ -149,22 +151,45 @@ def list_published_profiles(
         status=SpeciesProfile.STATUS_PUBLISHED,
         translations__language_code=language,
     )
-    text = (query or "").strip()
-    if text:
-        from django.db.models import Q
-
+    text = (query or "").strip()[:100]
+    tokens = tokenize(text)
+    if text and not tokens:
+        return []
+    for token in tokens:
         qs = qs.filter(
-            Q(scientific_name__icontains=text)
-            | Q(translations__language_code=language, translations__common_name__icontains=text)
+            Exists(
+                SpeciesProfileTranslation.objects.filter(
+                    profile=OuterRef("pk"),
+                    language_code=language,
+                    search_text__contains=token,
+                )
+            )
+            | Q(scientific_name__icontains=token)
         )
     profiles = list(qs.distinct().order_by("scientific_name")[: max(1, min(int(limit), 200))])
-    result = []
+    normalized_query = normalize_text(text)
+    scored = []
     for profile in profiles:
         payload = _profile_payload(profile)
         payload["translation"] = payload["translations"].get(language)
-        if payload["translation"] is not None:
-            result.append(payload)
-    return result
+        if payload["translation"] is None:
+            continue
+        common_norm = normalize_text(payload["translation"]["common_name"])
+        score = 0
+        if normalized_query:
+            if common_norm == normalized_query:
+                score += 6
+            elif common_norm.startswith(normalized_query):
+                score += 4
+            elif normalized_query in common_norm:
+                score += 3
+            if all(token in common_norm for token in tokens):
+                score += 2
+            if normalize_text(payload["scientific_name"]).startswith(normalized_query):
+                score += 3
+        scored.append((score, payload["scientific_name"], payload))
+    scored.sort(key=lambda item: (-item[0], item[1]))
+    return [item[2] for item in scored[: max(1, min(int(limit), 200))]]
 
 
 def list_all_profiles(*, status: str | None = None) -> list[SpeciesProfile]:

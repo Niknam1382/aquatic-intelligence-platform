@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "description": "Reproducible bilingual search quality corpus for catalog, knowledge, species, and RAG retrieval. Queries include Arabic/Persian character variants, ZWNJ, diacritics, Persian digits, prefixes, and multi-token English.",
+  "catalog": [
+    {
+      "id": "blue-bolt",
+      "sku": "BENCH-CAT-1",
+      "translations": {
+        "fa": {
+          "name": "میگوی آبی برقی",
+          "slug": "bench-blue-bolt-fa",
+          "short_description": "سخت‌پوست آب شیرین",
+          "description": "میگوی کاریدینا با رنگ آبی برای آکواریوم گیاهی"
+        },
+        "en": {
+          "name": "Electric Blue Bolt Shrimp",
+          "slug": "bench-blue-bolt-en",
+          "short_description": "Hardy freshwater dwarf shrimp",
+          "description": "Blue caridina shrimp for planted tanks"
+        }
+      }
+    },
+    {
+      "id": "red-cherry",
+      "sku": "BENCH-CAT-2",
+      "translations": {
+        "fa": {
+          "name": "میگوی قرمز گیلاس",
+          "slug": "bench-red-cherry-fa",
+          "short_description": "نئوکاریدینا مقاوم",
+          "description": "میگوی آب شیرین با نگهداری ساده"
+        },
+        "en": {
+          "name": "Red Cherry Shrimp",
+          "slug": "bench-red-cherry-en",
+          "short_description": "Beginner freshwater shrimp",
+          "description": "Neocaridina red shrimp for nano tanks"
+        }
+      }
+    },
+    {
+      "id": "betta-plakat",
+      "sku": "BENCH-CAT-3",
+      "translations": {
+        "fa": {
+          "name": "ماهی بتا پلاکات",
+          "slug": "bench-betta-fa",
+          "short_description": "ماهی زینتی آب شیرین",
+          "description": "بتای نر با رنگ‌های متنوع"
+        },
+        "en": {
+          "name": "Betta splendens Plakat",
+          "slug": "bench-betta-en",
+          "short_description": "Colorful freshwater fish",
+          "description": "Short-fin betta for planted aquariums"
+        }
+      }
+    },
+    {
+      "id": "canister-filter",
+      "sku": "BENCH-CAT-4",
+      "translations": {
+        "fa": {
+          "name": "فیلتر اکسترنال آکواریوم",
+          "slug": "bench-filter-fa",
+          "short_description": "تصفیه آب و جریان قابل تنظیم",
+          "description": "فیلتر سطلی مناسب تانک گیاهی"
+        },
+        "en": {
+          "name": "External Aquarium Canister Filter",
+          "slug": "bench-filter-en",
+          "short_description": "Adjustable water flow filtration",
+          "description": "Canister filter for planted tanks"
+        }
+      }
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "water-guide",
+      "domain_code": "water-parameters",
+      "translations": {
+        "fa": {
+          "title": "راهنمای پارامترهای آب",
+          "slug": "bench-water-guide-fa",
+          "summary": "دمای مناسب میگو و سختی آب",
+          "body": "دمای آب برای میگوی آب شیرین بین ۲۰ تا ۲۴ درجه است و pH و سختی آب باید پایدار بماند."
+        },
+        "en": {
+          "title": "Water Parameters Guide",
+          "slug": "bench-water-guide-en",
+          "summary": "Temperature and water hardness for shrimp",
+          "body": "Shrimp temperature should stay between 20 and 24 C, and water hardness must remain stable."
+        }
+      }
+    },
+    {
+      "id": "filter-care",
+      "domain_code": "aquarium-setup",
+      "translations": {
+        "fa": {
+          "title": "نگهداری فیلتر آکواریوم",
+          "slug": "bench-filter-care-fa",
+          "summary": "چرخه نیتروژن و باکتری مفید",
+          "body": "باکتری مفید در فیلتر آکواریوم چرخه نیتروژن را حفظ می‌کند."
+        },
+        "en": {
+          "title": "Aquarium Filter Care",
+          "slug": "bench-filter-care-en",
+          "summary": "Nitrogen cycle and beneficial bacteria",
+          "body": "Beneficial bacteria in the aquarium filter maintain the nitrogen cycle."
+        }
+      }
+    },
+    {
+      "id": "shrimp-molting",
+      "domain_code": "neocaridina",
+      "translations": {
+        "fa": {
+          "title": "پوست‌اندازی میگو",
+          "slug": "bench-shrimp-molting-fa",
+          "summary": "کلسیم و سختی آب در پوست‌اندازی",
+          "body": "میگو برای پوست‌اندازی موفق به کلسیم و سختی آب مناسب نیاز دارد."
+        },
+        "en": {
+          "title": "Shrimp Molting",
+          "slug": "bench-shrimp-molting-en",
+          "summary": "Calcium and water hardness during molting",
+          "body": "Shrimp need calcium and suitable water hardness for successful molting."
+        }
+      }
+    },
+    {
+      "id": "betta-care",
+      "domain_code": "betta",
+      "translations": {
+        "fa": {
+          "title": "مراقبت از ماهی بتا",
+          "slug": "bench-betta-care-fa",
+          "summary": "دمای آب گرم برای بتا",
+          "body": "ماهی بتا به آب گرم با دمای پایدار نیاز دارد."
+        },
+        "en": {
+          "title": "Betta Fish Care",
+          "slug": "bench-betta-care-en",
+          "summary": "Warm water temperature for bettas",
+          "body": "Betta fish need warm water with a stable temperature."
+        }
+      }
+    }
+  ],
+  "species": [
+    {
+      "id": "neocaridina",
+      "scientific_name": "Neocaridina davidi",
+      "translations": {
+        "fa": {
+          "common_name": "میگوی نئوکاریدینا",
+          "slug": "bench-neocaridina-fa",
+          "description": "میگوی آب شیرین مقاوم برای مبتدیان",
+          "care_summary": "نگهداری ساده"
+        },
+        "en": {
+          "common_name": "Neocaridina Shrimp",
+          "slug": "bench-neocaridina-en",
+          "description": "Hardy freshwater dwarf shrimp for beginners",
+          "care_summary": "Easy care"
+        }
+      }
+    },
+    {
+      "id": "betta",
+      "scientific_name": "Betta splendens",
+      "translations": {
+        "fa": {
+          "common_name": "ماهی بتا",
+          "slug": "bench-betta-species-fa",
+          "description": "ماهی آب گرم با قلمروطلبی",
+          "care_summary": "دمای پایدار"
+        },
+        "en": {
+          "common_name": "Betta Fish",
+          "slug": "bench-betta-species-en",
+          "description": "Territorial fish that needs warm water",
+          "care_summary": "Stable temperature"
+        }
+      }
+    },
+    {
+      "id": "caridina",
+      "scientific_name": "Caridina cantonensis",
+      "translations": {
+        "fa": {
+          "common_name": "میگوی کاردینا",
+          "slug": "bench-caridina-fa",
+          "description": "میگوی آب اسیدی و حساس",
+          "care_summary": "محدوده pH پایین"
+        },
+        "en": {
+          "common_name": "Caridina Shrimp",
+          "slug": "bench-caridina-en",
+          "description": "Sensitive shrimp for acidic water",
+          "care_summary": "Low pH range"
+        }
+      }
+    },
+    {
+      "id": "nerite",
+      "scientific_name": "Neritina natalensis",
+      "translations": {
+        "fa": {
+          "common_name": "حلزون نریت",
+          "slug": "bench-nerite-fa",
+          "description": "حلزون تمیزکننده جلبک‌های آکواریوم",
+          "care_summary": "سازگار با میگو"
+        },
+        "en": {
+          "common_name": "Nerite Snail",
+          "slug": "bench-nerite-en",
+          "description": "Snail that cleans aquarium algae",
+          "care_summary": "Safe with shrimp"
+        }
+      }
+    }
+  ],
+  "rag": [
+    {
+      "id": "rag-water-fa",
+      "source_type": "knowledge",
+      "language": "fa",
+      "title": "راهنمای آب و دما",
+      "content": "دمای مناسب میگوی آب شیرین بین ۲۰ تا ۲۴ درجه سانتی‌گراد است و سختی آب باید ثابت بماند.",
+      "url": "/fa/knowledge/bench-water-guide-fa/"
+    },
+    {
+      "id": "rag-filter-fa",
+      "source_type": "knowledge",
+      "language": "fa",
+      "title": "فیلتر و باکتری",
+      "content": "باکتری مفید فیلتر آکواریوم چرخه نیتروژن را در آب حفظ می‌کند.",
+      "url": "/fa/knowledge/bench-filter-care-fa/"
+    },
+    {
+      "id": "rag-shrimp-en",
+      "source_type": "knowledge",
+      "language": "en",
+      "title": "Shrimp Temperature Guide",
+      "content": "Suitable shrimp temperature is 20 to 24 C. Freshwater shrimp need stable water parameters.",
+      "url": "/en/knowledge/bench-water-guide-en/"
+    },
+    {
+      "id": "rag-filter-en",
+      "source_type": "knowledge",
+      "language": "en",
+      "title": "Aquarium Filter Bacteria",
+      "content": "Beneficial bacteria in the filter maintain the nitrogen cycle and clean aquarium water.",
+      "url": "/en/knowledge/bench-filter-care-en/"
+    }
+  ],
+  "queries": [
+    {"id": "cat-fa-arabic-variants", "surface": "catalog", "language": "fa", "query": "ميگو آبي", "relevant": ["blue-bolt"], "variant": "arabic_yeh_kaf"},
+    {"id": "cat-fa-freshwater", "surface": "catalog", "language": "fa", "query": "آب شیرین", "relevant": ["blue-bolt", "red-cherry", "betta-plakat"], "variant": "multi_token"},
+    {"id": "cat-fa-filter", "surface": "catalog", "language": "fa", "query": "فیلتر", "relevant": ["canister-filter"], "variant": "single_token"},
+    {"id": "cat-en-blue-shrimp", "surface": "catalog", "language": "en", "query": "blue shrimp", "relevant": ["blue-bolt"], "variant": "multi_token"},
+    {"id": "cat-en-prefix", "surface": "catalog", "language": "en", "query": "shrim", "relevant": ["blue-bolt", "red-cherry"], "variant": "prefix"},
+    {"id": "cat-en-filter", "surface": "catalog", "language": "en", "query": "aquarium filter", "relevant": ["canister-filter"], "variant": "multi_token"},
+
+    {"id": "kn-fa-arabic-variant", "surface": "knowledge", "language": "fa", "query": "ميگو دما", "relevant": ["water-guide"], "variant": "arabic_yeh_kaf"},
+    {"id": "kn-fa-zwnj", "surface": "knowledge", "language": "fa", "query": "پوست‌اندازی", "relevant": ["shrimp-molting"], "variant": "zwnj"},
+    {"id": "kn-fa-filter-bacteria", "surface": "knowledge", "language": "fa", "query": "فیلتر باکتری", "relevant": ["filter-care"], "variant": "multi_token"},
+    {"id": "kn-fa-betta", "surface": "knowledge", "language": "fa", "query": "بتا آب", "relevant": ["betta-care"], "variant": "multi_token"},
+    {"id": "kn-en-temperature", "surface": "knowledge", "language": "en", "query": "water temperature", "relevant": ["water-guide", "betta-care"], "variant": "multi_token"},
+    {"id": "kn-en-molting", "surface": "knowledge", "language": "en", "query": "molting calcium", "relevant": ["shrimp-molting"], "variant": "multi_token"},
+
+    {"id": "sp-fa-arabic-variant", "surface": "species", "language": "fa", "query": "ميگو", "relevant": ["neocaridina", "caridina"], "variant": "arabic_yeh_kaf"},
+    {"id": "sp-fa-diacritics", "surface": "species", "language": "fa", "query": "مِیگو", "relevant": ["neocaridina", "caridina"], "variant": "diacritics"},
+    {"id": "sp-fa-freshwater", "surface": "species", "language": "fa", "query": "آب شيرين", "relevant": ["neocaridina"], "variant": "arabic_yeh_kaf"},
+    {"id": "sp-fa-snail", "surface": "species", "language": "fa", "query": "حلزون", "relevant": ["nerite"], "variant": "single_token"},
+    {"id": "sp-en-shrimp-prefix", "surface": "species", "language": "en", "query": "shrim", "relevant": ["neocaridina", "caridina"], "variant": "prefix"},
+    {"id": "sp-en-nerite", "surface": "species", "language": "en", "query": "nerite snail", "relevant": ["nerite"], "variant": "multi_token"},
+
+    {"id": "rag-fa-arabic-variant", "surface": "rag", "language": "fa", "query": "ميگو دما", "relevant": ["rag-water-fa"], "variant": "arabic_yeh_kaf"},
+    {"id": "rag-fa-persian-digits", "surface": "rag", "language": "fa", "query": "۲۰ درجه", "relevant": ["rag-water-fa"], "variant": "persian_digits"},
+    {"id": "rag-fa-filter", "surface": "rag", "language": "fa", "query": "فيلتر باکتري", "relevant": ["rag-filter-fa"], "variant": "arabic_yeh_kaf"},
+    {"id": "rag-en-shrimp-prefix", "surface": "rag", "language": "en", "query": "shrim temperature", "relevant": ["rag-shrimp-en"], "variant": "prefix"},
+    {"id": "rag-en-filter", "surface": "rag", "language": "en", "query": "filter bacteria", "relevant": ["rag-filter-en"], "variant": "multi_token"}
+  ]
+}

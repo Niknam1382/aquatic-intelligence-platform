@@ -1,0 +1,498 @@
+{
+  "passed": true,
+  "workflowSteps": 12,
+  "viewportCases": 36,
+  "failures": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "workflow": [
+    {
+      "step": "public-pages-rendered",
+      "ok": true,
+      "language": "fa"
+    },
+    {
+      "step": "public-pages-rendered",
+      "ok": true,
+      "language": "en"
+    },
+    {
+      "step": "compatibility-form-result",
+      "ok": true,
+      "result": "incompatible"
+    },
+    {
+      "step": "assistant-guest-message",
+      "ok": true,
+      "citations": 2
+    },
+    {
+      "step": "anonymous-redirects",
+      "ok": true
+    },
+    {
+      "step": "keyboard-skip-link",
+      "ok": true
+    },
+    {
+      "step": "owner-login",
+      "ok": true
+    },
+    {
+      "step": "species-management-lifecycle",
+      "ok": true
+    },
+    {
+      "step": "knowledge-management-lifecycle",
+      "ok": true
+    },
+    {
+      "step": "aquarium-owner-workflow",
+      "ok": true
+    },
+    {
+      "step": "growth-audit-and-learning",
+      "ok": true
+    },
+    {
+      "step": "ai-configuration-view",
+      "ok": true
+    }
+  ],
+  "viewports": [
+    {
+      "page": "species-list",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\species-list-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "species-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\species-detail-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-list",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\knowledge-list-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\knowledge-detail-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "compatibility",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\compatibility-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "assistant",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 320,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\assistant-fa-320.png",
+      "ok": true
+    },
+    {
+      "page": "species-list",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\species-list-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "species-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\species-detail-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-list",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\knowledge-list-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\knowledge-detail-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "compatibility",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\compatibility-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "assistant",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\assistant-fa-768.png",
+      "ok": true
+    },
+    {
+      "page": "species-list",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\species-list-fa-1280.png",
+      "ok": true
+    },
+    {
+      "page": "species-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\species-detail-fa-1280.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-list",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\knowledge-list-fa-1280.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-detail",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\knowledge-detail-fa-1280.png",
+      "ok": true
+    },
+    {
+      "page": "compatibility",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\compatibility-fa-1280.png",
+      "ok": true
+    },
+    {
+      "page": "assistant",
+      "language": "fa",
+      "direction": "rtl",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\assistant-fa-1280.png",
+      "ok": true
+    },
+    {
+      "page": "species-list",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\species-list-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "species-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\species-detail-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-list",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\knowledge-list-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\knowledge-detail-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "compatibility",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\compatibility-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "assistant",
+      "language": "en",
+      "direction": "ltr",
+      "width": 320,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\assistant-en-320.png",
+      "ok": true
+    },
+    {
+      "page": "species-list",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\species-list-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "species-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\species-detail-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-list",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\knowledge-list-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\knowledge-detail-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "compatibility",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\compatibility-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "assistant",
+      "language": "en",
+      "direction": "ltr",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\assistant-en-768.png",
+      "ok": true
+    },
+    {
+      "page": "species-list",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\species-list-en-1280.png",
+      "ok": true
+    },
+    {
+      "page": "species-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\species-detail-en-1280.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-list",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\knowledge-list-en-1280.png",
+      "ok": true
+    },
+    {
+      "page": "knowledge-detail",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\knowledge-detail-en-1280.png",
+      "ok": true
+    },
+    {
+      "page": "compatibility",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\compatibility-en-1280.png",
+      "ok": true
+    },
+    {
+      "page": "assistant",
+      "language": "en",
+      "direction": "ltr",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "horizontalOverflow": false,
+      "status": 200,
+      "screenshot": "tmp\\a6-browser-results\\assistant-en-1280.png",
+      "ok": true
+    }
+  ]
+}

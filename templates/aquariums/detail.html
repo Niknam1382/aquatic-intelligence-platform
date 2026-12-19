@@ -81,7 +81,7 @@
         <ul class="check-list">
           {% for rec in latest_plan.recommendations %}
             <li>
-              {% if language == "en" %}{{ rec.text_en|default:rec.common_name|default:rec.name }}{% else %}{{ rec.text_fa|default:rec.common_name|default:rec.name }}{% endif %}
+              {% if language == "en" %}{% if rec.text_en %}{{ rec.text_en }}{% elif rec.name %}{{ rec.name }}{% else %}{{ rec.text_fa }}{% endif %}{% else %}{% if rec.text_fa %}{{ rec.text_fa }}{% elif rec.common_name %}{{ rec.common_name }}{% else %}{{ rec.name }}{% endif %}{% endif %}
             </li>
           {% endfor %}
         </ul>

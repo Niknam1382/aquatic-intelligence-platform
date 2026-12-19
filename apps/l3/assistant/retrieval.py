@@ -8,10 +8,10 @@ from datetime import datetime
 from typing import Any
 
 from django.db import connection, transaction
-from django.db.models import Q, QuerySet
+from django.db.models import BooleanField, Q, QuerySet
 from django.db.models.expressions import RawSQL
 
-from apps.l0.core.search import build_or_prefix_query, normalize_text
+from apps.l0.core.search import build_and_prefix_query, build_or_prefix_query, normalize_text
 from apps.l2.knowledge import queries as knowledge_queries
 from apps.l2.species import queries as species_queries
 from apps.l3.assistant.gateway import WORKFLOW_ALLOWED_SOURCES
@@ -78,31 +78,45 @@ def retrieve(
         owner_public_id=owner_public_id,
     )
     normalized = normalize_text(query)[:200]
-    tsquery = build_or_prefix_query(query) if normalized else ""
-    if tsquery:
-        ranked = (
-            base.annotate(
-                rank=RawSQL(
-                    "ts_rank(to_tsvector('simple', coalesce(search_text, '')), to_tsquery('simple', %s))",
-                    [tsquery],
+    rows = []
+    if normalized:
+        def _matched(tsquery: str):
+            return (
+                base.annotate(
+                    rank=RawSQL(
+                        "ts_rank(to_tsvector('simple', coalesce(search_text, '')), "
+                        "to_tsquery('simple', %s))",
+                        [tsquery],
+                    )
+                )
+                .filter(
+                    RawSQL(
+                        "to_tsvector('simple', coalesce(search_text, '')) "
+                        "@@ to_tsquery('simple', %s)",
+                        [tsquery],
+                        output_field=BooleanField(),
+                    )
+                )
+                .order_by("-rank", "source_type", "source_id", "chunk_index")
+                .values(
+                    "id",
+                    "source_type",
+                    "source_id",
+                    "title",
+                    "content",
+                    "url",
+                    "source_version",
+                    "permission_scope",
                 )
             )
-            .filter(rank__gt=0)
-            .order_by("-rank", "source_type", "source_id", "chunk_index")
-            .values(
-                "id",
-                "source_type",
-                "source_id",
-                "title",
-                "content",
-                "url",
-                "source_version",
-                "permission_scope",
-            )[: max(1, min(int(limit), 12))]
-        )
-        rows = list(ranked)
-    else:
-        rows = []
+
+        and_tsquery = build_and_prefix_query(normalized)
+        matched = _matched(and_tsquery)
+        if not matched.exists():
+            or_tsquery = build_or_prefix_query(normalized)
+            if or_tsquery and or_tsquery != and_tsquery:
+                matched = _matched(or_tsquery)
+        rows = list(matched[: max(1, min(int(limit), 12))])
     if not rows:
         # Simple token overlap fallback still runs on the permission-filtered queryset.
         tokens = [t for t in normalized.split(" ") if len(t) >= 2][:6]

@@ -44,6 +44,6 @@
 
 ## 6. Residual A5 container security findings
 
-- No base image or OS package change was made in A6. The A5 residual unfixed Debian 12 findings remain as disclosed in `A5_SECURITY_AND_CONTAINER_SCAN_REPORT.md` (2 CRITICAL: libsqlite3-0 CVE-2025-7458 and zlib1g CVE-2023-45853, plus 15 HIGH unfixed, as documented there).
-- CI container-security job on `d076e6e` rebuilt `Dockerfile.production`, ran Trivy 0.58.2, generated SBOM, and passed the fixable HIGH/CRITICAL gate with `Total: 0 (HIGH: 0, CRITICAL: 0)`. The full scan artifact still contains unfixed findings; nothing was suppressed.
-- Local Trivy re-scan and new base-image evaluation were blocked by the host Docker engine being unreachable. No vulnerability-free claim is made. Public production remains prohibited.
+- A6 acceptance later changed the runtime base image to pinned Debian 13 (Trixie) `python:3.14.11-slim-trixie` (see `docs/reports/A6_CONTAINER_SECURITY_REMEDIATION_REPORT.md`). This removes the two A5 CRITICAL findings: `CVE-2025-7458` in libsqlite3-0 is fixed by SQLite 3.46.1, and `CVE-2023-45853` is absent (MiniZip not built).
+- Fresh local Trivy 0.58.2 scans on 2026-12-19: Bookworm baseline 255 findings (2 CRITICAL, 17 HIGH); final Trixie image 202 findings (0 CRITICAL, 51 HIGH rows / 15 unique unfixed HIGH CVEs). The fixable HIGH/CRITICAL gate passed on both (`Total: 0`). No findings were suppressed; full JSON and CycloneDX 1.6 SBOMs are in `docs/reports/artifacts/a6-acceptance/`.
+- Residual HIGH findings are unfixed Debian 13 base packages, mostly not reachable through the non-root Gunicorn app path (SQLite module unused in production, systemd-homed/dpkg/Perl/privileged mount helpers not invoked). They stay explicit residual risk. No vulnerability-free claim is made. Public production remains prohibited.

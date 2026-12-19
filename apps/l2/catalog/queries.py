@@ -7,12 +7,13 @@ from decimal import Decimal, InvalidOperation
 from typing import Any
 from urllib.parse import urlencode
 
-from django.contrib.postgres.search import SearchQuery, SearchVector
+from django.contrib.postgres.search import SearchQuery, SearchRank, SearchVector
 from django.core.paginator import Paginator
 from django.db import connection
-from django.db.models import Prefetch
+from django.db.models import F, Prefetch
 from django.utils.translation import gettext
 
+from apps.l0.core.search import build_and_prefix_query, build_or_prefix_query, normalize_text
 from apps.l0.media import queries as media_queries
 from apps.l2.catalog.models import (
     AttributeDefinition,
@@ -406,21 +407,37 @@ def list_products(
         qs = qs.filter(**condition)
         normalized_filters[key] = str(parsed_value)
         selected.setdefault(key, []).append(str(parsed_value))
-    normalized_query = str(query or "").strip()[:MAX_QUERY_LENGTH]
+    raw_query = str(query or "").strip()[:MAX_QUERY_LENGTH]
+    normalized_query = normalize_text(raw_query)
+    ranked = False
     if normalized_query:
-        vector = SearchVector(
-            "translations__name",
-            "translations__short_description",
-            "translations__description",
-            config="simple",
-        )
-        search_query = SearchQuery(normalized_query, config="simple", search_type="plain")
-        qs = qs.annotate(search=vector).filter(search=search_query)
+        vector = SearchVector("translations__search_text", config="simple")
+
+        def _matched(tsquery: str):
+            search_query = SearchQuery(tsquery, config="simple", search_type="raw")
+            return (
+                qs.annotate(search=vector)
+                .filter(search=search_query)
+                .annotate(rank=SearchRank(F("search"), search_query))
+            )
+
+        and_tsquery = build_and_prefix_query(normalized_query)
+        matched = _matched(and_tsquery)
+        if not matched.exists():
+            or_tsquery = build_or_prefix_query(normalized_query)
+            if or_tsquery and or_tsquery != and_tsquery:
+                matched = _matched(or_tsquery)
+        qs = matched
+        ranked = True
+    elif raw_query:
+        qs = qs.none()
     sort_key = sort if sort in ALLOWED_SORTS else DEFAULT_SORT
     if sort_key == "name":
         qs = qs.order_by("translations__name", "id")
     elif sort_key == "oldest":
         qs = qs.order_by("published_at", "id")
+    elif ranked:
+        qs = qs.order_by("-rank", "-published_at", "-id")  # type: ignore[misc]
     else:
         qs = qs.order_by("-published_at", "-id")
     paginator = Paginator(qs, page_size)
@@ -439,8 +456,8 @@ def list_products(
         if card is not None
     ]
     query_params: dict[str, str] = {}
-    if normalized_query:
-        query_params["q"] = normalized_query
+    if raw_query:
+        query_params["q"] = raw_query
     for key, value in normalized_filters.items():
         query_params[f"attr_{key}"] = value
     if sort_key != DEFAULT_SORT:
@@ -451,7 +468,7 @@ def list_products(
         "page_obj": page_obj,
         "paginator": paginator,
         "total_count": paginator.count,
-        "query": normalized_query,
+        "query": raw_query,
         "sort": sort_key,
         "sort_options": [
             {"value": "newest", "label": gettext("Newest")},

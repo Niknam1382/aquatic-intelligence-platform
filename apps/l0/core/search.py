@@ -41,11 +41,22 @@ def tokenize(value: str) -> list[str]:
     return [token for token in normalized.split(" ") if token]
 
 
-def build_or_prefix_query(value: str) -> str:
-    """Build a safe tsquery string: OR of normalized tokens with prefix matching."""
-    terms = []
+def _safe_prefix_terms(value: str) -> list[str]:
+    terms: list[str] = []
+    seen: set[str] = set()
     for token in tokenize(value):
         safe = "".join(ch for ch in token if ch.isalnum() or "\u0600" <= ch <= "\u06ff")
-        if safe:
+        if safe and safe not in seen:
+            seen.add(safe)
             terms.append(f"{safe}:*")
-    return " | ".join(terms)
+    return terms
+
+
+def build_or_prefix_query(value: str) -> str:
+    """Build a safe tsquery string: OR of normalized tokens with prefix matching."""
+    return " | ".join(_safe_prefix_terms(value))
+
+
+def build_and_prefix_query(value: str) -> str:
+    """Build a safe tsquery string: AND of normalized tokens with prefix matching."""
+    return " & ".join(_safe_prefix_terms(value))

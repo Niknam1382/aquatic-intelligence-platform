@@ -56,13 +56,21 @@
 
 ## Blockers / residual limitations
 
-- Docker engine unreachable on host (do not restart; Smart Business containers must stay up). Blocks local PostgreSQL/Redis tests, local Docker cleanup, and Trivy rescan.
-- A5 residual unfixed Debian 12 CVEs (2 CRITICAL, 15 HIGH) unchanged; no base image change in A6; CI container-security job rescans on every push.
+- Docker engine is reachable again after the A6 implementation checkpoint; local disposable PostgreSQL/Redis and Trivy scans were run for the final acceptance continuation below. No Docker restart/prune or Smart Business container action was done. A5 staging containers remain untouched.
+- Container remediation: production base moved to pinned Debian 13 Trixie; both A5 CRITICAL findings removed. 15 unique HIGH CVEs remain unfixed by Debian 13 at scan time and are disclosed in `docs/reports/A6_CONTAINER_SECURITY_REMEDIATION_REPORT.md`; public production remains not approved.
 - Scientific review (ODD-09), AI retention (ODD-10), live AI/GSC providers, and all commerce/payment gates remain disabled by default.
 - Public production remains not approved.
 
+## A6 final acceptance continuation (2026-12-19)
+
+- **Checkpoint tag:** `checkpoint/a6-pre-acceptance-08a40fa` at `08a40fa0d614066a233e2c84e05bb490482e5d77` (pushed before edits).
+- **Container security:** rebuilt Bookworm baseline (255 findings: 2 CRITICAL, 17 HIGH rows); evaluated and switched `Dockerfile.production` to pinned Debian 13 Trixie (`node:24-trixie-slim`, `python:3.14.11-slim-trixie`, `uv:0.13.17` with digests). Final image `aip-a6-acceptance:final-trixie` ID `sha256:d71e3f5808aa72126cbb7202c0220e0cee4ca334bbb2d3a03a33a1a56c4cebd3`, size 496,230,970 bytes; final fresh Trivy 0.58.2 scan 202 total, 0 CRITICAL, 51 HIGH rows / 15 unique unfixed CVEs, 0 Python/Node findings; fixable gate exit 0. Evidence: `docs/reports/artifacts/a6-acceptance/`; report: `docs/reports/A6_CONTAINER_SECURITY_REMEDIATION_REPORT.md`.
+- **Search quality:** added normalized `search_text` migrations (catalog 0002, species 0002), AND-first/OR fallback prefix queries, `@@` match filtering (fixed `ts_rank` epsilon bug returning all products for no-match queries), and benchmark corpus `tools/search_quality_corpus.json` + script + `tests/test_search_quality.py`. Fresh benchmark: 23 queries, all overall/surface/language precision@5, recall@5, MRR@5, nDCG@5 = 1.000. Report: `docs/reports/A6_SEARCH_QUALITY_BENCHMARK_REPORT.md`.
+- **Browser E2E:** expanded `tools/a6_browser_check.mjs` to 12 workflow steps (owner login, species and knowledge management lifecycles, aquarium owner workflow, growth audit/approval/learning, AI configuration) with 36 viewport cases. Local run on final code: `passed: true`, failures/errors empty. Fixed aquarium detail template 500 for `measure_parameter` recommendations. Local axe a11y 10 paths / 20 cases passed. Evidence: `docs/reports/artifacts/a6-acceptance/{browser-results-a6,a11y-results}.json`; report: `docs/reports/A6_BROWSER_AND_E2E_REPORT.md`.
+- **Local checks:** full pytest passed (222 tests) on disposable PostgreSQL 18.7 + Redis 8.2.13; compileall, Django check, production deploy check, migration drift, Ruff, MyPy (232 files), import-linter, frontend validation (61 templates), secret scan (429 files), docs validators A0.2/A0.4/A0.5/A4 all passed on final code.
+- **Remote CI for continuation:** pending push and verification.
+
 ## Next exact actions
 
-- A6 scope is complete; no further A6 work is pending. A7 and Priority C were not started.
-- Remaining external blockers are owner/provider decisions (ODD-09/10 and all commerce/payment ODDs), residual unfixed Debian 12 container CVEs, and the host Docker engine outage. Public production is not approved.
-- For the next phase: confirm owner decisions above, resolve Docker engine unavailability without disrupting other projects, then obtain owner approval before any production deployment.
+- A6 scope is complete; A7 and Priority C were not started.
+- Remaining external blockers are owner/provider decisions (ODD-09/10 and all commerce/payment ODDs), acceptance of residual unfixed Debian 13 HIGH CVEs, and owner production approval. Public production is not approved.

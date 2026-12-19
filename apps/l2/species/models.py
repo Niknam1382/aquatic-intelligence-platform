@@ -7,6 +7,8 @@ import uuid
 from django.core.validators import RegexValidator
 from django.db import models
 
+from apps.l0.core.search import normalize_text
+
 LANGUAGES = [("fa", "Persian"), ("en", "English")]
 slug_validator = RegexValidator(
     regex=r"^[a-z0-9\u0600-\u06FF]+(?:-[a-z0-9\u0600-\u06FF]+)*$",
@@ -112,6 +114,16 @@ class SpeciesProfileTranslation(models.Model):
     slug = models.CharField(max_length=200, validators=[slug_validator])
     description = models.TextField(blank=True)
     care_summary = models.TextField(blank=True)
+    search_text = models.TextField(blank=True, editable=False)
+
+    def save(self, *args, **kwargs):
+        self.search_text = normalize_text(
+            " ".join([self.common_name or "", self.description or "", self.care_summary or ""])
+        )
+        update_fields = kwargs.get("update_fields")
+        if update_fields is not None:
+            kwargs["update_fields"] = set(update_fields) | {"search_text"}
+        super().save(*args, **kwargs)
 
     class Meta:
         db_table = "species_speciesprofiletranslation"

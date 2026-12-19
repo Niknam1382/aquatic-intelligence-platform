@@ -6,6 +6,8 @@ from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator
 from django.db import models
 
+from apps.l0.core.search import normalize_text
+
 LANGUAGES = [("fa", "Persian"), ("en", "English")]
 
 slug_validator = RegexValidator(
@@ -189,6 +191,16 @@ class ProductTranslation(models.Model):
     care_summary = models.TextField(blank=True)
     seo_title = models.CharField(max_length=200, blank=True)
     seo_description = models.CharField(max_length=320, blank=True)
+    search_text = models.TextField(blank=True, editable=False)
+
+    def save(self, *args, **kwargs):
+        self.search_text = normalize_text(
+            " ".join([self.name or "", self.short_description or "", self.description or ""])
+        )
+        update_fields = kwargs.get("update_fields")
+        if update_fields is not None:
+            kwargs["update_fields"] = set(update_fields) | {"search_text"}
+        super().save(*args, **kwargs)
 
     class Meta:
         db_table = "catalog_producttranslation"

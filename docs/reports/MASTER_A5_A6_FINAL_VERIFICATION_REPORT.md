@@ -55,11 +55,20 @@ Local exact-source static checks: compileall pass; Ruff pass; MyPy success (230 
 
 - ODD-09 scientific review remains disabled for species and knowledge; ODD-10 AI retention unset so purge skips; live AI provider and live GSC API unavailable by default; fake adapters restricted to test/debug/acceptance.
 - ODD-02/03/04/17/18/26/28 and all commerce/payment gates remain closed; no public deployment; no A7/Priority C work.
-- Residual A5 unfixed Debian 12 container vulnerabilities (2 CRITICAL, 15 HIGH disclosed) are not resolved by A6; base image unchanged; public production remains not approved.
-- Docker engine outage blocks local Postgres/Redis-based tests and local container scans; all verification relies on remote GitHub Actions.
-- A6 browser check covers public pages, compatibility form, guest assistant, redirects and keyboard skip link; staff management pages are covered by Django tests, not browser automation.
+- Superseded by the continuation acceptance below: the production base image moved to Debian 13 Trixie and the two CRITICAL findings are removed; the Docker engine is reachable again.
+- 15 unique unfixed HIGH CVEs remain in the Debian 13 base and are disclosed in `docs/reports/A6_CONTAINER_SECURITY_REMEDIATION_REPORT.md`; public production remains not approved.
+- A6 browser check now covers owner login, species/knowledge management lifecycles, aquarium workflow, growth audit/learning, and AI configuration (12 steps), in addition to public pages, compatibility, guest assistant, redirects, and skip link.
 
 ## 7. Final repository status
 
 - Branch `phase/a6-intelligence-2026-12-19` with all A6 source, tests, CI wiring, documentation and reports committed and pushed; final docs commit verified by remote CI (see `AUTONOMOUS_PROGRESS.md` for final run ID).
 - Working tree clean after the final commit. A6 stash disposed only if every stash change is confirmed present in the pushed branch and CI is green.
+
+## 8. Continuation acceptance addendum (2026-12-19)
+
+- Checkpoint before edits: tag `checkpoint/a6-pre-acceptance-08a40fa` at `08a40fa0d614066a233e2c84e05bb490482e5d77` (pushed).
+- Container security remediation: see `docs/reports/A6_CONTAINER_SECURITY_REMEDIATION_REPORT.md`. Bookworm baseline 255 findings (2 CRITICAL, 17 HIGH rows); final pinned Debian 13 image 202 findings (0 CRITICAL, 51 HIGH rows / 15 unique unfixed CVEs); fixable gate exit 0. Full baseline/final Trivy JSON and CycloneDX SBOMs are in `docs/reports/artifacts/a6-acceptance/`.
+- Search quality benchmark: see `docs/reports/A6_SEARCH_QUALITY_BENCHMARK_REPORT.md`. 23-query Persian/English corpus; all measured precision@5, recall@5, MRR@5, nDCG@5 are 1.000 overall and for every surface and language. Fixed no-match full-text filtering (`ts_rank` epsilon) and added reproducible pytest coverage.
+- Browser E2E: see section 6 of `docs/reports/A6_BROWSER_AND_E2E_REPORT.md`. Local run on final code passed 12 workflow steps and 36 viewport cases with zero console/page/request errors; local axe check passed 20 cases.
+- Local full pytest passed on disposable PostgreSQL 18.7 + Redis 8.2.13. Remote CI result for the continuation commit is recorded in `AUTONOMOUS_PROGRESS.md`.
+- Residual risk: 15 unique HIGH CVEs remain unfixed by Debian 13 at scan time; public production stays prohibited until owner acceptance and green CI on the final commit.
