@@ -27,6 +27,7 @@ from apps.l2.knowledge import services as knowledge_services  # noqa: E402
 from apps.l2.species import queries as species_queries  # noqa: E402
 from apps.l2.species import services as species_services  # noqa: E402
 from apps.l2.species.models import SpeciesProfile  # noqa: E402
+from apps.l3.assistant import retrieval  # noqa: E402
 from apps.l3.compatibility import services as compatibility_services  # noqa: E402
 from apps.l3.compatibility.models import RuleSet  # noqa: E402
 
@@ -166,10 +167,20 @@ def main() -> None:
         owner, "Neocaridina davidi", "a6-neocaridina-fa", "a6-neocaridina-en", ("18", "26")
     )
     second = ensure_species(
-        owner, "Betta splendens", "a6-betta-fa", "a6-betta-en", ("24", "30")
+        owner, "Betta splendens", "a6-betta-fa", "a6-betta-en", ("28", "34")
     )
     article = ensure_article(owner)
     version = ensure_ruleset(owner, first, second)
+    # Index public content for permission-filtered RAG (also done by the outbox worker).
+    retrieval.index_species_profile(first["public_id"])
+    retrieval.index_species_profile(second["public_id"])
+    from apps.l2.knowledge.models import KnowledgeArticle
+
+    published_article = KnowledgeArticle.objects.filter(
+        translations__language_code="fa", translations__slug=article["fa_slug"]
+    ).first()
+    if published_article is not None:
+        retrieval.index_knowledge_article(published_article.public_id)
     payload = {
         "species_fa_slug": "a6-neocaridina-fa",
         "species_en_slug": "a6-neocaridina-en",

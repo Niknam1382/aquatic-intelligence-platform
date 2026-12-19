@@ -23,8 +23,8 @@ from django.conf import settings
 WORKFLOW_ALLOWED_SOURCES: dict[str, tuple[str, ...]] = {
     "aquatic_expert": ("knowledge", "species", "product", "store_page"),
     "shopping": ("product", "species", "knowledge"),
-    "aquarium_advisor": ("knowledge", "species", "product"),
-    "order_assistant": ("knowledge", "store_page"),
+    "aquarium_advisor": ("knowledge", "species", "product", "aquarium"),
+    "order_assistant": ("knowledge", "store_page", "order"),
 }
 
 SYSTEM_PROMPTS: dict[str, dict[str, str]] = {

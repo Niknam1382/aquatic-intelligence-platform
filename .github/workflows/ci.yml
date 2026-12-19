@@ -201,6 +201,7 @@ jobs:
       CACHE_KEY_PREFIX: aip-ci
       AIP_COMMERCE_CHECKOUT_ENABLED: "true"
       AIP_PAYMENT_TEST_ADAPTER_ENABLED: "true"
+      AIP_AI_FAKE_ADAPTER_ENABLED: "true"
 
     steps:
       - name: Checkout
@@ -277,6 +278,10 @@ jobs:
 
       - name: Run accessibility checks (axe-core, WCAG A/AA)
         run: node tools/a11y_check.mjs --base-url http://127.0.0.1:8010 --out-dir docs/reports/artifacts/a5-browser-ci/a11y --paths "/fa/,/en/,/fa/catalog/,/fa/cart/,/fa/account/login/,/fa/species/,/en/species/,/fa/knowledge/,/fa/compatibility/,/fa/assistant/"
+
+      - name: Stop local web server
+        if: always()
+        run: pkill -f "manage.py runserver" || true
 
       - name: Upload browser artifacts
         if: always()
@@ -393,6 +398,10 @@ jobs:
 
       - name: Run MFA and operations dashboard browser workflow
         run: node tools/mfa_browser_check.mjs --base-url http://127.0.0.1:8023 --out-dir docs/reports/artifacts/a5-browser-ci/mfa
+
+      - name: Stop local web server
+        if: always()
+        run: pkill -f "manage.py runserver" || true
 
       - name: Upload MFA browser artifacts
         if: always()

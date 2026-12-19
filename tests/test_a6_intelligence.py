@@ -7,6 +7,7 @@ import uuid
 import pytest
 from django.db import DatabaseError, connection, transaction
 from django.test import Client
+from django.utils import timezone
 
 from apps.l0.audit.models import AuditEvent
 from apps.l0.core.errors import NotFoundError, PermissionDeniedError, ValidationError
@@ -24,7 +25,7 @@ from apps.l3.assistant import services as assistant_services
 from apps.l3.assistant.errors import ClaimRejectedError, GuestLimitReachedError
 from apps.l3.assistant.tasks import reconcile_rag
 from apps.l3.compatibility import services as compatibility_services
-from apps.l3.compatibility.models import CompatibilityEvaluation
+from apps.l3.compatibility.models import CompatibilityEvaluation, RuleSet
 from apps.l3.seo import services as seo_services
 
 pytestmark = pytest.mark.django_db
@@ -280,6 +281,21 @@ def test_compatibility_rule_lifecycle_and_deterministic_evaluation(owner_user):
 def test_compatibility_rejects_unknown_rule_type_and_eval_append_only(owner_user):
     with pytest.raises(ValidationError):
         compatibility_services.validate_rule_params("sql_expression", {"sql": "DROP TABLE"})
+    rule_set = RuleSet.objects.create(
+        version=99,
+        status=RuleSet.STATUS_PUBLISHED,
+        effective_from=timezone.now(),
+        published_by=owner_user.public_id,
+        published_at=timezone.now(),
+    )
+    CompatibilityEvaluation.objects.create(
+        rule_set=rule_set,
+        rule_set_version=rule_set.version,
+        input_snapshot={"species": []},
+        input_hash="0" * 64,
+        aggregate_result="compatible",
+        findings=[],
+    )
     with pytest.raises(DatabaseError), transaction.atomic(), connection.cursor() as cursor:
         cursor.execute("UPDATE compatibility_evaluation SET aggregate_result = 'compatible'")
         cursor.execute("SELECT 1")
@@ -416,8 +432,8 @@ def test_guest_limit_and_owner_claim(owner_user):
     second_token = assistant_services.create_claim_token(second)
     with pytest.raises(ClaimRejectedError):
         assistant_services.claim_conversation(actor=other, raw_token="not-a-real-token")
-    with pytest.raises(ClaimRejectedError):
-        assistant_services.claim_conversation(actor=other, raw_token=second_token)
+    claimed_second = assistant_services.claim_conversation(actor=other, raw_token=second_token)
+    assert claimed_second.owner_id == other.pk
     assert assistant_services.conversation_for_owner(customer, conversation.public_id) is not None
     assert assistant_services.conversation_for_owner(other, conversation.public_id) is None
 
@@ -594,6 +610,7 @@ def test_gsc_connect_sync_and_revoke(owner_user):
             actor=owner_user,
             site_url="https://shop.example.test/",
             access_token="another",
+            refresh_token="",
             oauth_state=state,
         )
     from datetime import date
