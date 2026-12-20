@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="accounting-title">
+  <p><a href="/{{ language }}/manage/">{% trans "Management" %}</a></p>
+  <h1 id="accounting-title" class="section-title">{% trans "Business accounting" %}</h1>
+  <nav aria-label="{% trans 'Accounting sections' %}">
+    <ul class="check-list">
+      <li><a href="/{{ language }}/manage/accounting/accounts/">{% trans "Chart of accounts" %}</a></li>
+      <li><a href="/{{ language }}/manage/accounting/expenses/">{% trans "Expenses" %}</a></li>
+      <li><a href="/{{ language }}/manage/accounting/invoices/">{% trans "Supplier invoices" %}</a></li>
+      <li><a href="/{{ language }}/manage/accounting/entries/">{% trans "Journal entries" %}</a></li>
+      <li><a href="/{{ language }}/manage/accounting/issues/">{% trans "Reconciliation" %}</a></li>
+      <li><a href="/{{ language }}/manage/accounting/snapshots/">{% trans "Period snapshots" %}</a></li>
+    </ul>
+  </nav>
+  <h2 class="section-title">{% trans "Trial balance (IRR)" %}</h2>
+  <p class="card-text">{% trans "Debits" %}: {{ summary.trial_balance.total_debit_rial }} · {% trans "Credits" %}: {{ summary.trial_balance.total_credit_rial }} · {% if summary.trial_balance.balanced %}{% trans "Balanced" %}{% else %}{% trans "Unbalanced" %}{% endif %}</p>
+  <ul class="check-list">
+    {% for row in summary.trial_balance.rows %}
+      <li>{{ row.account_code }} {{ row.account_name }} ({{ row.account_type }}): {% trans "Dr" %} {{ row.debit_rial }} / {% trans "Cr" %} {{ row.credit_rial }} → {{ row.balance_rial }}</li>
+    {% empty %}<li>{% trans "No posted entries yet." %}</li>{% endfor %}
+  </ul>
+  <h2 class="section-title">{% trans "Profit and loss (gated)" %}</h2>
+  <p class="card-text">{% trans "Revenue (posted)" %}: {{ summary.profit_and_loss.revenue_total_rial }} · {% trans "Expenses" %}: {{ summary.profit_and_loss.expense_total_rial }} · {% trans "Net" %}: {{ summary.profit_and_loss.net_result_rial }}</p>
+  <p class="card-text">{% trans "Policy" %}: {{ summary.profit_and_loss.revenue_recognition_policy }}</p>
+  <h2 class="section-title">{% trans "Cash flow" %}</h2>
+  <p class="card-text">{% trans "Inflow" %}: {{ summary.cash_flow.total_inflow_rial }} · {% trans "Outflow" %}: {{ summary.cash_flow.total_outflow_rial }} · {% trans "Net" %}: {{ summary.cash_flow.net_cash_change_rial }}</p>
+  <h2 class="section-title">{% trans "Inventory ledger position" %}</h2>
+  <p class="card-text">{{ summary.inventory_ledger.ledger_balance_rial }} IRR — {{ summary.inventory_ledger.valuation_status }}</p>
+  <h2 class="section-title">{% trans "Reconciliation" %}</h2>
+  <p class="card-text">{% trans "Open issues" %}: {{ summary.reconciliation.open_total }} · {% trans "High severity" %}: {{ summary.reconciliation.high_severity_open }} · {% trans "Open alerts" %}: {{ summary.reconciliation.open_alerts }}</p>
+  <p class="card-text">{% trans "Open decisions remain policy gates" %}: {{ summary.reconciliation.open_decisions|join:", " }}</p>
+  {% if alerts %}
+    <h2 class="section-title">{% trans "Alerts" %}</h2>
+    <ul class="check-list">{% for alert in alerts %}<li>{{ alert.severity }} — {{ alert.message }} ({{ alert.status }})</li>{% endfor %}</ul>
+  {% endif %}
+</section>
+{% endblock %}

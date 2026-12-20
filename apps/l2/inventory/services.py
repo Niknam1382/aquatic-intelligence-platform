@@ -302,6 +302,19 @@ def _movement_event(
                 "movement_id": str(first.public_id),
                 "inventory_item_id": str(first.inventory_item.product_id),
                 "quantity": first.quantity,
+                "unit_cost_rial": first.unit_cost_rial,
+                "cost_total_rial": first.cost_total_rial,
+                "cost_source": first.cost_source,
+                "batch_ref": str(
+                    first.pool.batch_ref
+                    if first.pool is not None and first.pool.batch_ref is not None
+                    else (first.unit.batch_ref if first.unit is not None and first.unit.batch_ref else None)
+                )
+                if (
+                    (first.pool is not None and first.pool.batch_ref is not None)
+                    or (first.unit is not None and first.unit.batch_ref is not None)
+                )
+                else None,
             },
             event_id=uuid.uuid5(uuid.NAMESPACE_URL, f"inventory.mortality_recorded:{first.public_id}"),
         )
@@ -2472,6 +2485,100 @@ def record_shortfall(
             },
         )
     return shortfall
+
+
+UNIT_STATE_FROM_READINESS = {
+    READINESS_IN_QUARANTINE: UNIT_QUARANTINED,
+    READINESS_ACCLIMATING: UNIT_ACCLIMATING,
+    READINESS_TEMPORARILY_UNAVAILABLE: UNIT_UNAVAILABLE,
+    READINESS_DAMAGED: UNIT_DAMAGED,
+    READINESS_READY_FOR_SALE: UNIT_AVAILABLE,
+}
+
+
+def set_readiness(
+    *,
+    actor: Any,
+    state: str,
+    reason: str,
+    animal_ref: Any = None,
+    batch_ref: Any = None,
+    quantity: int | None = None,
+    idempotency_key: str | None = None,
+) -> Any:
+    """Livestock/breeding readiness request surface (inventory owns stock state).
+
+    For an animal, maps the readiness class to the matching unit state and
+    calls reclassify_unit. For a batch, moves free pool quantity into one pool
+    per requested readiness class through reclassify_pools (paired transfer).
+    Reserved/committed quantity is never reclassified.
+    """
+    actor_id = _actor_uuid(actor, "inventory.adjust")
+    _, _actor_type = _trusted_actor(actor, "inventory.adjust")
+    clean_reason = _reason(reason)
+    if state not in UNIT_STATE_FROM_READINESS:
+        raise ValidationError("Unsupported readiness state for a readiness request.")
+    if bool(animal_ref) == bool(batch_ref):
+        raise ValidationError("Exactly one of animal_ref or batch_ref is required.")
+    if animal_ref is not None:
+        animal = _uuid(animal_ref, "animal_ref")
+        unit = StockUnit.objects.filter(animal_ref=animal).first()
+        if unit is None:
+            raise NotFoundError("Stock unit not found for animal_ref.")
+        target_state = UNIT_STATE_FROM_READINESS[state]
+        if unit.state == target_state:
+            return unit
+        key = idempotency_key or f"readiness:{animal}:{state}"
+        return reclassify_unit(
+            actor=actor,
+            unit_id=unit.pk,
+            target_state=target_state,
+            reason=clean_reason,
+            idempotency_key=key,
+        )
+    batch = _uuid(batch_ref, "batch_ref")
+    pools = list(
+        StockPool.objects.select_for_update().filter(batch_ref=batch).order_by("id")
+    )
+    if not pools:
+        raise NotFoundError("No stock pools found for batch_ref.")
+    remaining = _positive_int(quantity, "quantity") if quantity is not None else None
+    moved: list[StockPool] = []
+    for pool in pools:
+        if remaining is not None and remaining <= 0:
+            break
+        if pool.readiness_class == state:
+            continue
+        free = pool.on_hand - pool.reserved - pool.committed
+        if free <= 0:
+            continue
+        move_qty = free if remaining is None else min(free, remaining)
+        key = f"{(idempotency_key or f'readiness:{batch}:{state}')}:{pool.pk}"
+        target = reclassify_pools(
+            actor=actor,
+            source_pool_id=pool.pk,
+            target_readiness_class=state,
+            quantity=move_qty,
+            reason=clean_reason,
+            idempotency_key=key,
+        )
+        moved.append(target)
+        if remaining is not None:
+            remaining -= move_qty
+        if target not in moved[:-1]:
+            pass
+    if remaining is not None and remaining > 0:
+        raise ConflictError("Not enough free stock quantity for the readiness request.")
+    if not moved:
+        existing = [p for p in pools if p.readiness_class == state]
+        if existing:
+            return existing
+        raise ConflictError(
+            "No free stock quantity can be reclassified; reserved or committed stock is locked."
+        )
+    if actor_id is None:
+        return moved
+    return moved
 
 
 def operations_summary() -> dict[str, Any]:

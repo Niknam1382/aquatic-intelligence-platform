@@ -256,3 +256,127 @@ source_modules = [
     "apps.l3.seo",
 ]
 forbidden_modules = ["apps.l0.observability", "config"]
+
+[[tool.importlinter.contracts]]
+name = "A7 livestock owns identity/health/passport; lower layers and inventory services only"
+type = "forbidden"
+source_modules = ["apps.l2.livestock"]
+allow_indirect_imports = true
+forbidden_modules = [
+    "apps.l0.observability",
+    "apps.l2.catalog",
+    "apps.l2.orders",
+    "apps.l2.payments",
+    "apps.l2.breeding",
+    "apps.l3",
+    "apps.l4",
+    "config",
+]
+
+[[tool.importlinter.contracts]]
+name = "A7 breeding owns cycles/costs and never imports commerce, support, accounting, reporting or private ledger"
+type = "forbidden"
+source_modules = ["apps.l2.breeding"]
+allow_indirect_imports = true
+forbidden_modules = [
+    "apps.l0.observability",
+    "apps.l2.catalog",
+    "apps.l2.orders",
+    "apps.l2.payments",
+    "apps.l2.livestock",
+    "apps.l3",
+    "apps.l4",
+    "config",
+]
+
+[[tool.importlinter.contracts]]
+name = "A7 support owns DOA/support records and never imports payments, inventory, accounting, reporting or private ledger"
+type = "forbidden"
+source_modules = ["apps.l3.support"]
+forbidden_modules = [
+    "apps.l0.observability",
+    "apps.l2.catalog",
+    "apps.l2.inventory",
+    "apps.l2.payments",
+    "apps.l3.assistant",
+    "apps.l4",
+    "config",
+]
+
+[[tool.importlinter.contracts]]
+name = "A7 accounting never imports commerce models, other A7 modules, observability or config"
+type = "forbidden"
+source_modules = ["apps.l4.accounting"]
+forbidden_modules = [
+    "apps.l0.observability",
+    "apps.l2.catalog",
+    "apps.l2.orders",
+    "apps.l2.payments",
+    "apps.l2.inventory",
+    "apps.l2.breeding",
+    "apps.l2.livestock",
+    "apps.l3",
+    "apps.l4.reporting",
+    "apps.l4.private_ledger",
+    "config",
+]
+
+[[tool.importlinter.contracts]]
+name = "A7 reporting is read-only and never imports private ledger, observability or config"
+type = "forbidden"
+source_modules = ["apps.l4.reporting"]
+forbidden_modules = [
+    "apps.l0.observability",
+    "apps.l3.assistant",
+    "apps.l4.private_ledger",
+    "config",
+]
+
+[[tool.importlinter.contracts]]
+name = "A7 private ledger imports only audit and identity; no business modules, worker, media or config"
+type = "forbidden"
+source_modules = ["apps.l4.private_ledger"]
+allow_indirect_imports = true
+forbidden_modules = [
+    "apps.l0.jobs",
+    "apps.l0.observability",
+    "apps.l0.media",
+    "apps.l0.core",
+    "apps.l2",
+    "apps.l3",
+    "apps.l4.accounting",
+    "apps.l4.reporting",
+    "config",
+]
+
+[[tool.importlinter.contracts]]
+name = "No module imports private ledger except its own URLs wiring"
+type = "forbidden"
+source_modules = [
+    "apps.l0",
+    "apps.l1",
+    "apps.l2",
+    "apps.l3",
+    "apps.l4.accounting",
+    "apps.l4.reporting",
+]
+forbidden_modules = ["apps.l4.private_ledger"]
+
+[[tool.importlinter.contracts]]
+name = "A7 AI, catalog and knowledge never import accounting, reporting or private ledger"
+type = "forbidden"
+source_modules = ["apps.l3.assistant", "apps.l2.catalog", "apps.l2.knowledge"]
+forbidden_modules = ["apps.l4.accounting", "apps.l4.reporting", "apps.l4.private_ledger"]
+
+[[tool.importlinter.contracts]]
+name = "A7 inventory never imports livestock, breeding, support, accounting, reporting or private ledger"
+type = "forbidden"
+source_modules = ["apps.l2.inventory"]
+forbidden_modules = [
+    "apps.l2.livestock",
+    "apps.l2.breeding",
+    "apps.l3.support",
+    "apps.l4.accounting",
+    "apps.l4.reporting",
+    "apps.l4.private_ledger",
+]

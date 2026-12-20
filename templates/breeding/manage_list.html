@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="breeding-title">
+  <p><a href="/{{ language }}/manage/">{% trans "Management" %}</a></p>
+  <h1 id="breeding-title" class="section-title">{% trans "Manage breeding" %}</h1>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if can_manage %}
+    <h2 class="section-title">{% trans "New colony" %}</h2>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="create_colony">
+      <label for="bc-name">{% trans "Colony name" %}</label>
+      <input id="bc-name" name="name" required maxlength="200">
+      <label for="bc-start">{% trans "Start date" %}</label>
+      <input id="bc-start" name="start_date" type="date" required>
+      <label for="bc-source">{% trans "Source" %}</label>
+      <input id="bc-source" name="source_text" maxlength="300">
+      <button type="submit" class="btn-primary">{% trans "Create colony" %}</button>
+    </form>
+    <h2 class="section-title">{% trans "New breeding cycle" %}</h2>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="create_cycle">
+      <label for="by-colony">{% trans "Colony" %}</label>
+      <select id="by-colony" name="colony_id" required>
+        {% for colony in colonies %}<option value="{{ colony.public_id }}">{{ colony.name }}</option>{% endfor %}
+      </select>
+      <label for="by-name">{% trans "Cycle name" %}</label>
+      <input id="by-name" name="name" required maxlength="200">
+      <label for="by-start">{% trans "Start date" %}</label>
+      <input id="by-start" name="start_date" type="date" required>
+      <button type="submit" class="btn-primary">{% trans "Create cycle" %}</button>
+    </form>
+    <h2 class="section-title">{% trans "New breeding batch" %}</h2>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="create_batch">
+      <label for="bb-cycle">{% trans "Cycle" %}</label>
+      <select id="bb-cycle" name="cycle_id" required>
+        {% for cycle in cycles %}<option value="{{ cycle.public_id }}">{{ cycle.colony.name }} — {{ cycle.name }}</option>{% endfor %}
+      </select>
+      <label for="bb-entry">{% trans "Entry date" %}</label>
+      <input id="bb-entry" name="entry_date" type="date" required>
+      <label for="bb-code">{% trans "Public code (optional)" %}</label>
+      <input id="bb-code" name="public_code" maxlength="64">
+      <label for="bb-product">{% trans "Product reference UUID (optional)" %}</label>
+      <input id="bb-product" name="product_ref" maxlength="36">
+      <label for="bb-color">{% trans "Color" %}</label>
+      <input id="bb-color" name="color" maxlength="120">
+      <label for="bb-grade">{% trans "Grade" %}</label>
+      <input id="bb-grade" name="grade" maxlength="64">
+      <button type="submit" class="btn-primary">{% trans "Create batch" %}</button>
+    </form>
+  {% endif %}
+  <h2 class="section-title">{% trans "Colonies" %}</h2>
+  {% if colonies %}
+    <ul class="check-list">{% for colony in colonies %}<li>{{ colony.name }} — {{ colony.start_date }} · {{ colony.status }}</li>{% endfor %}</ul>
+  {% else %}<p class="empty-state">{% trans "No colonies yet." %}</p>{% endif %}
+  <h2 class="section-title">{% trans "Batches" %}</h2>
+  {% if batches %}
+    <ul class="check-list">
+      {% for batch in batches %}
+        <li><a href="/{{ language }}/manage/breeding/batch/{{ batch.public_id }}/">{{ batch.public_code }}</a> — {{ batch.cycle.colony.name }} · {{ batch.status }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}<p class="empty-state">{% trans "No breeding batches yet." %}</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="widgets-title">
+  <p><a href="/{{ language }}/manage/reports/">{% trans "Reports" %}</a></p>
+  <h1 id="widgets-title" class="section-title">{% trans "Dashboard widgets" %}</h1>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if message %}<p class="card-text" role="status">{{ message }}</p>{% endif %}
+  {% if can_manage %}
+    <form method="post" class="commerce-form">
+      {% csrf_token %}
+      <label for="wd-role">{% trans "Role" %}</label>
+      <select id="wd-role" name="role_code" required>
+        {% for role in roles %}<option value="{{ role.code }}">{{ role.code }}</option>{% endfor %}
+      </select>
+      <label for="wd-widget">{% trans "Widget" %}</label>
+      <select id="wd-widget" name="widget_code" required>
+        {% for code, label in widget_options %}<option value="{{ code }}">{{ label }}</option>{% endfor %}
+      </select>
+      <label for="wd-position">{% trans "Position" %}</label>
+      <input id="wd-position" name="position" value="0" inputmode="numeric">
+      <label for="wd-enabled">{% trans "Enabled" %}</label>
+      <input id="wd-enabled" name="enabled" type="checkbox" checked>
+      <button type="submit" class="btn-primary">{% trans "Save widget setting" %}</button>
+    </form>
+  {% endif %}
+  {% if configs %}
+    <ul class="check-list">
+      {% for config in configs %}
+        <li>{{ config.role.code }} · {{ config.widget_code }} · {% if config.enabled %}{% trans "enabled" %}{% else %}{% trans "disabled" %}{% endif %} · {% trans "position" %} {{ config.position }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}<p class="empty-state">{% trans "No widget settings yet." %}</p>{% endif %}
+</section>
+{% endblock %}

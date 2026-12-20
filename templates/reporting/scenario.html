@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="scenario-title">
+  <p><a href="/{{ language }}/manage/reports/">{% trans "Reports" %}</a></p>
+  <h1 id="scenario-title" class="section-title">{% trans "Deterministic scenario" %}</h1>
+  <p class="card-text">{% trans "A scenario applies a percentage change to an existing report total. It is not a forecast." %}</p>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" class="commerce-form">
+    {% csrf_token %}
+    <label for="sc-base">{% trans "Base report" %}</label>
+    <select id="sc-base" name="base_report_type">
+      {% for code, label in scenario_bases %}<option value="{{ code }}"{% if code == base_report_type %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    <label for="sc-change">{% trans "Change percent (-100 to 100)" %}</label>
+    <input id="sc-change" name="change_percent" value="{{ change_percent }}" inputmode="decimal" required>
+    <label for="sc-from">{% trans "Date from" %}</label>
+    <input id="sc-from" name="date_from" type="date" value="{{ filters.date_from }}">
+    <label for="sc-to">{% trans "Date to" %}</label>
+    <input id="sc-to" name="date_to" type="date" value="{{ filters.date_to }}">
+    <button type="submit" class="btn-primary">{% trans "Calculate scenario" %}</button>
+  </form>
+  {% if result %}
+    <article class="card" aria-labelledby="sc-result">
+      <h2 id="sc-result" class="section-title">{{ result.base_label }}</h2>
+      <ul class="check-list">
+        <li>{% trans "Base value" %}: {{ result.base_value_rial }} {{ result.currency_code }}</li>
+        <li>{% trans "Change" %}: {{ result.change_percent }}%</li>
+        <li>{% trans "Projected delta" %}: {{ result.projected_delta_rial }} {{ result.currency_code }}</li>
+        <li>{% trans "Projected value" %}: {{ result.projected_value_rial }} {{ result.currency_code }}</li>
+        <li>{% trans "Method" %}: {{ result.method }}</li>
+      </ul>
+      <ul class="check-list">
+        {% for item in result.assumptions %}<li>{{ item }}</li>{% endfor %}
+        {% for item in result.limitations %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </article>
+  {% endif %}
+</section>
+{% endblock %}

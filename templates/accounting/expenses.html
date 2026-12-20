@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="expenses-title">
+  <p><a href="/{{ language }}/manage/accounting/">{% trans "Accounting" %}</a></p>
+  <h1 id="expenses-title" class="section-title">{% trans "Expenses" %}</h1>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if message %}<p class="card-text" role="status">{{ message }}</p>{% endif %}
+  {% if can_expenses %}
+    <form method="post" class="commerce-form">
+      {% csrf_token %}
+      <label for="ex-category">{% trans "Category" %}</label>
+      <select id="ex-category" name="category">
+        <option value="operating">{% trans "Operating" %}</option>
+        <option value="rent">{% trans "Rent" %}</option>
+        <option value="utilities">{% trans "Utilities" %}</option>
+        <option value="salaries">{% trans "Salaries" %}</option>
+        <option value="supplies">{% trans "Supplies" %}</option>
+        <option value="marketing">{% trans "Marketing" %}</option>
+        <option value="maintenance">{% trans "Maintenance" %}</option>
+        <option value="other">{% trans "Other" %}</option>
+      </select>
+      <label for="ex-date">{% trans "Expense date" %}</label>
+      <input id="ex-date" name="expense_date" type="date" required>
+      <label for="ex-amount">{% trans "Amount in Rial" %}</label>
+      <input id="ex-amount" name="amount_rial" inputmode="numeric" required>
+      <label for="ex-desc">{% trans "Description" %}</label>
+      <input id="ex-desc" name="description" required maxlength="500">
+      <label for="ex-credit">{% trans "Paid from account code" %}</label>
+      <input id="ex-credit" name="credit_account_code" value="1000" maxlength="32">
+      <button type="submit" class="btn-primary">{% trans "Record expense" %}</button>
+    </form>
+  {% endif %}
+  {% if expenses %}
+    <ul class="check-list">
+      {% for expense in expenses %}<li>{{ expense.expense_date }} — {{ expense.category }}: {{ expense.amount_rial }} IRR — {{ expense.description }}</li>{% endfor %}
+    </ul>
+  {% else %}<p class="empty-state">{% trans "No expenses yet." %}</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="reauth-title">
+  <h1 id="reauth-title" class="section-title">{% trans "Confirm your password" %}</h1>
+  <p class="card-text">{% trans "Recent password confirmation is required to open the owner private ledger." %}</p>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="/owner/ledger/reauth/" class="commerce-form">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <label for="pl-password">{% trans "Password" %}</label>
+    <input id="pl-password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit" class="btn-primary">{% trans "Confirm" %}</button>
+  </form>
+</section>
+{% endblock %}

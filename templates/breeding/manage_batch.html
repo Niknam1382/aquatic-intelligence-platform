@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="bby-title">
+  <p><a href="/{{ language }}/manage/breeding/">{% trans "Breeding" %}</a></p>
+  <h1 id="bby-title" class="section-title">{{ batch.public_code }}</h1>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if message %}<p class="card-text" role="status">{{ message }}</p>{% endif %}
+  <dl class="check-list">
+    <dt>{% trans "Colony / cycle" %}</dt><dd>{{ batch.cycle.colony.name }} / {{ batch.cycle.name }}</dd>
+    <dt>{% trans "Entry date" %}</dt><dd>{{ batch.entry_date }}</dd>
+    <dt>{% trans "Color / grade" %}</dt><dd>{{ batch.color }} / {{ batch.grade }}</dd>
+    <dt>{% trans "Status" %}</dt><dd>{{ batch.status }}</dd>
+    <dt>{% trans "Population estimate" %}</dt><dd>{{ batch.population_estimate }}</dd>
+    <dt>{% trans "Inventory pools" %}</dt><dd>{{ batch.inventory_pool_ids }}</dd>
+  </dl>
+  {% if can_manage %}
+    <h2 class="section-title">{% trans "Parent link" %}</h2>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}<input type="hidden" name="action" value="link_parent">
+      <label for="pl-role">{% trans "Role" %}</label>
+      <select id="pl-role" name="role"><option value="sire">{% trans "Sire" %}</option><option value="dam">{% trans "Dam" %}</option><option value="parent">{% trans "Parent" %}</option></select>
+      <label for="pl-label">{% trans "Parent label" %}</label>
+      <input id="pl-label" name="parent_label" maxlength="200">
+      <button type="submit" class="btn-primary">{% trans "Link parent" %}</button>
+    </form>
+    <h2 class="section-title">{% trans "Population estimate" %}</h2>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}<input type="hidden" name="action" value="record_estimate">
+      <label for="pe-count">{% trans "Estimated count" %}</label>
+      <input id="pe-count" name="estimated_count" inputmode="numeric" required>
+      <label for="pe-note">{% trans "Note" %}</label>
+      <input id="pe-note" name="note" maxlength="300">
+      <button type="submit" class="btn-primary">{% trans "Record estimate" %}</button>
+    </form>
+    <h2 class="section-title">{% trans "Raising cost (raw fact, no allocation)" %}</h2>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}<input type="hidden" name="action" value="record_cost">
+      <label for="co-date">{% trans "Cost date" %}</label>
+      <input id="co-date" name="cost_date" type="date" required>
+      <label for="co-category">{% trans "Category" %}</label>
+      <select id="co-category" name="category">
+        <option value="food">{% trans "Food" %}</option><option value="water">{% trans "Water" %}</option><option value="electricity">{% trans "Electricity" %}</option><option value="equipment">{% trans "Equipment" %}</option><option value="labor">{% trans "Labor" %}</option><option value="quarantine">{% trans "Quarantine" %}</option><option value="substrate">{% trans "Substrate" %}</option><option value="medication">{% trans "Medication" %}</option><option value="other">{% trans "Other" %}</option>
+      </select>
+      <label for="co-amount">{% trans "Amount in Rial" %}</label>
+      <input id="co-amount" name="amount_rial" inputmode="numeric" required>
+      <label for="co-kind">{% trans "Direct or shared" %}</label>
+      <select id="co-kind" name="direct_or_shared"><option value="direct">{% trans "Direct" %}</option><option value="shared">{% trans "Shared" %}</option></select>
+      <button type="submit" class="btn-primary">{% trans "Record cost" %}</button>
+    </form>
+    <h2 class="section-title">{% trans "Water parameter" %}</h2>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}<input type="hidden" name="action" value="record_water">
+      <label for="wa-param">{% trans "Parameter" %}</label>
+      <select id="wa-param" name="parameter"><option value="temperature">{% trans "Temperature" %}</option><option value="ph">{% trans "pH" %}</option><option value="gh">{% trans "GH" %}</option><option value="kh">{% trans "KH" %}</option><option value="tds">{% trans "TDS" %}</option><option value="ammonia">{% trans "Ammonia" %}</option><option value="nitrite">{% trans "Nitrite" %}</option><option value="nitrate">{% trans "Nitrate" %}</option></select>
+      <label for="wa-value">{% trans "Value" %}</label>
+      <input id="wa-value" name="value" required>
+      <button type="submit" class="btn-primary">{% trans "Record water parameter" %}</button>
+    </form>
+    <h2 class="section-title">{% trans "Mortality record" %}</h2>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}<input type="hidden" name="action" value="record_mortality">
+      <label for="mo-qty">{% trans "Quantity" %}</label>
+      <input id="mo-qty" name="quantity" inputmode="numeric" required>
+      <label for="mo-note">{% trans "Note" %}</label>
+      <input id="mo-note" name="note" maxlength="300">
+      <button type="submit" class="btn-primary">{% trans "Record mortality" %}</button>
+    </form>
+    <h2 class="section-title">{% trans "Mark sale ready" %}</h2>
+    <p class="card-text">{% trans "Creates one canonical inventory pool set through the inventory intake service. Retries are idempotent." %}</p>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}<input type="hidden" name="action" value="mark_sale_ready">
+      <label for="sr-product">{% trans "Product reference UUID" %}</label>
+      <input id="sr-product" name="product_ref" maxlength="36" value="{{ batch.product_ref|default:'' }}">
+      <label for="sr-class">{% trans "Readiness class" %}</label>
+      <select id="sr-class" name="readiness_classes">
+        <option value="ready_for_sale">{% trans "Ready for sale" %}</option>
+        <option value="in_quarantine">{% trans "In quarantine" %}</option>
+        <option value="acclimating">{% trans "Acclimating" %}</option>
+      </select>
+      <label for="sr-qty">{% trans "Quantity" %}</label>
+      <input id="sr-qty" name="quantity" inputmode="numeric" required>
+      <button type="submit" class="btn-primary">{% trans "Mark sale ready" %}</button>
+    </form>
+  {% endif %}
+  <h2 class="section-title">{% trans "Population estimates" %}</h2>
+  {% if estimates %}
+    <ul class="check-list">{% for e in estimates %}<li>{{ e.estimated_at }} — {{ e.estimated_count }} {{ e.note }}</li>{% endfor %}</ul>
+  {% else %}<p class="empty-state">{% trans "No estimates yet." %}</p>{% endif %}
+  <h2 class="section-title">{% trans "Costs" %}</h2>
+  <p class="card-text">{% trans "Total (raw, no allocation)" %}: {{ cost_summary.total_rial }} IRR · {{ cost_summary.limitation }}</p>
+  {% if costs %}
+    <ul class="check-list">{% for cost in costs %}<li>{{ cost.cost_date }} — {{ cost.category }}: {{ cost.amount_rial }} IRR ({{ cost.direct_or_shared }})</li>{% endfor %}</ul>
+  {% else %}<p class="empty-state">{% trans "No costs recorded yet." %}</p>{% endif %}
+  <h2 class="section-title">{% trans "Water log" %}</h2>
+  {% if water_logs %}
+    <ul class="check-list">{% for log in water_logs %}<li>{{ log.recorded_at }} — {{ log.parameter }}: {{ log.value }}</li>{% endfor %}</ul>
+  {% else %}<p class="empty-state">{% trans "No water logs yet." %}</p>{% endif %}
+  <h2 class="section-title">{% trans "Mortality history" %}</h2>
+  {% if mortality %}
+    <ul class="check-list">{% for m in mortality %}<li>{{ m.recorded_at }} — {{ m.quantity }} {{ m.note }}</li>{% endfor %}</ul>
+  {% else %}<p class="empty-state">{% trans "No mortality records yet." %}</p>{% endif %}
+</section>
+{% endblock %}

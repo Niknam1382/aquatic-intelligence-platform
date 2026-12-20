@@ -47,3 +47,11 @@ AIP_AI_ENCRYPTION_KEY = "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
 AIP_AI_FAKE_ADAPTER_ENABLED = True
 AIP_GSC_ADAPTER = "fake"
 AIP_AI_ALLOWED_HOSTS = ["ai.example.test"]
+
+# Disposable private-ledger test database alias (isolated database, same test server).
+DATABASES["private_ledger"] = {
+    **DATABASES["default"],
+    "NAME": os.environ.get("PRIVATE_POSTGRES_DB", "aip_private"),
+    "CONN_MAX_AGE": 0,
+}
+AIP_PRIVATE_LEDGER_ENABLED = True

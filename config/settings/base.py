@@ -72,6 +72,12 @@ INSTALLED_APPS = [
     "apps.l3.aquariums",
     "apps.l3.assistant",
     "apps.l3.seo",
+    "apps.l2.livestock",
+    "apps.l2.breeding",
+    "apps.l3.support",
+    "apps.l4.accounting",
+    "apps.l4.reporting",
+    "apps.l4.private_ledger",
 ]
 
 MIDDLEWARE = [
@@ -90,6 +96,7 @@ MIDDLEWARE = [
     "apps.l1.identity.middleware.MFARequiredMiddleware",
     "apps.l1.identity.middleware.AdminLoginThrottleMiddleware",
     "apps.l1.identity.middleware.IdleSessionMiddleware",
+    "apps.l4.private_ledger.middleware.PrivateLedgerAccessMiddleware",
     "apps.l0.observability.middleware.RequestLogMiddleware",
 ]
 
@@ -129,6 +136,25 @@ DATABASES = {
         "OPTIONS": {},
     }
 }
+
+# Owner private ledger foundation (ADR-013): only configured when a separate
+# database name is supplied. Never silently fall back to the business DB.
+_private_db_name = os.environ.get("PRIVATE_POSTGRES_DB", "").strip()
+_private_db_user = os.environ.get("PRIVATE_POSTGRES_USER", "").strip()
+_business_db_user = os.environ.get("POSTGRES_APP_USER", os.environ.get("POSTGRES_USER", "aip"))
+if _private_db_name and _private_db_user and _private_db_user != _business_db_user:
+    DATABASES["private_ledger"] = {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": _private_db_name,
+        "USER": _private_db_user,
+        "PASSWORD": os.environ.get("PRIVATE_POSTGRES_PASSWORD", ""),
+        "HOST": env_str("POSTGRES_HOST", "127.0.0.1"),
+        "PORT": env_str("POSTGRES_PORT", "5432"),
+        "CONN_MAX_AGE": 0,
+        "OPTIONS": {},
+    }
+
+DATABASE_ROUTERS = ["apps.l4.private_ledger.router.PrivateLedgerRouter"]
 
 AUTH_USER_MODEL = "identity.User"
 AUTHENTICATION_BACKENDS = ["django.contrib.auth.backends.ModelBackend"]
@@ -338,6 +364,27 @@ AIP_AI_RETENTION_DAYS = int(_ai_retention_raw) if _ai_retention_raw else None
 AIP_AI_ENCRYPTION_KEY = os.environ.get("AIP_AI_ENCRYPTION_KEY", "")
 AIP_GSC_ADAPTER = env_str("AIP_GSC_ADAPTER", "unavailable")
 AIP_ACCEPTANCE_MODE = env_bool("AIP_ACCEPTANCE_MODE", False)
+
+# A7 Business OS gates. Policy decisions (ODD-03, ODD-04, ODD-11, ODD-14,
+# ODD-23..27) remain open; all policy-dependent automation is disabled.
+AIP_ACCOUNTING_AP_POSTING_ENABLED = env_bool("AIP_ACCOUNTING_AP_POSTING_ENABLED", False)
+AIP_ACCOUNTING_REVENUE_POLICY = os.environ.get("AIP_ACCOUNTING_REVENUE_POLICY", "").strip()
+AIP_ACCOUNTING_ARCHIVE_ENABLED = env_bool("AIP_ACCOUNTING_ARCHIVE_ENABLED", False)
+AIP_ACCOUNTING_RECONCILE_INTERVAL_SECONDS = float(
+    os.environ.get("AIP_ACCOUNTING_RECONCILE_INTERVAL_SECONDS", "86400")
+)
+AIP_LIVESTOCK_LIVE_SALES_ENABLED = env_bool("AIP_LIVESTOCK_LIVE_SALES_ENABLED", False)
+AIP_PRIVATE_LEDGER_ENABLED = env_bool("AIP_PRIVATE_LEDGER_ENABLED", False)
+AIP_PRIVATE_LEDGER_REAUTH_SECONDS = env_int("AIP_PRIVATE_LEDGER_REAUTH_SECONDS", 900)
+
+# A7 periodic reconciliation / snapshot jobs.
+CELERY_BEAT_SCHEDULE.setdefault(
+    "accounting-reconcile",
+    {
+        "task": "apps.l4.accounting.tasks.run_reconciliation_task",
+        "schedule": float(os.environ.get("AIP_ACCOUNTING_RECONCILE_INTERVAL_SECONDS", "86400")),
+    },
+)
 
 TIME_ZONE = "Asia/Tehran"
 USE_I18N = True

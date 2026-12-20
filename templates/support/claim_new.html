@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="claim-new-title">
+  <p><a href="/{{ language }}/support/">{% trans "Support" %}</a></p>
+  <h1 id="claim-new-title" class="section-title">{% trans "New DOA claim" %}</h1>
+  <p class="card-text">{% trans "Claim window and evidence requirements are not configured while ODD-03 is open. No deadline is enforced and no compensation decision is automatic." %}</p>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" enctype="multipart/form-data" class="commerce-form">
+    {% csrf_token %}
+    <label for="cl-order">{% trans "Order reference UUID (optional)" %}</label>
+    <input id="cl-order" name="order_ref" maxlength="36" value="{{ values.order_ref|default:'' }}">
+    <label for="cl-line">{% trans "Order line reference UUID (optional)" %}</label>
+    <input id="cl-line" name="order_line_ref" maxlength="36" value="{{ values.order_line_ref|default:'' }}">
+    <label for="cl-condition">{% trans "Reported condition" %}</label>
+    <input id="cl-condition" name="reported_condition" required maxlength="200" value="{{ values.reported_condition|default:'' }}">
+    <label for="cl-date">{% trans "Reported issue date" %}</label>
+    <input id="cl-date" name="reported_issue_date" type="date" required value="{{ values.reported_issue_date|default:'' }}">
+    <label for="cl-desc">{% trans "Description" %}</label>
+    <textarea id="cl-desc" name="description" rows="3" required>{{ values.description|default:'' }}</textarea>
+    <label for="cl-files">{% trans "Evidence photos (images, up to 8)" %}</label>
+    <input id="cl-files" name="evidence" type="file" accept="image/*" multiple>
+    <button type="submit" class="btn-primary">{% trans "Submit claim" %}</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="mclaim-title">
+  <p><a href="/{{ language }}/manage/support/">{% trans "Support claims" %}</a></p>
+  <h1 id="mclaim-title" class="section-title">{{ claim.claim_no }}</h1>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if message %}<p class="card-text" role="status">{{ message }}</p>{% endif %}
+  <dl class="check-list">
+    <dt>{% trans "Status" %}</dt><dd>{{ claim.status }}</dd>
+    <dt>{% trans "Customer reference" %}</dt><dd>{{ claim.customer_ref }}</dd>
+    <dt>{% trans "Reported condition" %}</dt><dd>{{ claim.reported_condition }}</dd>
+    <dt>{% trans "Reported issue date" %}</dt><dd>{{ claim.reported_issue_date }}</dd>
+    <dt>{% trans "Description" %}</dt><dd>{{ claim.description }}</dd>
+    <dt>{% trans "Order reference" %}</dt><dd>{{ claim.order_ref|default:"—" }}</dd>
+    <dt>{% trans "Internal notes" %}</dt><dd>{{ claim.internal_notes|linebreaksbr|default:"—" }}</dd>
+  </dl>
+  <h2 class="section-title">{% trans "Evidence gallery" %}</h2>
+  {% if evidence %}
+    <ul class="check-list">
+      {% for item in evidence %}
+        <li><a href="/{{ language }}/support/claims/{{ claim.public_id }}/evidence/{{ item.public_id }}/">{{ item.original_filename }}</a> — {{ item.mime_type }} · {{ item.byte_size }} bytes · SHA-256 {{ item.sha256|slice:":16" }}…</li>
+      {% endfor %}
+    </ul>
+  {% else %}<p class="empty-state">{% trans "No evidence uploaded." %}</p>{% endif %}
+  {% if can_decide %}
+    <h2 class="section-title">{% trans "Claim review" %}</h2>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}<input type="hidden" name="action" value="decide">
+      <label for="dc-decision">{% trans "Decision" %}</label>
+      <select id="dc-decision" name="decision">
+        <option value="review_noted">{% trans "Review noted" %}</option>
+        <option value="request_more_info">{% trans "Request more information" %}</option>
+        <option value="close_no_action">{% trans "Close with no action" %}</option>
+        <option value="close_withdrawn">{% trans "Close as withdrawn" %}</option>
+      </select>
+      <label for="dc-note">{% trans "Review note" %}</label>
+      <textarea id="dc-note" name="note" rows="2"></textarea>
+      <button type="submit" class="btn-primary">{% trans "Record review decision" %}</button>
+    </form>
+    <h2 class="section-title">{% trans "Internal note" %}</h2>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}<input type="hidden" name="action" value="internal_note">
+      <label for="in-note">{% trans "Internal note" %}</label>
+      <textarea id="in-note" name="note" rows="2" required></textarea>
+      <button type="submit" class="btn-primary">{% trans "Add internal note" %}</button>
+    </form>
+  {% endif %}
+  <h2 class="section-title">{% trans "Compensation actions" %}</h2>
+  <p class="card-text">{% trans "Disabled: ODD-03 is open. No automatic refund, replacement, store credit, payment reversal, inventory loss, or customer compensation message exists." %}</p>
+  <form method="post" class="commerce-form">
+    {% csrf_token %}<input type="hidden" name="action" value="request_compensation">
+    <button type="submit" class="btn-primary" disabled aria-disabled="true">{% trans "Compensation (disabled — ODD-03 open)" %}</button>
+  </form>
+  <h2 class="section-title">{% trans "Claim history" %}</h2>
+  {% if decisions %}
+    <ul class="check-list">
+      {% for d in decisions %}<li>{{ d.created_at }} — {{ d.decision }}{% if d.note %}: {{ d.note }}{% endif %} (compensation applied: {{ d.compensation_applied }})</li>{% endfor %}
+    </ul>
+  {% else %}<p class="empty-state">{% trans "No review record yet." %}</p>{% endif %}
+</section>
+{% endblock %}

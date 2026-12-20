@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="snapshots-title">
+  <p><a href="/{{ language }}/manage/reports/">{% trans "Reports" %}</a></p>
+  <h1 id="snapshots-title" class="section-title">{% trans "Report snapshots" %}</h1>
+  {% if snapshots %}
+    <ul class="check-list">
+      {% for snapshot in snapshots %}
+        <li>{{ snapshot.created_at }} — {{ snapshot.report_type }} — {{ snapshot.public_id }}{% if snapshot.filters.date_from %} ({{ snapshot.filters.date_from }} → {{ snapshot.filters.date_to }}){% endif %}</li>
+      {% endfor %}
+    </ul>
+  {% else %}<p class="empty-state">{% trans "No report snapshots yet." %}</p>{% endif %}
+</section>
+{% endblock %}

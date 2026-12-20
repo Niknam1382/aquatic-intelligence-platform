@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="reports-title">
+  <p><a href="/{{ language }}/manage/">{% trans "Management" %}</a></p>
+  <h1 id="reports-title" class="section-title">{% trans "Business reports" %}</h1>
+  <nav aria-label="{% trans 'Report sections' %}">
+    <ul class="check-list">
+      <li><a href="/{{ language }}/manage/reports/build/">{% trans "Build report" %}</a></li>
+      <li><a href="/{{ language }}/manage/reports/saved/">{% trans "Saved reports" %}</a></li>
+      <li><a href="/{{ language }}/manage/reports/scenario/">{% trans "Scenario" %}</a></li>
+      <li><a href="/{{ language }}/manage/reports/snapshots/">{% trans "Snapshots" %}</a></li>
+      {% if can_manage %}<li><a href="/{{ language }}/manage/reports/widgets/">{% trans "Dashboard widgets" %}</a></li>{% endif %}
+    </ul>
+  </nav>
+  <form method="get" action="/{{ language }}/manage/reports/" class="commerce-form">
+    <label for="rp-from">{% trans "Date from" %}</label>
+    <input id="rp-from" name="date_from" type="date" value="{{ filters.date_from|default:'' }}">
+    <label for="rp-to">{% trans "Date to" %}</label>
+    <input id="rp-to" name="date_to" type="date" value="{{ filters.date_to|default:'' }}">
+    <button type="submit" class="btn-primary">{% trans "Apply filters" %}</button>
+  </form>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if widgets %}
+    {% for item in widgets %}
+      <article class="card" aria-labelledby="wg-{{ item.widget.widget_code }}">
+        <h2 id="wg-{{ item.widget.widget_code }}" class="section-title">{{ item.widget.label }}</h2>
+        <p class="card-text">{% trans "Report type" %}: {{ item.widget.widget_code }} · {% trans "Currency" %}: {{ item.widget.report.currency_code }}</p>
+        <ul class="check-list">
+          {% for metric, value in item.rows %}<li>{{ metric }}: {{ value }}</li>{% endfor %}
+        </ul>
+        {% if can_export %}
+          <p>
+            <a href="/{{ language }}/manage/reports/export/?report_type={{ item.widget.widget_code }}&format=csv{% if filters.date_from %}&date_from={{ filters.date_from }}{% endif %}{% if filters.date_to %}&date_to={{ filters.date_to }}{% endif %}">{% trans "Export CSV" %}</a>
+            · <a href="/{{ language }}/manage/reports/export/?report_type={{ item.widget.widget_code }}&format=xlsx{% if filters.date_from %}&date_from={{ filters.date_from }}{% endif %}{% if filters.date_to %}&date_to={{ filters.date_to }}{% endif %}">{% trans "Export XLSX" %}</a>
+            · <a href="/{{ language }}/manage/reports/export/?report_type={{ item.widget.widget_code }}&format=pdf{% if filters.date_from %}&date_from={{ filters.date_from }}{% endif %}{% if filters.date_to %}&date_to={{ filters.date_to }}{% endif %}">{% trans "Export PDF" %}</a>
+          </p>
+        {% endif %}
+      </article>
+    {% endfor %}
+  {% else %}
+    <p class="empty-state">{% trans "No reports are available for your role and capabilities." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

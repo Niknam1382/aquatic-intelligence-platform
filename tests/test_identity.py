@@ -102,8 +102,24 @@ def test_roles_are_seeded_and_capabilities_are_scoped(owner_user, staff_user):
 def test_non_privileged_roles_have_no_foundation_capabilities(owner_user):
     user = User.objects.create_user(email="support@example.com", password="StrongPass!2026", is_staff=True)
     assign_role(actor_id=owner_user.public_id, user=user, role_code="support")
-    assert user_capabilities(user) == set()
+    # A7 grants the support role only support review and view-only reporting.
+    assert user_capabilities(user) == {
+        "support.view",
+        "support.manage",
+        "support.decide",
+        "reporting.view",
+    }
     assert can(user, "audit.read") is False
+    for denied in (
+        "accounting.view",
+        "accounting.post",
+        "private_ledger.access",
+        "livestock.view",
+        "breeding.view",
+        "reporting.export",
+        "reporting.manage",
+    ):
+        assert can(user, denied) is False
     assert user.groups.filter(name="aip_role_support").exists()
 
 

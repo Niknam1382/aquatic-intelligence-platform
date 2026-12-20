@@ -50,6 +50,10 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # Commerce gates stay closed in production until policy/provider decisions close.
 AIP_COMMERCE_CHECKOUT_ENABLED = False
 AIP_PAYMENT_TEST_ADAPTER_ENABLED = False
+AIP_ACCOUNTING_AP_POSTING_ENABLED = False
+AIP_ACCOUNTING_ARCHIVE_ENABLED = False
+AIP_LIVESTOCK_LIVE_SALES_ENABLED = False
+AIP_PRIVATE_LEDGER_ENABLED = False
 
 MIDDLEWARE = list(MIDDLEWARE)
 MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")

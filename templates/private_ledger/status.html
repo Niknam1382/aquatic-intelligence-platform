@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="private-ledger-title">
+  <h1 id="private-ledger-title" class="section-title">{% trans "Owner private ledger" %}</h1>
+  <p class="card-text">{% trans "This page is the technical isolation status of the owner private ledger." %}</p>
+  <ul class="check-list">
+    <li>{% trans "Database alias" %}: {{ database_alias }}</li>
+    <li>{% trans "Isolated database connection" %}: {% if isolated_database_ok %}{% trans "healthy" %}{% else %}{% trans "unavailable" %}{% endif %}</li>
+    <li>{% trans "Re-authentication remaining seconds" %}: {{ reauth_remaining_seconds }}</li>
+    <li>{% trans "Domain status" %}: {{ domain_status }}</li>
+  </ul>
+  <p class="card-text">{% trans "No business finance data is stored or shown on this page." %}</p>
+</section>
+{% endblock %}

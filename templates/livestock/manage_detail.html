@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="batch-title">
+  <p><a href="/{{ language }}/manage/livestock/">{% trans "Livestock batches" %}</a></p>
+  <h1 id="batch-title" class="section-title">{{ batch.public_code }}</h1>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if message %}<p class="card-text" role="status">{{ message }}</p>{% endif %}
+  <dl class="check-list">
+    <dt>{% trans "Status" %}</dt><dd>{{ batch.status }}</dd>
+    <dt>{% trans "Entry date" %}</dt><dd>{{ batch.entry_date }}</dd>
+    <dt>{% trans "Variety / color / grade" %}</dt><dd>{{ batch.variety }} / {{ batch.color }} / {{ batch.grade }}</dd>
+    <dt>{% trans "Supplier (private)" %}</dt><dd>{{ batch.supplier_ref|default:"—" }}</dd>
+    <dt>{% trans "Supplier price (private, IRR)" %}</dt><dd>{{ batch.supplier_price_rial|default:"—" }}</dd>
+    <dt>{% trans "Internal notes (private)" %}</dt><dd>{{ batch.internal_notes|default:"—" }}</dd>
+    <dt>{% trans "Inventory status" %}</dt>
+    <dd>{{ inventory_status.readiness_classes|join:", " }} · {% if inventory_status.available %}{% trans "available" %}{% else %}{% trans "not available" %}{% endif %}</dd>
+  </dl>
+
+  {% if can_manage %}
+    <h2 class="section-title">{% trans "Register individual animal" %}</h2>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="register_animal">
+      <label for="an-product">{% trans "Product reference UUID" %}</label>
+      <input id="an-product" name="product_ref" required maxlength="36">
+      <label for="an-code">{% trans "Public code (optional)" %}</label>
+      <input id="an-code" name="public_code" maxlength="64">
+      <label for="an-state">{% trans "Initial state" %}</label>
+      <select id="an-state" name="initial_state">
+        <option value="quarantined">{% trans "Quarantined" %}</option>
+        <option value="acclimating">{% trans "Acclimating" %}</option>
+        <option value="available">{% trans "Available" %}</option>
+      </select>
+      <label for="an-cost">{% trans "Unit cost in Rial (optional)" %}</label>
+      <input id="an-cost" name="unit_cost_rial" inputmode="numeric">
+      <button type="submit" class="btn-primary">{% trans "Register animal" %}</button>
+    </form>
+
+    <h2 class="section-title">{% trans "Health observation" %}</h2>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="add_health">
+      <label for="he-date">{% trans "Observation date" %}</label>
+      <input id="he-date" name="observation_date" type="date" required>
+      <label for="he-type">{% trans "Observation type" %}</label>
+      <select id="he-type" name="observation_type">
+        <option value="observation">{% trans "Observation" %}</option>
+        <option value="quarantine_check">{% trans "Quarantine check" %}</option>
+        <option value="treatment">{% trans "Treatment" %}</option>
+        <option value="feeding">{% trans "Feeding" %}</option>
+      </select>
+      <label for="he-desc">{% trans "Description" %}</label>
+      <textarea id="he-desc" name="description" rows="2" required></textarea>
+      <label for="he-vis">{% trans "Visibility" %}</label>
+      <select id="he-vis" name="visibility">
+        <option value="internal">{% trans "Internal" %}</option>
+        <option value="public">{% trans "Public" %}</option>
+      </select>
+      <button type="submit" class="btn-primary">{% trans "Record observation" %}</button>
+    </form>
+
+    <h2 class="section-title">{% trans "Holding parameter" %}</h2>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="add_parameter">
+      <label for="pa-param">{% trans "Parameter" %}</label>
+      <select id="pa-param" name="parameter">
+        <option value="temperature">{% trans "Temperature" %}</option>
+        <option value="ph">{% trans "pH" %}</option>
+        <option value="gh">{% trans "GH" %}</option>
+        <option value="kh">{% trans "KH" %}</option>
+        <option value="tds">{% trans "TDS" %}</option>
+      </select>
+      <label for="pa-value">{% trans "Value" %}</label>
+      <input id="pa-value" name="value" required>
+      <label for="pa-vis">{% trans "Visibility" %}</label>
+      <select id="pa-vis" name="visibility">
+        <option value="internal">{% trans "Internal" %}</option>
+        <option value="public">{% trans "Public" %}</option>
+      </select>
+      <button type="submit" class="btn-primary">{% trans "Record parameter" %}</button>
+    </form>
+
+    <h2 class="section-title">{% trans "Readiness request" %}</h2>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="request_readiness">
+      <label for="re-state">{% trans "Target readiness" %}</label>
+      <select id="re-state" name="state">
+        <option value="ready_for_sale">{% trans "Ready for sale" %}</option>
+        <option value="in_quarantine">{% trans "In quarantine" %}</option>
+        <option value="acclimating">{% trans "Acclimating" %}</option>
+        <option value="temporarily_unavailable">{% trans "Temporarily unavailable" %}</option>
+        <option value="damaged">{% trans "Damaged" %}</option>
+      </select>
+      <label for="re-qty">{% trans "Quantity (optional)" %}</label>
+      <input id="re-qty" name="quantity" inputmode="numeric">
+      <label for="re-reason">{% trans "Reason" %}</label>
+      <input id="re-reason" name="reason" required maxlength="300">
+      <button type="submit" class="btn-primary">{% trans "Apply readiness through inventory" %}</button>
+    </form>
+  {% endif %}
+
+  {% if can_publish %}
+    <h2 class="section-title">{% trans "Publish passport preview" %}</h2>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="publish_passport">
+      <label for="pp-origin">{% trans "Public origin summary" %}</label>
+      <input id="pp-origin" name="public_origin_text" maxlength="300">
+      <label for="pp-media">{% trans "Approved media asset UUIDs (comma separated)" %}</label>
+      <input id="pp-media" name="approved_media" maxlength="500">
+      <button type="submit" class="btn-primary">{% trans "Publish passport" %}</button>
+    </form>
+  {% endif %}
+
+  <h2 class="section-title">{% trans "Passport publications" %}</h2>
+  {% if publications %}
+    <ul class="check-list">
+      {% for pub in publications %}
+        <li>
+          {{ pub.publication_state }} — {{ pub.public_id }}
+          {% if pub.publication_state == "published" %}
+            <a href="/{{ language }}/passport/{{ pub.public_id }}/">{% trans "View public passport" %}</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty-state">{% trans "No passport publications yet." %}</p>
+  {% endif %}
+
+  <h2 class="section-title">{% trans "Animals" %}</h2>
+  {% if animals %}
+    <ul class="check-list">
+      {% for animal in animals %}
+        <li>{{ animal.public_code }} — {{ animal.status }} · {{ animal.color }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty-state">{% trans "No individual animals yet." %}</p>
+  {% endif %}
+
+  <h2 class="section-title">{% trans "Health history" %}</h2>
+  {% if observations %}
+    <ul class="check-list">
+      {% for obs in observations %}
+        <li>{{ obs.observation_date }} — {{ obs.observation_type }} ({{ obs.visibility }}): {{ obs.description }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty-state">{% trans "No health observations yet." %}</p>
+  {% endif %}
+
+  <h2 class="section-title">{% trans "Holding parameter history" %}</h2>
+  {% if parameters %}
+    <ul class="check-list">
+      {% for log in parameters %}
+        <li>{{ log.recorded_at }} — {{ log.parameter }}: {{ log.value }} ({{ log.visibility }})</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty-state">{% trans "No holding parameters yet." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

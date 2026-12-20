@@ -22,6 +22,12 @@ urlpatterns = [
     path("", include("apps.l3.aquariums.urls")),
     path("", include("apps.l3.assistant.urls")),
     path("", include("apps.l3.seo.urls")),
+    path("", include("apps.l2.livestock.urls")),
+    path("", include("apps.l2.breeding.urls")),
+    path("", include("apps.l3.support.urls")),
+    path("", include("apps.l4.accounting.urls")),
+    path("", include("apps.l4.reporting.urls")),
+    path("", include("apps.l4.private_ledger.urls")),
     path(
         "<str:language>/account/login/",
         identity_views.login_view,

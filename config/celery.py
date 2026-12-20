@@ -19,6 +19,8 @@ app.autodiscover_tasks(
         "apps.l2.payments",
         "apps.l3.assistant",
         "apps.l3.seo",
+        "apps.l4.accounting",
+        "apps.l4.reporting",
     ]
 )
 

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="build-title">
+  <p><a href="/{{ language }}/manage/reports/">{% trans "Reports" %}</a></p>
+  <h1 id="build-title" class="section-title">{% trans "Build report" %}</h1>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if message %}<p class="card-text" role="status">{{ message }}</p>{% endif %}
+  <form method="post" class="commerce-form">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="build">
+    <label for="rb-type">{% trans "Report type" %}</label>
+    <select id="rb-type" name="report_type" required>
+      <option value="">{% trans "Select a report" %}</option>
+      {% for code, label in report_types %}
+        <option value="{{ code }}"{% if code == report_type %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <label for="rb-from">{% trans "Date from" %}</label>
+    <input id="rb-from" name="date_from" type="date" value="{{ filters.date_from }}">
+    <label for="rb-to">{% trans "Date to" %}</label>
+    <input id="rb-to" name="date_to" type="date" value="{{ filters.date_to }}">
+    <button type="submit" class="btn-primary">{% trans "Build" %}</button>
+    <button type="submit" name="action" value="snapshot" class="btn-secondary">{% trans "Create snapshot" %}</button>
+  </form>
+  {% if report %}
+    <article class="card" aria-labelledby="rb-result">
+      <h2 id="rb-result" class="section-title">{{ report.label }}</h2>
+      <p class="card-text">{% trans "Report type" %}: {{ report.report_type }} · {% trans "Currency" %}: {{ report.currency_code }} · {% trans "Generated" %}: {{ report.generated_at }}</p>
+      {% if rows %}
+        <ul class="check-list">
+          {% for metric, value in rows %}<li>{{ metric }}: {{ value }}</li>{% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty-state">{% trans "No data is available for this report and filter set." %}</p>
+      {% endif %}
+      {% if can_export %}
+        <h3 class="section-title">{% trans "Export" %}</h3>
+        <ul class="check-list">
+          {% for fmt in export_formats %}
+            <li><a href="/{{ language }}/manage/reports/export/?report_type={{ report.report_type }}&format={{ fmt }}{% if filters.date_from %}&date_from={{ filters.date_from }}{% endif %}{% if filters.date_to %}&date_to={{ filters.date_to }}{% endif %}">{% trans "Export" %} {{ fmt|upper }}</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </article>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="save">
+      <input type="hidden" name="report_type" value="{{ report.report_type }}">
+      <input type="hidden" name="date_from" value="{{ filters.date_from }}">
+      <input type="hidden" name="date_to" value="{{ filters.date_to }}">
+      <label for="rb-name">{% trans "Saved report name" %}</label>
+      <input id="rb-name" name="name" required maxlength="120">
+      {% if can_manage %}
+        <label for="rb-shared">{% trans "Share with reporting users" %}</label>
+        <input id="rb-shared" name="is_shared" type="checkbox">
+      {% endif %}
+      <button type="submit" class="btn-primary">{% trans "Save report" %}</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="entry-title">
+  <p><a href="/{{ language }}/manage/accounting/entries/">{% trans "Journal entries" %}</a></p>
+  <h1 id="entry-title" class="section-title">JE-{{ entry.entry_no }}</h1>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if message %}<p class="card-text" role="status">{{ message }}</p>{% endif %}
+  <dl class="check-list">
+    <dt>{% trans "Accounting date" %}</dt><dd>{{ entry.accounting_date }}</dd>
+    <dt>{% trans "Type" %}</dt><dd>{{ entry.entry_type }}</dd>
+    <dt>{% trans "Source" %}</dt><dd>{{ entry.source_type }} / {{ entry.source_id }} / {{ entry.external_key }}</dd>
+    <dt>{% trans "Memo" %}</dt><dd>{{ entry.memo|default:"—" }}</dd>
+    <dt>{% trans "Currency" %}</dt><dd>{{ entry.currency_code }}</dd>
+  </dl>
+  <h2 class="section-title">{% trans "Lines" %}</h2>
+  <ul class="check-list">
+    {% for line in entry.lines.all %}
+      <li>{{ line.line_no }}. {{ line.account.code }} {{ line.account.name }} — {% trans "Dr" %} {{ line.debit_amount_rial }} / {% trans "Cr" %} {{ line.credit_amount_rial }}{% if line.batch_ref %} · batch {{ line.batch_ref }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% if can_reverse and entry.entry_type == "original" %}
+    <h2 class="section-title">{% trans "Reverse entry" %}</h2>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}
+      <label for="rv-reason">{% trans "Reversal reason" %}</label>
+      <input id="rv-reason" name="reason" required maxlength="300">
+      <button type="submit" class="btn-primary">{% trans "Post reversal entry" %}</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

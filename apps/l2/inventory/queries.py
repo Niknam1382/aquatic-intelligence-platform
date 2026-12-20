@@ -144,6 +144,33 @@ def stock_unit_for_animal(animal_ref: Any) -> StockUnit | None:
     return StockUnit.objects.filter(animal_ref=_as_uuid(animal_ref)).first()
 
 
+def movement_detail(movement_public_id: Any) -> dict[str, Any] | None:
+    """Read-only movement evidence for livestock/breeding handlers."""
+    movement = (
+        StockMovement.objects.select_related("pool", "unit", "inventory_item")
+        .filter(public_id=_as_uuid(movement_public_id))
+        .first()
+    )
+    if movement is None:
+        return None
+    return {
+        "movement_id": movement.public_id,
+        "kind": movement.kind,
+        "quantity": movement.quantity,
+        "product_ref": movement.inventory_item.product_id,
+        "batch_ref": (
+            movement.pool.batch_ref
+            if movement.pool is not None
+            else (movement.unit.batch_ref if movement.unit is not None else None)
+        ),
+        "animal_ref": movement.unit.animal_ref if movement.unit is not None else None,
+        "unit_state": movement.unit.state if movement.unit is not None else None,
+        "unit_cost_rial": movement.unit_cost_rial,
+        "cost_total_rial": movement.cost_total_rial,
+        "cost_source": movement.cost_source,
+    }
+
+
 def reservation_allocations(*, group_public_id: Any = None, order_ref: Any = None) -> list[dict[str, Any]]:
     """Inspect reservation allocations and committed/dispatched progress."""
     if group_public_id:
@@ -290,3 +317,20 @@ def stock_overview(*, product_id: Any | None = None) -> list[dict[str, Any]]:
             }
         )
     return result
+
+
+def batch_public_status(batch_ref: Any) -> dict[str, Any]:
+    """Public-safe readiness status for a batch pool set (no quantities or IDs)."""
+    batch = _as_uuid(batch_ref)
+    pools = list(StockPool.objects.filter(batch_ref=batch).order_by("id"))
+    classes = sorted({p.readiness_class for p in pools if p.on_hand > 0})
+    available = sum(
+        max(p.on_hand - p.reserved - p.committed, 0)
+        for p in pools
+        if p.readiness_class == "ready_for_sale"
+    )
+    return {
+        "readiness_classes": classes,
+        "available": available > 0,
+        "in_stock": any(p.on_hand > 0 for p in pools),
+    }

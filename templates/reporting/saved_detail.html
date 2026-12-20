@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="saved-detail-title">
+  <p><a href="/{{ language }}/manage/reports/saved/">{% trans "Saved reports" %}</a></p>
+  {% if saved %}
+    <h1 id="saved-detail-title" class="section-title">{{ saved.name }}</h1>
+  {% else %}
+    <h1 id="saved-detail-title" class="section-title">{% trans "Saved report" %}</h1>
+  {% endif %}
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if message %}<p class="card-text" role="status">{{ message }}</p>{% endif %}
+  {% if report %}
+    <p class="card-text">{{ report.label }} · {{ report.report_type }} · {{ report.currency_code }} · {{ report.generated_at }}</p>
+    <ul class="check-list">
+      {% for metric, value in rows %}<li>{{ metric }}: {{ value }}</li>{% endfor %}
+    </ul>
+    {% if can_export and saved %}
+      <ul class="check-list">
+        {% for fmt in export_formats %}
+          <li><a href="/{{ language }}/manage/reports/export/?report_type={{ saved.report_type }}&format={{ fmt }}{% if saved.filters.date_from %}&date_from={{ saved.filters.date_from }}{% endif %}{% if saved.filters.date_to %}&date_to={{ saved.filters.date_to }}{% endif %}">{% trans "Export" %} {{ fmt|upper }}</a></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <form method="post" class="commerce-form">
+      {% csrf_token %}<input type="hidden" name="action" value="snapshot">
+      <button type="submit" class="btn-primary">{% trans "Create snapshot" %}</button>
+    </form>
+  {% else %}
+    <p class="empty-state">{% trans "This saved report is not available." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

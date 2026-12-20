@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="passport-title">
+  <h1 id="passport-title" class="section-title">{% trans "Product passport" %} — {{ passport.public_code }}</h1>
+  <p class="card-text">{% trans "Public passport preview generated from recorded livestock data." %}</p>
+  <dl class="check-list">
+    <dt>{% trans "Subject" %}</dt><dd>{{ passport.subject_type }} · {{ passport.public_code }}</dd>
+    {% if passport.variety %}<dt>{% trans "Variety" %}</dt><dd>{{ passport.variety }}</dd>{% endif %}
+    {% if passport.color %}<dt>{% trans "Color" %}</dt><dd>{{ passport.color }}</dd>{% endif %}
+    {% if passport.grade %}<dt>{% trans "Grade" %}</dt><dd>{{ passport.grade }}</dd>{% endif %}
+    {% if passport.origin_summary %}<dt>{% trans "Origin" %}</dt><dd>{{ passport.origin_summary }}</dd>{% endif %}
+    {% if passport.entry_date %}<dt>{% trans "Entry date" %}</dt><dd>{{ passport.entry_date }}</dd>{% endif %}
+    <dt>{% trans "Availability" %}</dt><dd>{% if passport.readiness.available %}{% trans "Available" %}{% else %}{% trans "Not currently available" %}{% endif %}</dd>
+  </dl>
+  {% if passport.species %}
+    <h2 class="section-title">{% trans "Species" %}</h2>
+    <p>{{ passport.species.common_name }} — <em>{{ passport.species.scientific_name }}</em></p>
+    {% if passport.species.care_summary %}<p>{{ passport.species.care_summary }}</p>{% endif %}
+  {% endif %}
+  {% if passport.media %}
+    <h2 class="section-title">{% trans "Approved media" %}</h2>
+    <ul class="check-list">
+      {% for url in passport.media %}
+        <li><a href="{{ url }}">{% trans "View approved media" %}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% if passport.health %}
+    <h2 class="section-title">{% trans "Public health and readiness observations" %}</h2>
+    <ul class="check-list">
+      {% for item in passport.health %}
+        <li>{{ item.date }} — {{ item.type }}: {{ item.description }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% if passport.holding_parameters %}
+    <h2 class="section-title">{% trans "Public holding parameters" %}</h2>
+    <ul class="check-list">
+      {% for item in passport.holding_parameters %}
+        <li>{{ item.recorded_at }} — {{ item.parameter }}: {{ item.value }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  <p class="card-text">{% trans "Publication reference" %}: {{ passport.publication_id }}</p>
+</section>
+{% endblock %}

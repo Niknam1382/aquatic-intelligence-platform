@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="claim-title">
+  <p><a href="/{{ language }}/support/">{% trans "Support" %}</a></p>
+  <h1 id="claim-title" class="section-title">{{ claim.claim_no }}</h1>
+  <dl class="check-list">
+    <dt>{% trans "Status" %}</dt><dd>{{ claim.status }}</dd>
+    <dt>{% trans "Reported condition" %}</dt><dd>{{ claim.reported_condition }}</dd>
+    <dt>{% trans "Reported issue date" %}</dt><dd>{{ claim.reported_issue_date }}</dd>
+    <dt>{% trans "Description" %}</dt><dd>{{ claim.description }}</dd>
+    <dt>{% trans "Order reference" %}</dt><dd>{{ claim.order_ref|default:"—" }}</dd>
+  </dl>
+  <h2 class="section-title">{% trans "Evidence" %}</h2>
+  {% if evidence %}
+    <ul class="check-list">
+      {% for item in evidence %}
+        <li><a href="/{{ language }}/support/claims/{{ claim.public_id }}/evidence/{{ item.public_id }}/">{{ item.original_filename }}</a> — {{ item.mime_type }} · {{ item.byte_size }} bytes · SHA-256 {{ item.sha256|slice:":16" }}…</li>
+      {% endfor %}
+    </ul>
+  {% else %}<p class="empty-state">{% trans "No evidence uploaded." %}</p>{% endif %}
+  <h2 class="section-title">{% trans "Review history" %}</h2>
+  {% if decisions %}
+    <ul class="check-list">
+      {% for d in decisions %}<li>{{ d.created_at }} — {{ d.decision }}{% if d.note %}: {{ d.note }}{% endif %}</li>{% endfor %}
+    </ul>
+  {% else %}<p class="empty-state">{% trans "No review record yet." %}</p>{% endif %}
+</section>
+{% endblock %}

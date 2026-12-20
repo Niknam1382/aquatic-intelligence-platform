@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="invoices-title">
+  <p><a href="/{{ language }}/manage/accounting/">{% trans "Accounting" %}</a></p>
+  <h1 id="invoices-title" class="section-title">{% trans "Supplier invoices" %}</h1>
+  <p class="card-text">{% trans "Invoice facts are recorded. Accounts payable posting is disabled by default until accounting policy is decided." %}</p>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if message %}<p class="card-text" role="status">{{ message }}</p>{% endif %}
+  {% if can_expenses %}
+    <form method="post" class="commerce-form">
+      {% csrf_token %}<input type="hidden" name="action" value="create">
+      <label for="iv-no">{% trans "Invoice number" %}</label>
+      <input id="iv-no" name="invoice_no" required maxlength="128">
+      <label for="iv-supplier">{% trans "Supplier reference" %}</label>
+      <input id="iv-supplier" name="supplier_ref" required maxlength="200">
+      <label for="iv-date">{% trans "Invoice date" %}</label>
+      <input id="iv-date" name="invoice_date" type="date" required>
+      <label for="iv-amount">{% trans "Amount in Rial" %}</label>
+      <input id="iv-amount" name="amount_rial" inputmode="numeric" required>
+      <label for="iv-desc">{% trans "Description" %}</label>
+      <input id="iv-desc" name="description" maxlength="500">
+      <button type="submit" class="btn-primary">{% trans "Record invoice" %}</button>
+    </form>
+  {% endif %}
+  {% if invoices %}
+    <ul class="check-list">
+      {% for invoice in invoices %}
+        <li>
+          {{ invoice.invoice_no }} — {{ invoice.supplier_ref }} · {{ invoice.invoice_date }} · {{ invoice.amount_rial }} IRR · {{ invoice.status }}
+          {% if can_expenses and invoice.status == "recorded" %}
+            <form method="post" class="commerce-form">
+              {% csrf_token %}<input type="hidden" name="action" value="set_status">
+              <input type="hidden" name="invoice_id" value="{{ invoice.public_id }}">
+              <input type="hidden" name="status" value="verified">
+              <label for="ivv-{{ invoice.public_id }}">{% trans "Verify invoice" %}</label>
+              <button id="ivv-{{ invoice.public_id }}" type="submit" class="btn-primary">{% trans "Verify" %}</button>
+            </form>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}<p class="empty-state">{% trans "No supplier invoices yet." %}</p>{% endif %}
+</section>
+{% endblock %}

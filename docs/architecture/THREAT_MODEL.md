@@ -311,3 +311,11 @@ Format: asset, actor, surface, scenario, impact, mitigation, residual risk.
 - **Append-only evidence:** `knowledge_articlerevision` and `compatibility_evaluation` are protected by PostgreSQL triggers that reject UPDATE/DELETE.
 - **AI retention (ODD-10):** `AIP_AI_RETENTION_DAYS` defaults to unset; the purge task skips with `retention_policy_unset` instead of inventing a policy.
 - **Container base image and residual findings:** production image now uses pinned Debian 13 (Trixie) Python 3.14.11 base, removing the two A5 CRITICAL findings (`CVE-2025-7458` fixed in SQLite 3.46.1, `CVE-2023-45853` MiniZip not built/absent). 15 unique HIGH CVEs remain unfixed by Debian 13 at scan time and are disclosed in `docs/reports/A6_CONTAINER_SECURITY_REMEDIATION_REPORT.md`; public production stays prohibited until owner acceptance.
+
+## A7 Business OS threat notes
+
+- **Private ledger isolation (ADR-013):** `private_ledger` app routes only to alias `private_ledger`; base settings configure the alias only with a separate non-business DB user, production forces `AIP_PRIVATE_LEDGER_ENABLED=false`; middleware fails closed when the alias/gate is missing, returns generic 403/503, and audits denials without amounts. Stage 1 residual risk (web process holds both credentials) and ODD-27 remain open.
+- **Accounting integrity:** append-only and deferred balance/currency/reversal triggers on accounting tables; idempotent source keys; missing costs become reconciliation issues, not guessed values; DOA decisions and order-paid events are receipt-only; tax/revenue/valuation/allocation remain disabled (ODD-04/23/24/25/26).
+- **Reporting data exposure:** every report checks required capabilities server-side; support users cannot read accounting/export; filters are allowlisted dates only; CSV formula injection is neutralized; exports and snapshots record audit metadata only.
+- **Passport privacy:** public passport uses an explicit allowlist and excludes supplier refs/prices, internal notes, internal health, inventory IDs, costs, and customers.
+- **DOA evidence and compensation:** evidence is stored privately through media services with scoped streaming; `request_compensation` and compensation automation are disabled (ODD-03); DOA intake refuses fake shipment references while no shipping module exists.

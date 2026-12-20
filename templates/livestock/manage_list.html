@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="livestock-title">
+  <p><a href="/{{ language }}/manage/">{% trans "Management" %}</a></p>
+  <h1 id="livestock-title" class="section-title">{% trans "Manage livestock" %}</h1>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if can_manage %}
+    <form method="post" class="commerce-form">
+      {% csrf_token %}
+      <label for="lb-code">{% trans "Public code (optional)" %}</label>
+      <input id="lb-code" name="public_code" maxlength="64">
+      <label for="lb-entry">{% trans "Entry date" %}</label>
+      <input id="lb-entry" name="entry_date" type="date" required>
+      <label for="lb-species">{% trans "Species reference UUID (optional)" %}</label>
+      <input id="lb-species" name="species_ref" maxlength="36">
+      <label for="lb-product">{% trans "Product reference UUID (optional)" %}</label>
+      <input id="lb-product" name="product_ref" maxlength="36">
+      <label for="lb-variety">{% trans "Variety" %}</label>
+      <input id="lb-variety" name="variety" maxlength="120">
+      <label for="lb-color">{% trans "Color" %}</label>
+      <input id="lb-color" name="color" maxlength="120">
+      <label for="lb-grade">{% trans "Grade" %}</label>
+      <input id="lb-grade" name="grade" maxlength="64">
+      <label for="lb-origin">{% trans "Origin summary" %}</label>
+      <input id="lb-origin" name="origin_text" maxlength="300">
+      <label for="lb-supplier">{% trans "Supplier reference (private)" %}</label>
+      <input id="lb-supplier" name="supplier_ref" maxlength="200">
+      <label for="lb-notes">{% trans "Internal notes (private)" %}</label>
+      <textarea id="lb-notes" name="internal_notes" rows="2"></textarea>
+      <button type="submit" class="btn-primary">{% trans "Create livestock batch" %}</button>
+    </form>
+  {% endif %}
+  {% if batches %}
+    <ul class="check-list">
+      {% for batch in batches %}
+        <li>
+          <a href="/{{ language }}/manage/livestock/{{ batch.public_id }}/">{{ batch.public_code }}</a>
+          — {{ batch.variety }} {{ batch.color }} · {{ batch.status }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty-state">{% trans "No livestock batches yet." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

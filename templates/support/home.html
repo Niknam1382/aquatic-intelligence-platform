@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="support-title">
+  <h1 id="support-title" class="section-title">{% trans "Support" %}</h1>
+  <p><a class="btn-primary" href="/{{ language }}/support/claims/new/">{% trans "Submit a DOA claim" %}</a></p>
+  <h2 class="section-title">{% trans "My DOA claims" %}</h2>
+  {% if claims %}
+    <ul class="check-list">
+      {% for claim in claims %}
+        <li><a href="/{{ language }}/support/claims/{{ claim.public_id }}/">{{ claim.claim_no }}</a> — {{ claim.status }} · {{ claim.reported_condition }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}<p class="empty-state">{% trans "No DOA claims yet." %}</p>{% endif %}
+  <h2 class="section-title">{% trans "My tickets" %}</h2>
+  {% if tickets %}
+    <ul class="check-list">
+      {% for ticket in tickets %}<li>{{ ticket.subject }} — {{ ticket.status }}</li>{% endfor %}
+    </ul>
+  {% else %}<p class="empty-state">{% trans "No support tickets yet." %}</p>{% endif %}
+</section>
+{% endblock %}

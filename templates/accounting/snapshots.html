@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="snapshots-title">
+  <p><a href="/{{ language }}/manage/accounting/">{% trans "Accounting" %}</a></p>
+  <h1 id="snapshots-title" class="section-title">{% trans "Period snapshots" %}</h1>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if message %}<p class="card-text" role="status">{{ message }}</p>{% endif %}
+  {% if can_post %}
+    <form method="post" class="commerce-form">
+      {% csrf_token %}
+      <label for="sn-start">{% trans "Period start" %}</label>
+      <input id="sn-start" name="period_start" type="date" required>
+      <label for="sn-end">{% trans "Period end" %}</label>
+      <input id="sn-end" name="period_end" type="date" required>
+      <label for="sn-label">{% trans "Label" %}</label>
+      <input id="sn-label" name="label" maxlength="120">
+      <button type="submit" class="btn-primary">{% trans "Create snapshot" %}</button>
+    </form>
+  {% endif %}
+  {% if snapshots %}
+    <ul class="check-list">
+      {% for snapshot in snapshots %}
+        <li>{{ snapshot.period_start }} → {{ snapshot.period_end }} {{ snapshot.label }} — {% trans "Net" %}: {{ snapshot.profit_and_loss.net_result_rial }} IRR · {% trans "TB balanced" %}: {{ snapshot.trial_balance.balanced }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}<p class="empty-state">{% trans "No period snapshots yet." %}</p>{% endif %}
+</section>
+{% endblock %}

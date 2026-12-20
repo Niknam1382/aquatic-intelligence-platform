@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="accounts-title">
+  <p><a href="/{{ language }}/manage/accounting/">{% trans "Accounting" %}</a></p>
+  <h1 id="accounts-title" class="section-title">{% trans "Chart of accounts" %}</h1>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if message %}<p class="card-text" role="status">{{ message }}</p>{% endif %}
+  {% if can_settings %}
+    <form method="post" class="commerce-form">
+      {% csrf_token %}<input type="hidden" name="action" value="seed">
+      <button type="submit" class="btn-primary">{% trans "Seed initial chart of accounts" %}</button>
+    </form>
+    <h2 class="section-title">{% trans "Add account" %}</h2>
+    <form method="post" class="commerce-form">
+      {% csrf_token %}<input type="hidden" name="action" value="create">
+      <label for="ac-code">{% trans "Code" %}</label>
+      <input id="ac-code" name="code" required maxlength="32">
+      <label for="ac-name">{% trans "Name" %}</label>
+      <input id="ac-name" name="name" required maxlength="200">
+      <label for="ac-type">{% trans "Type" %}</label>
+      <select id="ac-type" name="account_type">
+        {% for t in account_types %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+      </select>
+      <label for="ac-parent">{% trans "Parent code (optional)" %}</label>
+      <input id="ac-parent" name="parent_code" maxlength="32">
+      <button type="submit" class="btn-primary">{% trans "Create account" %}</button>
+    </form>
+  {% endif %}
+  <h2 class="section-title">{% trans "Accounts" %}</h2>
+  {% if accounts %}
+    <ul class="check-list">
+      {% for account in accounts %}
+        <li>{{ account.code }} — {{ account.name }} ({{ account.account_type }}) · {{ account.currency_code }}{% if not account.is_active %} · {% trans "inactive" %}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  {% else %}<p class="empty-state">{% trans "No accounts yet. Seed the initial chart." %}</p>{% endif %}
+</section>
+{% endblock %}

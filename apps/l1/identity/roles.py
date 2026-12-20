@@ -30,6 +30,11 @@ FOUNDATION_APPS = [
     "aquariums",
     "assistant",
     "seo",
+    "livestock",
+    "breeding",
+    "support",
+    "accounting",
+    "reporting",
 ]
 
 

@@ -63,6 +63,23 @@ ROLE_DEFINITIONS: dict[str, dict[str, Any]] = {
             "seo.gsc.manage",
             "assistant.provider.manage",
             "assistant.workflow.manage",
+            "livestock.view",
+            "livestock.manage",
+            "livestock.publish",
+            "breeding.view",
+            "breeding.manage",
+            "support.view",
+            "support.manage",
+            "support.decide",
+            "accounting.view",
+            "accounting.post",
+            "accounting.reverse",
+            "accounting.expenses",
+            "accounting.settings",
+            "reporting.view",
+            "reporting.export",
+            "reporting.manage",
+            "private_ledger.access",
         ],
     },
     ROLE_ADMINISTRATOR: {
@@ -111,6 +128,17 @@ ROLE_DEFINITIONS: dict[str, dict[str, Any]] = {
             "seo.gsc.manage",
             "assistant.provider.manage",
             "assistant.workflow.manage",
+            "livestock.view",
+            "livestock.manage",
+            "livestock.publish",
+            "breeding.view",
+            "breeding.manage",
+            "support.view",
+            "support.manage",
+            "support.decide",
+            "reporting.view",
+            "reporting.export",
+            "reporting.manage",
         ],
     },
     ROLE_INVENTORY_MANAGER: {
@@ -127,6 +155,11 @@ ROLE_DEFINITIONS: dict[str, dict[str, Any]] = {
             "inventory.reserve",
             "inventory.commit",
             "inventory.dispatch",
+            "livestock.view",
+            "livestock.manage",
+            "breeding.view",
+            "breeding.manage",
+            "reporting.view",
         ],
     },
     ROLE_ORDER_MANAGER: {
@@ -140,6 +173,9 @@ ROLE_DEFINITIONS: dict[str, dict[str, Any]] = {
             "orders.manage",
             "payments.view",
             "payments.reconcile",
+            "support.view",
+            "support.manage",
+            "reporting.view",
         ],
     },
     ROLE_CONTENT_EDITOR: {
@@ -161,13 +197,33 @@ ROLE_DEFINITIONS: dict[str, dict[str, Any]] = {
     },
     ROLE_ACCOUNTANT: {
         "name": "Accountant",
-        "description": "Reserved for accounting; no foundation capabilities are granted here.",
-        "capabilities": [],
+        "description": (
+            "Business accounting ledger, expenses, reconciliation and finance reports. "
+            "Never receives private ledger access."
+        ),
+        "capabilities": [
+            "accounting.view",
+            "accounting.post",
+            "accounting.reverse",
+            "accounting.expenses",
+            "accounting.settings",
+            "reporting.view",
+            "reporting.export",
+            "reporting.manage",
+        ],
     },
     ROLE_SUPPORT: {
         "name": "Support",
-        "description": "Reserved for support workflows; no foundation capabilities are granted here.",
-        "capabilities": [],
+        "description": (
+            "Customer support and DOA claim intake/review. Cannot see accounting, "
+            "payments settings or private ledger data."
+        ),
+        "capabilities": [
+            "support.view",
+            "support.manage",
+            "support.decide",
+            "reporting.view",
+        ],
     },
 }
 

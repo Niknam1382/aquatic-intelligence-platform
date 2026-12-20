@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="saved-title">
+  <p><a href="/{{ language }}/manage/reports/">{% trans "Reports" %}</a></p>
+  <h1 id="saved-title" class="section-title">{% trans "Saved reports" %}</h1>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if message %}<p class="card-text" role="status">{{ message }}</p>{% endif %}
+  <form method="post" class="commerce-form">
+    {% csrf_token %}
+    <label for="sv-name">{% trans "Saved report name" %}</label>
+    <input id="sv-name" name="name" required maxlength="120">
+    <label for="sv-type">{% trans "Report type" %}</label>
+    <select id="sv-type" name="report_type" required>
+      {% for code, label in report_types %}<option value="{{ code }}">{{ label }}</option>{% endfor %}
+    </select>
+    <label for="sv-from">{% trans "Date from" %}</label>
+    <input id="sv-from" name="date_from" type="date">
+    <label for="sv-to">{% trans "Date to" %}</label>
+    <input id="sv-to" name="date_to" type="date">
+    {% if can_manage %}
+      <label for="sv-shared">{% trans "Share with reporting users" %}</label>
+      <input id="sv-shared" name="is_shared" type="checkbox">
+    {% endif %}
+    <button type="submit" class="btn-primary">{% trans "Save report" %}</button>
+  </form>
+  {% if saved_reports %}
+    <ul class="check-list">
+      {% for saved in saved_reports %}
+        <li><a href="/{{ language }}/manage/reports/saved/{{ saved.public_id }}/">{{ saved.name }}</a> — {{ saved.report_type }}{% if saved.is_shared %} · {% trans "shared" %}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  {% else %}<p class="empty-state">{% trans "No saved reports yet." %}</p>{% endif %}
+</section>
+{% endblock %}

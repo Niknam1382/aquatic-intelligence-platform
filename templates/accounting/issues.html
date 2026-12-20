@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="issues-title">
+  <p><a href="/{{ language }}/manage/accounting/">{% trans "Accounting" %}</a></p>
+  <h1 id="issues-title" class="section-title">{% trans "Reconciliation" %}</h1>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if message %}<p class="card-text" role="status">{{ message }}</p>{% endif %}
+  <p class="card-text">{% trans "Open issues" %}: {{ reconciliation.open_total }} · {% trans "High severity" %}: {{ reconciliation.high_severity_open }} · {% trans "Missing cost" %}: {{ reconciliation.missing_cost_open }}</p>
+  {% if can_post %}
+    <form method="post" class="commerce-form">
+      {% csrf_token %}<input type="hidden" name="action" value="run_reconciliation">
+      <button type="submit" class="btn-primary">{% trans "Run reconciliation now" %}</button>
+    </form>
+  {% endif %}
+  {% if issues %}
+    <ul class="check-list">
+      {% for issue in issues %}
+        <li>
+          [{{ issue.status }}] {{ issue.kind }} · {{ issue.severity }} — {{ issue.description }} ({{ issue.source_type }}: {{ issue.source_id }})
+          {% if can_expenses and issue.status != "resolved" and issue.status != "closed" %}
+            <form method="post" class="commerce-form">
+              {% csrf_token %}<input type="hidden" name="action" value="resolve">
+              <input type="hidden" name="issue_id" value="{{ issue.public_id }}">
+              <label for="is-note-{{ issue.public_id }}">{% trans "Resolution note" %}</label>
+              <input id="is-note-{{ issue.public_id }}" name="note" maxlength="1000">
+              <label for="is-status-{{ issue.public_id }}">{% trans "Status" %}</label>
+              <select id="is-status-{{ issue.public_id }}" name="status">
+                <option value="investigating">{% trans "Investigating" %}</option>
+                <option value="resolved">{% trans "Resolved" %}</option>
+                <option value="closed">{% trans "Closed" %}</option>
+              </select>
+              <button type="submit" class="btn-primary">{% trans "Update issue" %}</button>
+            </form>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}<p class="empty-state">{% trans "No reconciliation issues." %}</p>{% endif %}
+</section>
+{% endblock %}

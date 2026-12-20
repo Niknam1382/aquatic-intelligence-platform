@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="section" aria-labelledby="entries-title">
+  <p><a href="/{{ language }}/manage/accounting/">{% trans "Accounting" %}</a></p>
+  <h1 id="entries-title" class="section-title">{% trans "Journal entries" %}</h1>
+  <p class="card-text">{% trans "Posted entries are append-only. Corrections use reversal entries." %}</p>
+  {% if entries %}
+    <ul class="check-list">
+      {% for entry in entries %}
+        <li>
+          <a href="/{{ language }}/manage/accounting/entries/{{ entry.public_id }}/">JE-{{ entry.entry_no }}</a>
+          — {{ entry.accounting_date }} · {{ entry.entry_type }} · {{ entry.source_type }} · {{ entry.memo }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}<p class="empty-state">{% trans "No journal entries yet." %}</p>{% endif %}
+</section>
+{% endblock %}
