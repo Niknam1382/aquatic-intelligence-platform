@@ -329,6 +329,7 @@
     padding: 1.25rem;
     background: var(--surface);
     box-shadow: var(--shadow);
+    min-width: 0;
   }
 
   .card h3 {
@@ -353,6 +354,7 @@
   .check-list li {
     position: relative;
     padding-inline-start: 1.6rem;
+    overflow-wrap: anywhere;
   }
 
   .check-list li::before {
