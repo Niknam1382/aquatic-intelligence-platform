@@ -96,7 +96,7 @@ jobs:
         run: uv run python tools/scan_secrets.py
 
       - name: Ruff
-        run: uv run ruff check apps config tests tools/compile_messages.py tools/scan_secrets.py tools/seed_inventory_e2e.py tools/inventory_migration_seed.py tools/seed_commerce_e2e.py tools/commerce_migration_seed.py tools/validate_docs_a4.py tools/backup_restore.py tools/backup_restore_check.py tools/db_roles_check.py tools/load_test.py tools/pg_outage_check.py tools/staging_load_check.py tools/seed_a6_e2e.py tools/search_quality_benchmark.py
+        run: uv run ruff check apps config tests tools/compile_messages.py tools/scan_secrets.py tools/seed_inventory_e2e.py tools/inventory_migration_seed.py tools/seed_commerce_e2e.py tools/commerce_migration_seed.py tools/validate_docs_a4.py tools/backup_restore.py tools/backup_restore_check.py tools/db_roles_check.py tools/load_test.py tools/pg_outage_check.py tools/staging_load_check.py tools/seed_a6_e2e.py tools/search_quality_benchmark.py tools/a7_migration_reverse_drill.py tools/a7_browser_db_setup.py tools/seed_a7_e2e.py tools/a7_e2e_helper.py
 
       - name: MyPy
         run: uv run mypy apps config
@@ -143,6 +143,17 @@ jobs:
           uv run python manage.py migrate cart zero --noinput --settings=config.settings.test
           uv run python manage.py migrate orders zero --noinput --settings=config.settings.test
           uv run python manage.py migrate --noinput --settings=config.settings.test
+
+      - name: A7 migration forward/reverse/reapply drill
+        run: uv run python tools/a7_migration_reverse_drill.py --out docs/reports/artifacts/a7-migration-reverse-drill-ci.json
+
+      - name: Upload A7 migration drill artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a7-migration-drill-results
+          path: docs/reports/artifacts/a7-migration-reverse-drill-ci.json
+          if-no-files-found: warn
 
       - name: Pytest
         run: uv run pytest -ra
@@ -206,6 +217,10 @@ jobs:
       AIP_AI_ALLOWED_HOSTS: ai.example.test
       AIP_AI_ENCRYPTION_KEY: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
       AIP_MFA_ENCRYPTION_KEY: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+      AIP_PRIVATE_LEDGER_ENABLED: "true"
+      PRIVATE_POSTGRES_DB: aip_private
+      PRIVATE_POSTGRES_USER: aip_private_app
+      PRIVATE_POSTGRES_PASSWORD: ci-private-browser-password
 
     steps:
       - name: Checkout
@@ -244,6 +259,9 @@ jobs:
       - name: Apply migrations
         run: uv run python manage.py migrate --noinput --settings=config.settings.development
 
+      - name: Create disposable private ledger browser database
+        run: uv run python tools/a7_browser_db_setup.py
+
       - name: Seed browser verification accounts
         run: uv run python tools/seed_catalog_e2e.py
 
@@ -279,6 +297,12 @@ jobs:
 
       - name: Run A6 intelligence browser workflow
         run: node tools/a6_browser_check.mjs --base-url http://127.0.0.1:8010 --out-dir docs/reports/artifacts/a6-browser-ci --seed-file a6-e2e-seed.json
+
+      - name: Seed A7 business OS browser data and accounts
+        run: uv run python tools/seed_a7_e2e.py a7-e2e-seed.json
+
+      - name: Run A7 Business OS browser workflow
+        run: node tools/a7_browser_check.mjs --base-url http://127.0.0.1:8010 --out-dir docs/reports/artifacts/a7-browser-ci --seed-file a7-e2e-seed.json
 
       - name: Run accessibility checks (axe-core, WCAG A/AA, full A6 route matrix)
         run: |
@@ -317,6 +341,7 @@ jobs:
             docs/reports/artifacts/a4-browser-ci
             docs/reports/artifacts/a5-browser-ci/a11y
             docs/reports/artifacts/a6-browser-ci
+            docs/reports/artifacts/a7-browser-ci
           if-no-files-found: warn
 
   mfa-browser:

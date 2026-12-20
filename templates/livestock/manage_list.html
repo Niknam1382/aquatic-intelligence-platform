@@ -26,6 +26,8 @@
       <input id="lb-origin" name="origin_text" maxlength="300">
       <label for="lb-supplier">{% trans "Supplier reference (private)" %}</label>
       <input id="lb-supplier" name="supplier_ref" maxlength="200">
+      <label for="lb-price">{% trans "Supplier price in Rial (private)" %}</label>
+      <input id="lb-price" name="supplier_price_rial" inputmode="numeric">
       <label for="lb-notes">{% trans "Internal notes (private)" %}</label>
       <textarea id="lb-notes" name="internal_notes" rows="2"></textarea>
       <button type="submit" class="btn-primary">{% trans "Create livestock batch" %}</button>
