@@ -131,6 +131,10 @@ async function clickWait(page, locator) {
     page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 15000 }).catch(() => null),
     locator.click(),
   ]);
+  // Let late subresources (for example the SVG favicon) finish before the next
+  // navigation. Otherwise the browser aborts them and reports net::ERR_ABORTED
+  // for the following route, which is a navigation lifecycle race, not a page bug.
+  await page.waitForLoadState("networkidle").catch(() => null);
   return response;
 }
 async function login(page, email = adminEmail, password = adminPassword) {
@@ -213,7 +217,9 @@ async function structure(page) {
 }
 async function auditPage(page, path, label, category, options = {}) {
   const before = { ...options.diagnostics } || {};
-  const response = await page.goto(`${baseUrl}${path}`, { waitUntil: "load" });
+  // Wait for network idle so the favicon fetch completes before diagnostics are
+  // read or the next route navigation cancels it (net::ERR_ABORTED).
+  const response = await page.goto(`${baseUrl}${path}`, { waitUntil: "networkidle" });
   const status = response?.status() ?? 0;
   await page.waitForFunction(() => Boolean(window.axe), null, { timeout: 5000 }).catch(() => null);
   if (status !== 200) fail(`${label}: expected 200, got ${status}`);
@@ -338,7 +344,7 @@ try {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 900 } });
     const page = await ctx.newPage();
     const d = attachDiagnostics(page);
-    await page.goto(`${baseUrl}/${lang}/account/login/`, { waitUntil: "domcontentloaded" });
+    await page.goto(`${baseUrl}/${lang}/account/login/`, { waitUntil: "networkidle" });
     await page.fill('input[name="email"]', "invalid-user@example.test");
     await page.fill('input[name="password"]', "WrongPassword!123");
     await Promise.all([
@@ -395,7 +401,7 @@ try {
         if (["/fa/", "/en/", "/fa/catalog/", "/fa/account/login/", "/fa/species/", "/fa/compatibility/", "/fa/manage/species/", "/admin/"].includes(path)) {
           const kb = await keyboardCheck(page, path, label);
           scenarios.menus.push({ kind: "keyboard", ...kb });
-          await page.goto(`${baseUrl}${path}`, { waitUntil: "load" });
+          await page.goto(`${baseUrl}${path}`, { waitUntil: "networkidle" });
         }
       } catch (error) {
         fail(`${label}: ${String(error?.message || error)}`);
@@ -450,7 +456,7 @@ try {
       d.badResponses.length = 0;
 
       // Compatibility result scenario.
-      await page.goto(`${baseUrl}/fa/compatibility/`, { waitUntil: "load" });
+      await page.goto(`${baseUrl}/fa/compatibility/`, { waitUntil: "networkidle" });
       await page.waitForFunction(() => Boolean(window.axe), null, { timeout: 5000 }).catch(() => null);
       const boxes = page.locator('input[name="species_id"]');
       if ((await boxes.count()) >= 2) {
@@ -477,7 +483,7 @@ try {
       }
 
       // Guest assistant conversation scenario.
-      await page.goto(`${baseUrl}/fa/assistant/`, { waitUntil: "load" });
+      await page.goto(`${baseUrl}/fa/assistant/`, { waitUntil: "networkidle" });
       await page.selectOption("#assistant-workflow", "aquatic_expert");
       await clickWait(page, page.locator('form:has(input[name="action"][value="start"]) button[type="submit"]'));
       await page.fill('textarea[name="message"]', "دمای مناسب میگو چیست؟");
@@ -495,7 +501,7 @@ try {
       }
 
       // Aquarium planner + saved plan snapshot scenario.
-      await page.goto(`${baseUrl}/fa/aquariums/new/`, { waitUntil: "load" });
+      await page.goto(`${baseUrl}/fa/aquariums/new/`, { waitUntil: "networkidle" });
       await page.fill("#aq-name", `A11y Tank ${width}`);
       await page.fill("#aq-length", "60");
       await page.fill("#aq-width", "30");
@@ -535,7 +541,7 @@ try {
       if ((await delForm.count()) === 1) await clickWait(page, delForm.locator('button[type="submit"]'));
 
       // Knowledge draft -> submit -> review form -> approve scenario.
-      await page.goto(`${baseUrl}/fa/manage/knowledge/`, { waitUntil: "load" });
+      await page.goto(`${baseUrl}/fa/manage/knowledge/`, { waitUntil: "networkidle" });
       await page.selectOption("#kn-domain", "water-parameters");
       const reviewSuffix = `${width}-${Date.now()}`;
       await page.fill("#kn-fa-title", `A11y Review Guide ${reviewSuffix}`);
@@ -571,7 +577,7 @@ try {
       scenarios.knowledgeReview.push({ width, reviewFormVisible: reviewVisible, publishFormVisible: publishVisible, serious: seriousApproved.length, overflow: sKn.overflow });
 
       // SEO growth audit/approve/apply + GSC forms scenario.
-      await page.goto(`${baseUrl}/fa/growth/`, { waitUntil: "load" });
+      await page.goto(`${baseUrl}/fa/growth/`, { waitUntil: "networkidle" });
       const rebuild = page.locator('form:has(input[name="action"][value="rebuild_audit"]) button[type="submit"]');
       if ((await rebuild.count()) === 1) await clickWait(page, rebuild.first());
       const approve = page.locator('form:has(input[name="action"][value="approve"]) button[type="submit"]');

@@ -255,6 +255,27 @@ def test_static_assets_exist_and_are_referenced():
     assert "prefers-reduced-motion" in css_text
 
 
+@pytest.mark.django_db
+def test_favicon_static_asset_is_referenced_and_served():
+    from django.contrib.staticfiles import finders
+    from django.contrib.staticfiles.views import serve
+    from django.test import RequestFactory
+
+    favicon = finders.find("favicon.svg")
+    assert favicon
+    favicon_text = Path(favicon).read_text(encoding="utf-8")
+    assert favicon_text.lstrip().startswith("<svg")
+    assert 'viewBox="0 0 64 64"' in favicon_text
+    body = Client().get("/fa/").content.decode()
+    assert '<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">' in body
+    response = serve(RequestFactory().get("/static/favicon.svg"), "favicon.svg", insecure=True)
+    assert response.status_code == 200
+    assert response["Content-Type"].startswith("image/svg+xml")
+    content = b"".join(response.streaming_content)
+    response.close()
+    assert content.decode("utf-8") == favicon_text
+
+
 def test_production_settings_fail_closed_without_secret():
     env = {"PATH": "", "SYSTEMROOT": r"C:\Windows", "PYTHONPATH": str(ROOT)}
     process = subprocess.run(
