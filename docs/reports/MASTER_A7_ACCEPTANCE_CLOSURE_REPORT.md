@@ -12,8 +12,8 @@ A7 technical acceptance hardening passed locally: browser E2E, true PostgreSQL c
 - Baseline A6 tip: `95ab3d461b85ed19d0806776750204179422ebdb`
 - Existing A7 implementation commit: `83f27270a9a8878b1742588baf40a44240f74b6c`
 - Existing A7 docs commit: `20ea6c40d8eaa7d60e5c4cbff31e00355cfbfbb2`
-- Hardening code/tests/tools/CI/reports commit: recorded in the addendum below after push (on top of `20ea6c4`)
-- Remote CI verification: recorded in the addendum below for the exact pushed SHA(s)
+- Hardening code/tests/tools/CI/reports commits (pushed in order): `64f8150` fix(accounting) atomic posting/reversal, `a144f6a` concurrency/private-isolation/performance tests, `09da9a4` browser E2E workflow/migration drill/CI wiring, `3318bfc` reports/docs, `a63ac0d` reporting mobile overflow CSS fix, `41491e1` a11y favicon navigation race fix
+- Remote CI verification: recorded in the addendum below for the exact pushed SHAs
 - No A8 work, no merge to `main`, no deployment, no real customer/animal/payment/financial data.
 
 ## Scope delivered in this closure
@@ -80,4 +80,17 @@ Environment: Windows `win32`, Git Bash, Python `3.14.11`, Node `v24.21.0`; dispo
 
 ## Addendum — remote commit and CI verification
 
-Pending after push. This addendum will record the hardening commit SHA, remote branch tip, GitHub Actions run ID/URL, per-job conclusions, and any follow-up documentation commit SHA/run.
+### Remote CI history and final code-fix run
+
+- Branch: `phase/a7-business-os-2026-12-20`. Pushed commits: `64f8150`, `a144f6a`, `09da9a4`, `3318bfc`, `a63ac0d`, `41491e1`.
+- Run `50573786374` on `3318bfc`: catalog-browser failed in the A7 browser step because the reporting dashboard overflowed by 57 px at 375 px and 42 px at 390 px with long CI commerce-seeded metric keys; fixed in `a63ac0d` (`.card { min-width: 0; }`, `.check-list li { overflow-wrap: anywhere; }`, rebuilt `static/dist/app.css`). Other jobs passed.
+- Run `50574787481` on `a63ac0d`: quality, container security and MFA browser jobs passed; the A7 browser step passed (`passed: true`, 9 steps, 40 viewport cases, 8 axe runs, 0 failures; mobile reporting overflow fixed). The catalog-browser job failed only in the A6 accessibility matrix step on three cases at width 430 px: `public:/en/compatibility/@430`, `public:/fa/assistant/@430`, `public:/en/assistant/@430`, each reported `http://127.0.0.1:8010/static/favicon.svg (net::ERR_ABORTED)`.
+- **Root cause of the favicon failure:** the favicon asset is present and correct (`static/favicon.svg`, 249 bytes, committed, referenced as `<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">` in `templates/base.html`, served by the development server as HTTP 200 `image/svg+xml`). The failure was a navigation-lifecycle race in `tools/a11y_check.mjs`: at widths without screenshots (430 px) the matrix moved to the next `page.goto(..., { waitUntil: "load" })` while the browser's favicon request from the previous page was still in flight. Chromium aborted that request during navigation (`net::ERR_ABORTED`) and the harness recorded it as a failed request for the next route. A focused local browser trace with the favicon response delayed by 300 ms reproduced 53 aborted favicon requests without a settle wait; adding a network-idle settle produced 0 aborted requests. The server, asset and failure policy were not weakened.
+- **Fix (`41491e1`):** `tools/a11y_check.mjs` now waits for `networkidle` after matrix/scenario navigations and after `clickWait` form navigations, so late subresources finish before diagnostics are read or the next route navigation starts. Genuine HTTP/network failures are still reported. Added focused regression test `tests/test_infra.py::test_favicon_static_asset_is_referenced_and_served` (static finder resolves SVG, base HTML references `/static/favicon.svg`, staticfiles view returns 200 with `image/svg+xml` and identical bytes).
+- **Local verification after the fix:** focused favicon test passed (1 passed); full `pytest -q` exit `0`, 252 tests; local `tools/a11y_check.mjs` passed with `failures: []`, 9 viewports, 18 public paths and 11 admin paths, 261 matrix cases, 271 axe runs, 72 keyboard checks, 4 menu/dialog checks, 2 form-error checks, 4 reduced-motion checks, and all interactive scenarios, with Edge `159.0.4402.72` and axe-core `4.10.3`; Ruff on changed test passed. `tools/a11y_check.mjs` is not part of the Python suite and has no separate JS lint target.
+- **Final code-fix remote CI run verified:** run `50639020327` (https://github.com/Niknam1382/aquatic-intelligence-platform/actions/runs/50639020327) on exact remote tip `41491e124c639fa6e269bf501ae33adba8172645` (`git ls-remote` matched local HEAD) completed with conclusion `success`. All four jobs completed with conclusion `success`:
+  - Foundation quality checks — success (2026-12-20T14:42:51Z to 14:46:39Z)
+  - Catalog browser workflow — success (14:42:49Z to 14:51:27Z; includes A6 a11y matrix, A7 business OS browser workflow and artifact upload)
+  - MFA and operations browser workflow — success (14:43:05Z to 14:44:40Z)
+  - Container build, vulnerability scan, and SBOM — success (14:42:50Z to 14:44:07Z)
+- Documentation closure commit and its CI run are recorded in `AUTONOMOUS_PROGRESS.md` and the final acceptance summary after push; final branch HEAD remains `phase/a7-business-os-2026-12-20`.

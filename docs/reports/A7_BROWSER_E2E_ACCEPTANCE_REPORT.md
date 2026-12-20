@@ -81,6 +81,7 @@ Axe runs: `private-ledger-status`, `passport-public-en`, `breeding-batch`, `supp
 - Fixed anonymous evidence check to use a cookie-free request context.
 - Fixed saved-report scope assertion to accept the view's generic `400` denial instead of expecting only `403/404`; verified no rows are rendered.
 - Fixed seed reuse of one product for both unit-tracked animal registration and pool-tracked breeding intake, which correctly caused an inventory tracking-mode conflict; seed now creates separate products.
+- Fixed the shared A6 accessibility matrix step failing in CI on `net::ERR_ABORTED` for the SVG favicon at three routes (430 px): the favicon was served correctly (HTTP 200 `image/svg+xml`); the harness navigated to the next route while the previous page's favicon request was still in flight. `tools/a11y_check.mjs` now waits for network idle after navigations; a focused regression test covers favicon reference/serving. Fix commit `41491e1`; CI run `50639020327` passed all four jobs.
 
 ## Residual limitations
 
