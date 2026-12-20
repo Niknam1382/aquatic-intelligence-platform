@@ -1,0 +1,93 @@
+{
+  "measurements": [
+    {
+      "name": "livestock_detail_8_obs_8_params",
+      "queries": 17
+    },
+    {
+      "name": "breeding_detail_8_estimates_8_costs",
+      "queries": 16
+    },
+    {
+      "name": "support_manage_detail_5_notes_6_decisions",
+      "queries": 13
+    },
+    {
+      "name": "accounting_entry_detail_2_lines",
+      "queries": 16
+    },
+    {
+      "name": "page_query_counts",
+      "livestock_list": 11,
+      "breeding_list": 13,
+      "support_list": 11,
+      "accounting_dashboard": 25,
+      "accounting_entries": 14,
+      "reporting_dashboard": 130,
+      "reporting_build": 35,
+      "reporting_saved": 34
+    },
+    {
+      "name": "operating_expenses_query_count_5_vs_200_rows",
+      "small_queries": 9,
+      "large_queries": 9,
+      "rows": 200
+    },
+    {
+      "name": "support_summary_support_actor",
+      "queries": 6
+    },
+    {
+      "name": "accounting_summary_owner",
+      "queries": 6
+    },
+    {
+      "name": "inventory_summary_owner",
+      "queries": 5
+    },
+    {
+      "name": "reconciliation_status_owner",
+      "queries": 8
+    },
+    {
+      "name": "http_exports_100_expenses",
+      "formats": {
+        "csv": {
+          "queries": 20,
+          "bytes": 213
+        },
+        "xlsx": {
+          "queries": 20,
+          "bytes": 1766
+        },
+        "pdf": {
+          "queries": 20,
+          "bytes": 960
+        }
+      },
+      "dataset_rows": 8,
+      "hostile_csv_protected": true,
+      "hostile_xlsx_inline_string": true,
+      "bounded_5000_row_exports": {
+        "csv": {
+          "rows": 5000,
+          "bytes": 112793,
+          "elapsed_seconds": 0.0074,
+          "peak_tracemalloc_bytes": 357084
+        },
+        "xlsx": {
+          "rows": 5000,
+          "bytes": 69560,
+          "elapsed_seconds": 0.0549,
+          "peak_tracemalloc_bytes": 3440105
+        },
+        "pdf": {
+          "rows": 5000,
+          "bytes": 72902,
+          "elapsed_seconds": 0.0107,
+          "peak_tracemalloc_bytes": 455867
+        }
+      }
+    }
+  ]
+}
