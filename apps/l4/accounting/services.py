@@ -402,15 +402,16 @@ def post_entry(
     lines: list[dict[str, Any]],
 ) -> JournalEntry:
     actor_id = _actor(actor, CAP_POST)
-    entry, _created = _post_entry_internal(
-        source_type=source_type,
-        source_id=source_id,
-        external_key=external_key,
-        accounting_date=accounting_date,
-        memo=memo,
-        lines=lines,
-        actor_id=actor_id,
-    )
+    with transaction.atomic():
+        entry, _created = _post_entry_internal(
+            source_type=source_type,
+            source_id=source_id,
+            external_key=external_key,
+            accounting_date=accounting_date,
+            memo=memo,
+            lines=lines,
+            actor_id=actor_id,
+        )
     return entry
 
 
@@ -439,28 +440,29 @@ def reverse_entry(*, actor: Any, entry_id: Any, reason: str, accounting_date: An
         for line in original.lines.select_related("account").order_by("line_no")
     ]
     entry_date = _date(accounting_date, "accounting_date") if accounting_date else timezone.localdate()
-    try:
-        entry, _created = _post_entry_internal(
-            source_type="reversal",
-            source_id=str(original.public_id),
-            external_key=f"reversal:{original.public_id}",
-            accounting_date=entry_date,
-            memo=clean_reason,
-            lines=lines,
+    with transaction.atomic():
+        try:
+            entry, _created = _post_entry_internal(
+                source_type="reversal",
+                source_id=str(original.public_id),
+                external_key=f"reversal:{original.public_id}",
+                accounting_date=entry_date,
+                memo=clean_reason,
+                lines=lines,
+                actor_id=actor_id,
+                entry_type="reversal",
+                reverses_entry=original,
+            )
+        except ConflictError as exc:
+            raise ConflictError("Journal entry is already reversed or cannot be reversed.") from exc
+        _audit(
             actor_id=actor_id,
-            entry_type="reversal",
-            reverses_entry=original,
+            action="accounting.entry.reversed",
+            target_type="JournalEntry",
+            target_id=original.public_id,
+            metadata={"reversal_entry_id": str(entry.public_id)},
+            reason=clean_reason,
         )
-    except ConflictError as exc:
-        raise ConflictError("Journal entry is already reversed or cannot be reversed.") from exc
-    _audit(
-        actor_id=actor_id,
-        action="accounting.entry.reversed",
-        target_type="JournalEntry",
-        target_id=original.public_id,
-        metadata={"reversal_entry_id": str(entry.public_id)},
-        reason=clean_reason,
-    )
     return entry
 
 
