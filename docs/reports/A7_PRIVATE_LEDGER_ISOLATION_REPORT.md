@@ -34,3 +34,7 @@ See `docs/operations/PRIVATE_LEDGER_BACKUP_BOUNDARY.md`. Existing backup tools w
 - Stage 1 residual risk from ADR-013 (web process compromise reaches both databases) and ODD-27 remain open.
 - No separate owner database role integration test was executed against a live split-role cluster in this continuation; tests use the disposable alias with the same test server credentials.
 - Only a foundation status page exists; no private ledger functionality is implemented while ODD-14 is open.
+
+## Addendum — split-role isolation executed (2026-12-20)
+
+The split-role limitation above was addressed by `tests/test_a7_private_isolation.py` (3 tests: dedicated non-superuser roles/databases, router, actual Django connections, fail-closed settings, non-owner denial) and the browser private ledger MFA/re-auth checks using `tools/a7_browser_db_setup.py` and disposable `aip_private_browser`/`aip_private_app`. See `A7_PRIVATE_DATABASE_ISOLATION_REPORT.md`. Stage 1 residual risk (web process holds both credentials) and ODD-27 remain open.

@@ -21,3 +21,7 @@
 ## Templates added (not visually reviewed)
 
 `templates/livestock/*`, `templates/breeding/*`, `templates/support/*`, `templates/accounting/*` (8), `templates/reporting/*` (7), `templates/private_ledger/*` (2). Frontend static validation passed (88 templates, CSS/JS bundles checked), but visual appearance and responsive behavior were not inspected.
+
+## Superseded by acceptance hardening (2026-12-20)
+
+The browser E2E gap was closed by `tools/a7_browser_check.mjs` and `tools/seed_a7_e2e.py` on the disposable environment: 9 workflow steps, 40 viewport cases (375/390/768/1280, Persian RTL and English LTR), 8 axe runs, 0 failures. See `A7_BROWSER_E2E_ACCEPTANCE_REPORT.md` and the CI evidence in `MASTER_A7_ACCEPTANCE_CLOSURE_REPORT.md`.

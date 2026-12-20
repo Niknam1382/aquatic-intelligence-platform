@@ -1,0 +1,632 @@
+{
+  "passed": true,
+  "browserVersion": "159.0.4402.72",
+  "axeVersion": "4.10.3",
+  "seed_file": "a7-e2e-seed.json",
+  "workflow": [
+    {
+      "step": "anonymous-redirects",
+      "ok": true,
+      "routes": 6
+    },
+    {
+      "step": "owner-mfa-enrollment",
+      "ok": true,
+      "recoveryCodes": 10
+    },
+    {
+      "step": "private-ledger-owner-mfa-reauth",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "step": "breeding-sale-ready-idempotent",
+      "ok": true,
+      "batch_status": "sale_ready",
+      "pool_count": 1,
+      "pool_ids": [
+        2
+      ],
+      "pool_on_hand": 7,
+      "intake_movement_count": 1,
+      "intake_quantity": 7
+    },
+    {
+      "step": "support-doa-private-evidence-no-compensation",
+      "ok": true,
+      "status": "reviewed",
+      "decision_count": 1,
+      "any_compensation_applied": false,
+      "evidence_count": 1,
+      "evidence_ids": [
+        "cda94eeb-a214-4722-95e9-da61653e6690"
+      ],
+      "doa_journal_entries": 0
+    },
+    {
+      "step": "accounting-posting-reversal-no-revenue",
+      "ok": true,
+      "entry_count": 8,
+      "original_count": 4,
+      "reversal_count": 4,
+      "order_revenue_entries": 0
+    },
+    {
+      "step": "reporting-build-save-snapshot-exports",
+      "ok": true,
+      "formats": 3,
+      "scoping": "enforced"
+    },
+    {
+      "step": "browser-viewport-matrix",
+      "ok": true,
+      "cases": 40,
+      "widths": [
+        375,
+        390,
+        768,
+        1280
+      ],
+      "axeRuns": 8
+    },
+    {
+      "step": "owner-management-route-access",
+      "ok": true,
+      "routes": 5
+    }
+  ],
+  "viewportCases": 40,
+  "viewports": [
+    {
+      "label": "public",
+      "page": "passport-en",
+      "width": 375,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\public-passport-en-375.png"
+    },
+    {
+      "label": "public",
+      "page": "passport-fa",
+      "width": 375,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\public-passport-fa-375.png"
+    },
+    {
+      "label": "public",
+      "page": "passport-en",
+      "width": 390,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\public-passport-en-390.png"
+    },
+    {
+      "label": "public",
+      "page": "passport-fa",
+      "width": 390,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\public-passport-fa-390.png"
+    },
+    {
+      "label": "public",
+      "page": "passport-en",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\public-passport-en-768.png"
+    },
+    {
+      "label": "public",
+      "page": "passport-fa",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\public-passport-fa-768.png"
+    },
+    {
+      "label": "public",
+      "page": "passport-en",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\public-passport-en-1280.png"
+    },
+    {
+      "label": "public",
+      "page": "passport-fa",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\public-passport-fa-1280.png"
+    },
+    {
+      "label": "owner-en",
+      "page": "livestock",
+      "width": 375,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-en-livestock-375.png"
+    },
+    {
+      "label": "owner-en",
+      "page": "breeding",
+      "width": 375,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-en-breeding-375.png"
+    },
+    {
+      "label": "owner-en",
+      "page": "accounting",
+      "width": 375,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-en-accounting-375.png"
+    },
+    {
+      "label": "owner-en",
+      "page": "reports",
+      "width": 375,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-en-reports-375.png"
+    },
+    {
+      "label": "owner-en",
+      "page": "livestock",
+      "width": 390,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-en-livestock-390.png"
+    },
+    {
+      "label": "owner-en",
+      "page": "breeding",
+      "width": 390,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-en-breeding-390.png"
+    },
+    {
+      "label": "owner-en",
+      "page": "accounting",
+      "width": 390,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-en-accounting-390.png"
+    },
+    {
+      "label": "owner-en",
+      "page": "reports",
+      "width": 390,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-en-reports-390.png"
+    },
+    {
+      "label": "owner-en",
+      "page": "livestock",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-en-livestock-768.png"
+    },
+    {
+      "label": "owner-en",
+      "page": "breeding",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-en-breeding-768.png"
+    },
+    {
+      "label": "owner-en",
+      "page": "accounting",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-en-accounting-768.png"
+    },
+    {
+      "label": "owner-en",
+      "page": "reports",
+      "width": 768,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-en-reports-768.png"
+    },
+    {
+      "label": "owner-en",
+      "page": "livestock",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-en-livestock-1280.png"
+    },
+    {
+      "label": "owner-en",
+      "page": "breeding",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-en-breeding-1280.png"
+    },
+    {
+      "label": "owner-en",
+      "page": "accounting",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-en-accounting-1280.png"
+    },
+    {
+      "label": "owner-en",
+      "page": "reports",
+      "width": 1280,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-en-reports-1280.png"
+    },
+    {
+      "label": "owner-fa",
+      "page": "livestock",
+      "width": 375,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-fa-livestock-375.png"
+    },
+    {
+      "label": "owner-fa",
+      "page": "breeding",
+      "width": 375,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-fa-breeding-375.png"
+    },
+    {
+      "label": "owner-fa",
+      "page": "accounting",
+      "width": 375,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-fa-accounting-375.png"
+    },
+    {
+      "label": "owner-fa",
+      "page": "reports",
+      "width": 375,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-fa-reports-375.png"
+    },
+    {
+      "label": "owner-fa",
+      "page": "livestock",
+      "width": 390,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-fa-livestock-390.png"
+    },
+    {
+      "label": "owner-fa",
+      "page": "breeding",
+      "width": 390,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-fa-breeding-390.png"
+    },
+    {
+      "label": "owner-fa",
+      "page": "accounting",
+      "width": 390,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-fa-accounting-390.png"
+    },
+    {
+      "label": "owner-fa",
+      "page": "reports",
+      "width": 390,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-fa-reports-390.png"
+    },
+    {
+      "label": "owner-fa",
+      "page": "livestock",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-fa-livestock-768.png"
+    },
+    {
+      "label": "owner-fa",
+      "page": "breeding",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-fa-breeding-768.png"
+    },
+    {
+      "label": "owner-fa",
+      "page": "accounting",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-fa-accounting-768.png"
+    },
+    {
+      "label": "owner-fa",
+      "page": "reports",
+      "width": 768,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-fa-reports-768.png"
+    },
+    {
+      "label": "owner-fa",
+      "page": "livestock",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-fa-livestock-1280.png"
+    },
+    {
+      "label": "owner-fa",
+      "page": "breeding",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-fa-breeding-1280.png"
+    },
+    {
+      "label": "owner-fa",
+      "page": "accounting",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-fa-accounting-1280.png"
+    },
+    {
+      "label": "owner-fa",
+      "page": "reports",
+      "width": 1280,
+      "lang": "fa",
+      "dir": "rtl",
+      "overflow": 0,
+      "h1": true,
+      "status": 200,
+      "ok": true,
+      "screenshot": "docs\\reports\\artifacts\\a7-browser-local\\owner-fa-reports-1280.png"
+    }
+  ],
+  "axe": [
+    {
+      "label": "private-ledger-status",
+      "violations": [],
+      "passes": 22,
+      "seriousCount": 0
+    },
+    {
+      "label": "passport-public-en",
+      "violations": [],
+      "passes": 24,
+      "seriousCount": 0
+    },
+    {
+      "label": "breeding-batch",
+      "violations": [],
+      "passes": 30,
+      "seriousCount": 0
+    },
+    {
+      "label": "support-manage-claim",
+      "violations": [],
+      "passes": 0,
+      "seriousCount": 0
+    },
+    {
+      "label": "accounting-dashboard",
+      "violations": [],
+      "passes": 22,
+      "seriousCount": 0
+    },
+    {
+      "label": "reporting-scenario",
+      "violations": [],
+      "passes": 25,
+      "seriousCount": 0
+    },
+    {
+      "label": "passport-public-fa",
+      "violations": [],
+      "passes": 24,
+      "seriousCount": 0
+    },
+    {
+      "label": "livestock-manage-fa",
+      "violations": [],
+      "passes": 25,
+      "seriousCount": 0
+    }
+  ],
+  "failures": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 400 (Bad Request) [http://127.0.0.1:8011/owner/ledger/reauth/]",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden) [http://127.0.0.1:8011/en/manage/livestock/]",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden) [http://127.0.0.1:8011/en/manage/breeding/]",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden) [http://127.0.0.1:8011/en/manage/accounting/]",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden) [http://127.0.0.1:8011/owner/ledger/]",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden) [http://127.0.0.1:8011/en/manage/accounting/]",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden) [http://127.0.0.1:8011/en/manage/accounting/entries/]"
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "badResponses": [
+    "400 http://127.0.0.1:8011/owner/ledger/reauth/",
+    "403 http://127.0.0.1:8011/en/manage/livestock/",
+    "403 http://127.0.0.1:8011/en/manage/breeding/",
+    "403 http://127.0.0.1:8011/en/manage/accounting/",
+    "403 http://127.0.0.1:8011/owner/ledger/",
+    "403 http://127.0.0.1:8011/en/manage/accounting/",
+    "403 http://127.0.0.1:8011/en/manage/accounting/entries/"
+  ]
+}

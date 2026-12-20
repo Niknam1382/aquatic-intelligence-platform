@@ -43,3 +43,7 @@ ODD-03 (DOA compensation), ODD-04 (tax), ODD-11 (accounting retention), ODD-14 (
 - Stage 1 private ledger residual risk (web process holds both DB credentials) remains per ADR-013; split-role DB isolation was not executed on a live multi-role cluster in this continuation.
 - No security penetration test or browser E2E was run in this continuation.
 - PDF export replaces non-ASCII text with `?`; acceptable only as a minimal deterministic export.
+
+## Addendum — final acceptance hardening evidence (2026-12-20)
+
+Browser E2E, true PostgreSQL concurrency, split-role private DB isolation, migration reverse/reapply drill, query/export performance, and the accounting atomicity fix were executed and documented in `A7_FINAL_SECURITY_AND_DATA_INTEGRITY_AUDIT.md` and `MASTER_A7_ACCEPTANCE_CLOSURE_REPORT.md`. The earlier "not executed" limitations in this report are superseded by that evidence; ODD-03/04/11/14/23/24/25/26/27 and release gates remain open.
