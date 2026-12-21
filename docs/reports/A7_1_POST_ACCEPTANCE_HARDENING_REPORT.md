@@ -57,7 +57,16 @@ These results are from the A7.1 branch; they are not A7 results.
   - HTTP export with 100 synthetic expenses (8 report rows): CSV 20 queries / 213 bytes; XLSX 20 queries / 1,766 bytes; PDF 20 queries / 15,960 bytes.
   - Direct serializer, 5,000 rows: CSV 112,793 bytes / 0.0074 s / 357,084 peak tracemalloc bytes; XLSX 69,560 bytes / 0.0526 s / 3,440,105 peak; PDF 179,581 bytes / 0.2208 s / 1,002,933 peak.
 
-## 5. Residual limitations
+## 5. Commits and remote CI verification
+
+- **Code commit:** `49fc28e10883bbb7e73a3072a3794c9476dfdf10` — `feat(a7.1): render Persian PDF exports with embedded Unicode font`.
+- **Code commit remote CI:** run `50823718842` (https://github.com/Niknam1382/aquatic-intelligence-platform/actions/runs/50823718842) on exact SHA `49fc28e10883bbb7e73a3072a3794c9476dfdf10` completed with conclusion `success`; all four jobs `success`: Foundation quality checks (14:35:24Z–14:38:31Z), Catalog browser workflow (14:35:25Z–14:44:54Z), MFA and operations browser workflow (14:35:25Z–14:36:46Z), Container build, vulnerability scan, and SBOM (14:35:26Z–14:36:46Z).
+- **Documentation commit:** `e08b1e7e13a14323f47f8dec37cb4c3bb3d53f02` — `docs(a7.1): record Persian PDF export hardening checkpoint`.
+- **Documentation commit remote CI:** run `50825888253` (https://github.com/Niknam1382/aquatic-intelligence-platform/actions/runs/50825888253) on exact SHA `e08b1e7e13a14323f47f8dec37cb4c3bb3d53f02` completed with conclusion `success`; all four jobs `success`: Foundation quality checks (14:46:42Z–14:50:28Z), Catalog browser workflow (14:46:53Z–14:56:04Z), MFA and operations browser workflow (14:46:41Z–14:47:57Z), Container build, vulnerability scan, and SBOM (14:46:40Z–14:47:56Z).
+- **A7 branch preserved:** remote `phase/a7-business-os-2026-12-20` still points to `dad75d3d7a530c3847752eaf6c805e7f717cb9b7` after the A7.1 push.
+- This CI-evidence addendum is a documentation-only commit; its own remote CI run is checked after push.
+
+## 6. Residual limitations
 
 - Report labels and report data keys remain English; A7.1 did not invent Persian translations for report labels or change CSV/XLSX headers. The fix guarantees that any Persian/Arabic content (title, keys, values, notes) renders readably in PDF.
 - Verification used PDF structure parsing and pypdf text extraction; no human or browser PDF viewer visual review was performed.
