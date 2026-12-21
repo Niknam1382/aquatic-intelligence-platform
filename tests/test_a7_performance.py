@@ -21,6 +21,7 @@ import pytest
 from django.db import connection
 from django.test import Client
 from django.test.utils import CaptureQueriesContext
+from pypdf import PdfReader
 
 from apps.l2.breeding import services as breeding_services
 from apps.l2.livestock import services as livestock_services
@@ -372,7 +373,14 @@ def test_report_exports_match_dataset_safe_and_bounded(owner_user):
         else:
             assert content.startswith(b"%PDF-1.4")
             assert content.rstrip().endswith(b"%%EOF")
-            assert str(report["data"]["expense_total_rial"]).encode("ascii") in content
+            raw_pdf = content.decode("latin-1")
+            assert "Vazirmatn" in raw_pdf
+            assert "ToUnicode" in raw_pdf
+            assert "/FontFile2" in raw_pdf
+            reader = PdfReader(io.BytesIO(content))
+            extracted = "\n".join(page.extract_text() or "" for page in reader.pages)
+            assert "expense_total_rial" in extracted
+            assert str(report["data"]["expense_total_rial"]) in extracted
     # Hostile formula injection values are neutralized in CSV and kept inert as text in XLSX.
     hostile = [("=@SUM(1,1)", "+cmd|' /C calc'!A0"), ("neg", "-5"), ("at", "@x")]
     hostile_csv = exports.export_csv(hostile).decode("utf-8")

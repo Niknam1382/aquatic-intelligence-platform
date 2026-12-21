@@ -1,11 +1,19 @@
-"""Deterministic stdlib-only report exports (CSV, minimal XLSX, minimal PDF)."""
+"""Deterministic report exports (CSV, minimal XLSX, Unicode/RTL PDF)."""
 
 from __future__ import annotations
 
 import csv
 import io
+import unicodedata
 import zipfile
+from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
+
+import arabic_reshaper
+from bidi.algorithm import get_display
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen import canvas as pdf_canvas
 
 CONTENT_TYPES = {
     "csv": "text/csv; charset=utf-8",
@@ -105,69 +113,126 @@ def export_xlsx(rows: list[tuple[str, str]], *, sheet_title: str = "Report") -> 
     return buffer.getvalue()
 
 
-def _pdf_escape(text: str) -> str:
-    ascii_text = text.encode("ascii", "replace").decode("ascii")
-    return ascii_text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+PDF_FONT_NAME = "Vazirmatn"
+PDF_FONT_PATH = Path(__file__).resolve().parent / "fonts" / "Vazirmatn-Regular.ttf"
+_PDF_PAGE_WIDTH = 595
+_PDF_PAGE_HEIGHT = 842
+_PDF_MARGIN = 40
+_PDF_BODY_SIZE = 9
+_PDF_BODY_LEADING = 12
+_PDF_TITLE_SIZE = 13
+_PDF_LINES_PER_PAGE = 48
+_PDF_MAX_LINES = 2000
+_pdf_font_registered = False
+
+
+def _ensure_pdf_font() -> None:
+    global _pdf_font_registered
+    if _pdf_font_registered:
+        return
+    if not PDF_FONT_PATH.is_file():
+        raise RuntimeError(f"PDF export font is missing: {PDF_FONT_PATH}")
+    pdfmetrics.registerFont(TTFont(PDF_FONT_NAME, str(PDF_FONT_PATH)))
+    _pdf_font_registered = True
+
+
+def _has_rtl(text: str) -> bool:
+    return any("\u0590" <= ch <= "\u08ff" or "\ufb1d" <= ch <= "\ufeff" for ch in text)
+
+
+def _pdf_base_dir(text: str) -> str:
+    """Pick the paragraph direction from the first strong character."""
+    if not _has_rtl(text):
+        return "L"
+    for ch in text:
+        direction = unicodedata.bidirectional(ch)
+        if direction == "L":
+            return "L"
+        if direction in ("R", "AL"):
+            return "R"
+    return "R"
+
+
+def _shape_pdf_text(text: str, *, base_dir: str) -> str:
+    if not _has_rtl(text):
+        return text
+    reshaped = arabic_reshaper.reshape(text)
+    return str(get_display(reshaped, base_dir=base_dir))
+
+
+def _pdf_text_width(text: str, *, base_dir: str, font_size: int) -> float:
+    return float(pdfmetrics.stringWidth(_shape_pdf_text(text, base_dir=base_dir), PDF_FONT_NAME, font_size))
+
+
+def _fit_pdf_line(text: str, *, base_dir: str, max_width: float, font_size: int) -> str:
+    """Truncate one logical line with an ellipsis so it fits the page width."""
+    text = text[:400]
+    if _pdf_text_width(text, base_dir=base_dir, font_size=font_size) <= max_width:
+        return _shape_pdf_text(text, base_dir=base_dir)
+    ellipsis = "..."
+    if _pdf_text_width(ellipsis, base_dir="L", font_size=font_size) > max_width:
+        return ""
+    low, high = 0, len(text)
+    best = 0
+    while low <= high:
+        mid = (low + high) // 2
+        candidate = text[:mid].rstrip() + ellipsis
+        if _pdf_text_width(candidate, base_dir=base_dir, font_size=font_size) <= max_width:
+            best = mid
+            low = mid + 1
+        else:
+            high = mid - 1
+    return _shape_pdf_text(text[:best].rstrip() + ellipsis, base_dir=base_dir)
 
 
 def export_pdf(rows: list[tuple[str, str]], *, title: str = "Report") -> bytes:
-    lines = [title, "=" * len(title), ""]
-    for metric, value in rows:
-        lines.append(f"{metric}: {_cell_text(value)}")
-    lines = lines[:2000]
-    page_size = 48
-    pages = [lines[i : i + page_size] for i in range(0, max(len(lines), 1), page_size)] or [[""]]
+    """Render a deterministic PDF report with an embedded Unicode Persian font.
 
-    objects: dict[int, bytes] = {}
-    page_object_numbers = []
-    next_number = 5
-    content_streams: list[tuple[int, int, bytes]] = []
-    for page in pages:
-        content_lines = ["BT", "/F1 9 Tf", "12 TL", "40 800 Td"]
-        for line in page:
-            content_lines.append(f"({_pdf_escape(line[:110])}) Tj")
-            content_lines.append("T*")
-        content_lines.append("ET")
-        stream = "\n".join(content_lines).encode("ascii")
-        content_number = next_number
-        page_number = next_number + 1
-        next_number += 2
-        page_object_numbers.append(page_number)
-        content_streams.append((content_number, page_number, stream))
+    Persian/Arabic text is shaped and reordered for RTL display with Vazirmatn
+    (SIL Open Font License, bundled in apps/l4/reporting/fonts). The font is
+    embedded as a subset and output is byte-for-byte deterministic (invariant
+    canvas, fixed metadata, PDF 1.4, uncompressed content streams).
+    """
+    _ensure_pdf_font()
+    lines: list[tuple[str, str]] = [(title, _pdf_base_dir(title)), ("", "L")]
+    for metric, value in rows[: max(0, _PDF_MAX_LINES - 2)]:
+        text = f"{metric}: {_cell_text(value)}"
+        lines.append((text, _pdf_base_dir(text)))
 
-    objects[1] = b"<< /Type /Catalog /Pages 2 0 R >>"
-    kids = " ".join(f"{n} 0 R" for n in page_object_numbers)
-    objects[2] = f"<< /Type /Pages /Kids [{kids}] /Count {len(page_object_numbers)} >>".encode("ascii")
-    objects[4] = b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"
-    for content_number, page_number, stream in content_streams:
-        objects[content_number] = (
-            f"<< /Length {len(stream)} >>\nstream\n".encode("ascii") + stream + b"\nendstream"
-        )
-        objects[page_number] = (
-            f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] "
-            f"/Resources << /Font << /F1 4 0 R >> >> /Contents {content_number} 0 R >>"
-        ).encode("ascii")
+    usable_width = _PDF_PAGE_WIDTH - 2 * _PDF_MARGIN
+    total_pages = max(1, (len(lines) + _PDF_LINES_PER_PAGE - 1) // _PDF_LINES_PER_PAGE)
 
-    output = bytearray(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n")
-    max_number = max(objects)
-    offsets: dict[int, int] = {}
-    for number in range(1, max_number + 1):
-        if number in objects:
-            offsets[number] = len(output)
-            output.extend(f"{number} 0 obj\n".encode("ascii"))
-            output.extend(objects[number])
-            output.extend(b"\nendobj\n")
-    xref_offset = len(output)
-    output.extend(f"xref\n0 {max_number + 1}\n".encode("ascii"))
-    output.extend(b"0000000000 65535 f \n")
-    for number in range(1, max_number + 1):
-        if number in offsets:
-            output.extend(f"{offsets[number]:010d} 00000 n \n".encode("ascii"))
-        else:
-            output.extend(b"0000000000 65535 f \n")
-    output.extend(
-        f"trailer\n<< /Size {max_number + 1} /Root 1 0 R >>\nstartxref\n{xref_offset}\n%%EOF\n".encode(
-            "ascii"
-        )
+    buffer = io.BytesIO()
+    pdf = pdf_canvas.Canvas(
+        buffer,
+        pagesize=(_PDF_PAGE_WIDTH, _PDF_PAGE_HEIGHT),
+        invariant=1,
+        pageCompression=0,
+        pdfVersion=(1, 4),
     )
-    return bytes(output)
+    metadata_title = title if title.isascii() else "Aquatic Intelligence Platform report"
+    pdf.setTitle(metadata_title[:200] or "Report")
+    pdf.setAuthor("Aquatic Intelligence Platform")
+    pdf.setSubject("Deterministic report export")
+
+    for page_index in range(total_pages):
+        page_lines = lines[page_index * _PDF_LINES_PER_PAGE : (page_index + 1) * _PDF_LINES_PER_PAGE]
+        y = _PDF_PAGE_HEIGHT - _PDF_MARGIN - _PDF_TITLE_SIZE
+        for line_index, (text, base_dir) in enumerate(page_lines):
+            is_title = page_index == 0 and line_index == 0
+            font_size = _PDF_TITLE_SIZE if is_title else _PDF_BODY_SIZE
+            fitted = _fit_pdf_line(text, base_dir=base_dir, max_width=usable_width, font_size=font_size)
+            if fitted:
+                pdf.setFont(PDF_FONT_NAME, font_size)
+                if base_dir == "R":
+                    pdf.drawRightString(_PDF_PAGE_WIDTH - _PDF_MARGIN, y, fitted)
+                else:
+                    pdf.drawString(_PDF_MARGIN, y, fitted)
+            y -= (_PDF_TITLE_SIZE + 6) if is_title else _PDF_BODY_LEADING
+        pdf.setFont(PDF_FONT_NAME, 8)
+        pdf.drawCentredString(
+            _PDF_PAGE_WIDTH / 2, _PDF_MARGIN / 2, f"Page {page_index + 1} of {total_pages}"
+        )
+        pdf.showPage()
+    pdf.save()
+    return buffer.getvalue()
