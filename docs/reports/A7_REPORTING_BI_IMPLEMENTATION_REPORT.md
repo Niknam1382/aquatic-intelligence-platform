@@ -41,7 +41,7 @@ Reporting is a read model only. It imports source models/queries for reads and n
 
 - CSV: UTF-8, `Metric,Value` header, formula-injection neutralization prefixes `=`, `+`, `-`, `@`, tab, CR with an apostrophe (tested).
 - XLSX: stdlib zip with escaped inline strings, correct content types/relationships; tested only for zip signature and export consistency.
-- PDF: minimal valid PDF header/trailer/xref with ASCII-safe escaped text; tested for `%PDF-` signature. Non-ASCII characters are replaced with `?` by design.
+- PDF (A7 baseline): minimal valid PDF header/trailer/xref with ASCII-safe escaped text; tested for `%PDF-` signature. Non-ASCII characters were replaced with `?` by design. **Superseded in A7.1:** PDF export now embeds Vazirmatn, shapes Persian/Arabic text and applies RTL bidi; see `docs/reports/A7_1_POST_ACCEPTANCE_HARDENING_REPORT.md`.
 
 ## Event handlers (`handlers.py`)
 

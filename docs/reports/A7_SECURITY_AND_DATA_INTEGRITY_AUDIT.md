@@ -42,7 +42,7 @@ ODD-03 (DOA compensation), ODD-04 (tax), ODD-11 (accounting retention), ODD-14 (
 
 - Stage 1 private ledger residual risk (web process holds both DB credentials) remains per ADR-013; split-role DB isolation was not executed on a live multi-role cluster in this continuation.
 - No security penetration test or browser E2E was run in this continuation.
-- PDF export replaces non-ASCII text with `?`; acceptable only as a minimal deterministic export.
+- PDF export replaces non-ASCII text with `?`; acceptable only as a minimal deterministic export. **Superseded in A7.1:** Unicode/RTL PDF export with embedded Vazirmatn (`docs/reports/A7_1_POST_ACCEPTANCE_HARDENING_REPORT.md`).
 
 ## Addendum — final acceptance hardening evidence (2026-12-20)
 

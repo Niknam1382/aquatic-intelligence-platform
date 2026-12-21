@@ -58,7 +58,7 @@ Note: secret scan was run before this closure report and new report files were a
 | Seed reused one product for unit-tracked animals and pool-tracked breeding, causing inventory tracking-mode conflict | Low (test fixture) | Seed now creates separate `A7-E2E-SHRIMP` and `A7-E2E-BREED` products; browser passes |
 | Support access to unshared saved report returns generic HTTP `400` rather than `403`/`404` | Low (information disclosure risk assessed) | Verified no report rows/data rendered; accepted as non-leaking generic denial; recorded here for future API consistency cleanup |
 | Reporting dashboard issues 130 queries | Medium (performance hygiene) | Measured and documented; detail/report data queries are constant and bounded; left as explicit optimization follow-up, not a release blocker for this A7 closure |
-| PDF export replaces non-ASCII with `?` | Low (existing limitation) | Documented; no change in this closure |
+| PDF export replaces non-ASCII with `?` | Low (existing limitation) | Documented in A7; fixed in A7.1 with embedded Vazirmatn font, Persian shaping and RTL bidi (`docs/reports/A7_1_POST_ACCEPTANCE_HARDENING_REPORT.md`) |
 | `npm audit`/`pip-audit` clean on locked dependencies | Info | Clean at check time |
 
 ## Preserved owner/release gates and residual risks

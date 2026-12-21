@@ -83,5 +83,5 @@ Direct serializer measurement using `tracemalloc`, separate from HTTP:
 
 - Timings are single-run local measurements on a Windows laptop with a local disposable PostgreSQL container; they are not a production SLA or load benchmark.
 - HTTP export path was measured with 100 synthetic expenses (8 report rows), while 5000-row bounded memory was measured on the direct serializer; no HTTP 5000-row end-to-end timing claim is made.
-- PDF is ASCII-oriented and replaces non-ASCII text with `?` (existing documented limitation).
+- PDF is ASCII-oriented and replaces non-ASCII text with `?` in the A7 baseline. **Superseded in A7.1:** PDF export is now a Unicode/RTL ReportLab PDF with embedded Vazirmatn; new measurements are in `docs/reports/A7_1_POST_ACCEPTANCE_HARDENING_REPORT.md` (5,000 rows: 179,581 bytes, 0.2208 s, 1,002,933 peak tracemalloc bytes).
 - The reporting dashboard's 130 queries remain a future optimization item.

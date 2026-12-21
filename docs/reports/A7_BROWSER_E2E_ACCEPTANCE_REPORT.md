@@ -87,6 +87,6 @@ Axe runs: `private-ledger-status`, `passport-public-en`, `breeding-batch`, `supp
 
 - No manual visual design review was performed; screenshots exist for review.
 - Local run used system Edge, not the CI-pinned Playwright Chromium.
-- PDF export replaces non-ASCII text with `?` (existing documented limitation).
+- PDF export replaces non-ASCII text with `?` (A7 documented limitation; fixed in A7.1 with embedded Vazirmatn, Persian shaping and RTL bidi — see `docs/reports/A7_1_POST_ACCEPTANCE_HARDENING_REPORT.md`).
 - Reporting dashboard page query count is measured at 130 queries; no N+1 on detail pages as history grows (see performance report).
 - ODD-03/04/11/14/23/24/25/26/27 remain open; no policy behaviour was added.
